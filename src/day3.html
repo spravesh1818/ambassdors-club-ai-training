@@ -1,0 +1,596 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 3 · Claude &amp; skills</title>
+<link rel="stylesheet" href="assets/site.css">
+<style>
+  /* === DAY 3 ONE-OFFS: app badges, folder tree, skill levels, chart pairs, slide thumbnails, tool map === */
+  .nb { display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--crimson); color: #fff; font: 600 18px var(--body); vertical-align: middle; margin: 0 6px; flex: none; }
+  .tour { list-style: none; display: grid; gap: 22px; font-size: 26px; }
+  .tour li { display: flex; gap: 14px; align-items: flex-start; }
+  .tour li .nb { margin: 2px 0 0; }
+  .where3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 36px; }
+  .where3 .card { background: #fff; padding: 26px 30px; }
+  .where3 .ico { font-size: 64px; line-height: 1; margin-bottom: 10px; }
+  .tree { background: var(--ink); color: var(--snow); font: 400 24px/1.9 var(--mono); padding: 30px 36px; border-left: 6px solid var(--crimson); white-space: pre; }
+  .tree b { color: var(--crimson-soft); font-weight: 500; }
+  .tree span { color: #8f9bbd; }
+  .levels { display: grid; gap: 18px; }
+  .level { display: grid; grid-template-columns: 90px 1fr 260px; gap: 26px; align-items: center; background: #fff; border-left: 10px solid var(--lc); padding: 20px 28px; }
+  .level .n { font: 400 64px/1 var(--display); color: var(--lc); }
+  .level h3 { font-size: 34px; margin: 0 0 4px; }
+  .level p { font-size: 23px; color: var(--slate); }
+  .level .sz { font: 500 19px var(--mono); color: var(--muted); text-align: right; }
+  .level .sz i { display: block; height: 14px; background: var(--lc); margin-top: 8px; margin-left: auto; border-radius: 3px; }
+  .files { display: flex; gap: 22px; margin: 18px 0 8px; }
+  .files div { width: 130px; height: 160px; background: #fff; border: 2px solid var(--line); border-top: 30px solid var(--fc); display: grid; place-items: center; font: 600 26px var(--mono); color: var(--fc); border-radius: 4px; }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; }
+  .pair figure { background: #fff; padding: 22px 26px 18px; border-top: 6px solid var(--crimson); }
+  .pair figure.good { border-top-color: #1f9d55; }
+  .pair figcaption { font: 500 18px var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; }
+  .pair svg { width: 100%; height: auto; }
+  .pair svg text { font-family: var(--mono); font-size: 18px; fill: var(--muted); }
+  .pair svg text.v { font-family: var(--display); font-size: 26px; fill: var(--ink); }
+  .docmock { background: #fff; border: 1px solid var(--line); padding: 28px 32px; font-size: 25px; line-height: 1.7; box-shadow: 0 18px 40px rgba(13,21,48,.08); }
+  .docmock mark { background: #fde3a7; color: var(--ink); padding: 2px 4px; }
+  .fix { font-size: 22px; color: var(--slate); border-left: 4px solid #1f9d55; padding: 6px 0 6px 16px; margin-top: 14px; }
+  .thumbs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .thumbs div { aspect-ratio: 16 / 9; background: #fff; border: 1px solid var(--line); border-top: 8px solid var(--blue); padding: 14px 18px; font: 400 22px/1.2 var(--display); box-shadow: 0 10px 24px rgba(13,21,48,.08); position: relative; }
+  .thumbs div small { position: absolute; left: 18px; bottom: 10px; font: 500 14px var(--mono); color: var(--muted); }
+  .thumbs div:first-child { background: var(--blue); color: var(--snow); border-top-color: var(--crimson); }
+  .thumbs div:first-child small { color: #b8c5e6; }
+  .map3 td, .map3 th { text-align: center; font-size: 24px; padding: 12px 16px; }
+  .map3 td:first-child, .map3 th:first-child { text-align: left; }
+  .map3 .y { color: var(--crimson); font-size: 30px; } .map3 .o { color: var(--muted); font-size: 30px; }
+  .lights { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+</style>
+</head>
+<body class="deck" data-label="Day 03 · Claude &amp; skills">
+<div class="deck-viewport"><main class="deck-stage" id="deckStage">
+
+<!-- ======================= OPENING ======================= -->
+<section class="slide title">
+  <div class="t-left">
+    <div class="kicker">DiploTech · Day 03 · 2 December</div>
+    <h1>Claude &amp; <span>skills</span></h1>
+    <p class="lead">Careful drafting with standing context, then skills that let Claude make real files: an infographic, a PowerPoint deck and a short video.</p>
+    <div class="t-meta"><div><small>TOOL</small>Claude</div><div><small>HANDS-ON</small>Three exercises</div><div><small>YOU LEAVE WITH</small>A note, a graphic, a deck</div></div>
+  </div>
+  <div class="t-right"><div class="peaks"></div><div class="t-num"><b>03</b>of three days</div></div>
+</section>
+
+<section class="slide">
+  <div class="kicker">Warm-up · click an answer</div>
+  <h2>You have ten long reports. <em>Which tool answers only from them?</em></h2>
+  <ol class="quiz" data-answer="3">
+    <li>ChatGPT with web search switched on</li>
+    <li>Gemini, because it's linked to your Google account</li>
+    <li>NotebookLM, because it answers only from the sources you add</li>
+    <li>Any of them, they all read the same internet</li>
+  </ol>
+  <p class="explain">NotebookLM (Day 2). Each answer links to the page it came from. ChatGPT (Day 1) is the everyday all-rounder. Today's tool, Claude, is for careful drafting and for making real files.</p>
+</section>
+
+<section class="slide">
+  <div class="kicker">Today · 120 minutes</div>
+  <h2>Two hours, <em>three things you make</em></h2>
+  <div class="agenda">
+    <div style="--w:10"><b>10′</b>Recap</div>
+    <div style="--w:15"><b>15′</b>Set up Claude</div>
+    <div class="hands" style="--w:20"><b>20′</b>Projects + exercise</div>
+    <div style="--w:10"><b>10′</b>Skills</div>
+    <div class="brk" style="--w:5"><b>5′</b>Break</div>
+    <div class="hands" style="--w:20"><b>20′</b>Infographic</div>
+    <div class="hands" style="--w:17"><b>17′</b>PowerPoint</div>
+    <div style="--w:13"><b>13′</b>Video</div>
+    <div style="--w:10;--c:var(--ink)"><b>10′</b>Privacy, close</div>
+  </div>
+  <div class="grid g3" style="margin-top:50px">
+    <div class="card frag"><small>Exercise 1</small><h3>A formal note</h3>Drafted inside your own Claude project</div>
+    <div class="card frag"><small>Exercise 2</small><h3>An infographic</h3>Real figures, real sources, honest chart</div>
+    <div class="card frag"><small>Exercise 3</small><h3>A 6-slide deck</h3>A .pptx file you open in PowerPoint</div>
+  </div>
+</section>
+
+<!-- ======================= SET UP ======================= -->
+<section class="slide">
+  <div class="kicker">Getting Claude</div>
+  <h2>Three ways in, <em>one account</em></h2>
+  <div class="where3">
+    <div class="card frag"><div class="ico">🌐</div><small>Browser</small><h3>claude.ai</h3>Works on any computer, including office machines that block installs.</div>
+    <div class="card frag"><div class="ico">💻</div><small>Desktop app</small><h3>Mac &amp; Windows</h3>Download from claude.ai/download. Same chats as the website.</div>
+    <div class="card frag"><div class="ico">📱</div><small>Phone app</small><h3>iPhone &amp; Android</h3>Good for reading and dictating on the move.</div>
+  </div>
+  <table class="frag" style="margin-top:44px">
+    <tr><th>What you'll do today</th><th>Free plan</th><th>Paid plan (Pro and above)</th></tr>
+    <tr><td>Chat, draft, upload documents</td><td>✅ with lower daily limits</td><td>✅ higher limits</td></tr>
+    <tr><td>Skills, PowerPoint and Word files, video</td><td>Check your plan</td><td>✅ needed for this afternoon</td></tr>
+  </table>
+  <p class="note" style="margin-top:20px">Plans and limits change. Check claude.ai/pricing before class.</p>
+</section>
+
+<section class="slide">
+  <div class="kicker">Interface tour · press → for each part</div>
+  <h2>Where <em>everything is</em></h2>
+  <div class="grid" style="grid-template-columns:1080px 1fr;gap:56px;align-items:start">
+    <div class="app" style="height:660px">
+      <div class="side">
+        <b>Claude</b>
+        <span>＋ New chat <span class="nb">1</span></span>
+        <span>📁 Projects <span class="nb">4</span></span>
+        <span>🧩 Artifacts</span>
+        <span style="margin-top:14px;font:500 14px var(--mono);color:var(--muted)">RECENTS</span>
+        <span>Note verbale, visa</span>
+        <span>Speech, National Day</span>
+        <span style="margin-top:auto">⚙ Settings <span class="nb">6</span></span>
+      </div>
+      <div class="main">
+        <div class="top"><span>Untitled chat</span><span>Model ▾ <span class="nb">2</span></span></div>
+        <div class="msg you">Summarise this 40-page report in one page for the Foreign Secretary. Mark anything uncertain.</div>
+        <div class="msg ai">Here is a one-page summary in five sections. Two figures in section 3 could not be confirmed from the report and are marked [CHECK]… <span class="nb">5</span></div>
+        <div class="composer"><span style="margin:0">＋ <span class="nb">3</span></span>Reply to Claude…<span>↑</span></div>
+      </div>
+    </div>
+    <ol class="tour">
+      <li class="frag"><span class="nb">1</span><span><strong>New chat</strong> for every new task, so old context doesn't leak in</span></li>
+      <li class="frag"><span class="nb">2</span><span><strong>Model picker:</strong> larger models are more careful, smaller ones faster</span></li>
+      <li class="frag"><span class="nb">3</span><span><strong>＋ Attach:</strong> PDFs, Word files, images. Green material only</span></li>
+      <li class="frag"><span class="nb">4</span><span><strong>Projects:</strong> standing instructions and files, used in every chat inside</span></li>
+      <li class="frag"><span class="nb">5</span><span><strong>Artifacts:</strong> longer outputs open in a side panel you can copy, edit or download</span></li>
+      <li class="frag"><span class="nb">6</span><span><strong>Settings:</strong> privacy, capabilities and skills</span></li>
+    </ol>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="kicker">Honest strengths · click each card</div>
+  <h2>What is Claude <em>actually good at?</em></h2>
+  <div class="grid g3" style="gap:28px">
+    <div class="flip"><span class="q">📚 Reading long documents</span><div class="a">Takes in hundreds of pages at once. <strong>Watch for:</strong> it can still miss or misread a detail. Ask for page references.</div></div>
+    <div class="flip"><span class="q">🖋 Careful, measured drafting</span><div class="a">Good at formal register and cautious wording. <strong>Watch for:</strong> it can sound confident about facts it doesn't have.</div></div>
+    <div class="flip"><span class="q">📁 Projects</span><div class="a">Your instructions and reference files, applied in every chat. <strong>Watch for:</strong> keep the files public or anonymised.</div></div>
+    <div class="flip"><span class="q">🧩 Artifacts</span><div class="a">Documents, tables and simple web graphics in a side panel. <strong>Watch for:</strong> check every number it typed.</div></div>
+    <div class="flip"><span class="q">📄 Real files</span><div class="a">Word, Excel, PowerPoint and PDF you can download. <strong>Watch for:</strong> needs file creation switched on.</div></div>
+    <div class="flip"><span class="q">⚙ Running code</span><div class="a">It writes and runs small programs to make charts and video. <strong>You never type code.</strong></div></div>
+  </div>
+</section>
+
+<!-- ======================= PROJECTS ======================= -->
+<section class="slide">
+  <div class="kicker">Projects · standing context</div>
+  <h2>Brief it once, <em>not in every chat</em></h2>
+  <div class="flow" style="margin-top:40px">
+    <div class="node frag" style="border-top-color:var(--c1)"><b>Instructions</b>Who you are, your house style, words to avoid.</div><div class="arrow frag">+</div>
+    <div class="node frag" style="border-top-color:var(--c2)"><b>Knowledge</b>Public reference files: style guide, past speeches, fact sheets.</div><div class="arrow frag">→</div>
+    <div class="node frag" style="border-top-color:var(--c4)"><b>Every chat</b>Starts already briefed, like an officer who has read the file.</div>
+  </div>
+  <p class="callout frag" style="margin-top:56px;font-size:34px">One project per job: “Drafting desk”, “Host-country research”, “Speeches”.</p>
+  <p class="note">Create one: <span class="path"><i>Projects</i><i>＋ New project</i><i>Set project instructions</i></span> &nbsp;Menus as of Nov 2026, check before class.</p>
+</section>
+
+<section class="slide">
+  <div class="kicker">Copy this · fill the brackets</div>
+  <h2>Instructions for an <em>embassy drafting desk</em></h2>
+  <div class="prompt" style="font-size:24px;line-height:1.6;padding:28px 120px 28px 32px">You support the Embassy of Nepal in <b>[city, country]</b>. You draft for an ambassador.
+House style: British English, formal diplomatic register, short paragraphs.
+Correspondence: standard note-verbale openings and closings; third person ("The Embassy of Nepal presents its compliments…").
+Caution: never add a fact, figure, date or quote I have not given you. Mark anything uncertain as [CHECK].
+Commitments: avoid words that bind the Government of Nepal (will, guarantee, ensure) unless I use them first.
+Format: give the draft first, then a short list of what I must verify.
+Never ask me for names, passport numbers or classified details.</div>
+  <p class="note">Paste into the project's instructions box. Change it whenever your desk changes.</p>
+</section>
+
+<section class="slide">
+  <div class="kicker">Demo · rough notes in, formal note out</div>
+  <h2>From three lines <em>to a note verbale</em></h2>
+  <div class="grid" style="grid-template-columns:560px 1fr;gap:48px;align-items:start">
+    <div>
+      <h3>Your notes</h3>
+      <div class="prompt quote" style="font-size:24px;padding:24px 28px">Draft a note verbale. Ask MFA [country] for multiple-entry visas for a 4-person Nepali trade delegation, [dates]. Names and passport copies to follow separately.</div>
+    </div>
+    <div class="frag">
+      <h3>Claude's draft</h3>
+      <div class="doc" style="font-size:22px;line-height:1.6">The Embassy of Nepal in [City] presents its compliments to the Ministry of Foreign Affairs of [Country] and has the honour to request the kind assistance of the Ministry in issuing multiple-entry visas to a four-member trade delegation from Nepal, scheduled to visit [Country] from [date] to [date].
+
+The names and passport details of the delegation members will be communicated to the Ministry under separate cover.
+
+The Embassy of Nepal avails itself of this opportunity to renew to the Ministry of Foreign Affairs of [Country] the assurances of its highest consideration.
+
+[City], [date]</div>
+    </div>
+  </div>
+  <p class="note frag">The personal details stay out of the chat. They go in the separate letter, typed by staff.</p>
+</section>
+
+<section class="slide">
+  <div class="kicker">Before anything leaves your desk</div>
+  <h2>Ask Claude to <em>attack its own draft</em></h2>
+  <div class="grid g2" style="gap:56px;align-items:start">
+    <div class="prompt" style="font-size:23px;padding:26px 120px 26px 30px">Review the draft below as a cautious senior diplomat. List:
+1. every claim not supported by the facts I gave you
+2. every phrase that commits the Government of Nepal
+3. every detail that should not be public
+Suggest safer wording for each.
+FACTS: <b>[paste]</b>
+DRAFT: <b>[paste]</b></div>
+    <div>
+      <div class="docmock">Nepal <mark>will ensure</mark> that every worker receives fair treatment, and trade <mark>will double by 2030</mark>.</div>
+      <p class="fix frag"><strong>“will ensure”</strong> → “remains committed to working towards”</p>
+      <p class="fix frag"><strong>“will double by 2030”</strong> → not in your facts. Delete, or verify and cite.</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide bleed">
+  <div class="peaks"></div>
+  <div class="kicker">Exercise 1 · 10 minutes · individual</div>
+  <h2>Set up your <em>drafting desk</em></h2>
+  <ol class="steps" style="font-size:32px;max-width:1300px">
+    <li>Create a project called “Drafting desk” and paste the instructions, with your host country filled in</li>
+    <li>Ask it for one real, routine note your embassy sends: a meeting request, a thank-you, an event invitation</li>
+    <li>Run the attack-your-draft prompt on the result and fix what it finds</li>
+  </ol>
+  <button class="timer" data-min="10">Start 10:00 timer</button>
+</section>
+
+<!-- ======================= SKILLS ======================= -->
+<section class="slide">
+  <div class="kicker">Skills · what they are</div>
+  <h2>A skill is <em>a desk procedure in a folder</em></h2>
+  <div class="grid g2" style="gap:64px;align-items:start">
+    <div>
+      <div class="tree">📁 <b>diplomatic-infographic/</b>
+<span>├─</span> 📄 SKILL.md  <span>← the instructions</span>
+<span>└─</span> 📁 scripts/  <span>← optional code</span></div>
+      <div class="prompt" style="font-size:20px;margin-top:24px;padding:22px 26px">---
+name: <b>diplomatic-infographic</b>
+description: <b>Turn verified findings into an accurate one-page infographic PNG… Use when the user asks for an infographic…</b>
+---
+# Diplomatic infographic
+Confirm every fact first. Bars start at zero…</div>
+    </div>
+    <div>
+      <p class="lead frag" style="font-size:32px">Like the standing instructions you hand a new officer: <strong>do this kind of task this way, every time.</strong></p>
+      <p class="lead frag" style="font-size:32px;margin-top:30px">Claude reads the <strong>description</strong> to decide when the skill applies, then follows the rest.</p>
+      <p class="lead frag" style="font-size:32px;margin-top:30px">Anyone can write one. It's plain text, not code.</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="kicker">Why skills don't slow Claude down · press →</div>
+  <h2>Loaded <em>only when needed</em></h2>
+  <div class="levels">
+    <div class="level frag" style="--lc:var(--c2)"><span class="n">1</span><div><h3>Always: the name and description</h3><p>Claude keeps a one-line card for every skill you've switched on.</p></div><div class="sz">a line<i style="width:20px"></i></div></div>
+    <div class="level frag" style="--lc:var(--c3)"><span class="n">2</span><div><h3>When the task matches: the instructions</h3><p>You ask for an infographic, so it opens SKILL.md and reads the procedure.</p></div><div class="sz">a page or two<i style="width:110px"></i></div></div>
+    <div class="level frag" style="--lc:var(--c1)"><span class="n">3</span><div><h3>Only if needed: scripts and files</h3><p>It runs the code that draws the chart or joins the video.</p></div><div class="sz">as needed<i style="width:220px"></i></div></div>
+  </div>
+  <p class="note frag">So you can install many skills: each one costs almost nothing until it's used.</p>
+</section>
+
+<section class="slide">
+  <div class="kicker">Two kinds</div>
+  <h2>Built in, <em>or added by you</em></h2>
+  <div class="grid g2" style="gap:64px;align-items:start">
+    <div class="card frag"><small>Built in, made by Anthropic</small><h3>Office files</h3>
+      <div class="files"><div style="--fc:#2b579a">.docx</div><div style="--fc:#217346">.xlsx</div><div style="--fc:#c43e1c">.pptx</div><div style="--fc:var(--crimson)">.pdf</div></div>
+      Used automatically when you ask for a document, spreadsheet, deck or PDF.</div>
+    <div class="card frag"><small>Custom, uploaded as a ZIP</small><h3>Your procedures</h3>
+      <ul style="padding-left:1.1em;margin-top:14px"><li><strong>diplomatic-infographic</strong>: today, exercise 2</li><li><strong>diplomatic-video</strong>: today's video demo</li><li>Your ministry's style guide or letter templates, written once</li></ul></div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="kicker">Install · trainer checks every step the day before</div>
+  <h2>Switch on, <em>upload, use</em></h2>
+  <div class="grid g2" style="gap:64px;align-items:start">
+    <ol class="steps" style="font-size:28px">
+      <li class="frag">Open <span class="path"><i>Settings</i><i>Capabilities</i></span></li>
+      <li class="frag">Turn on <strong>Code execution and file creation</strong> <span class="switch on" style="margin-left:12px"></span></li>
+      <li class="frag">Under <strong>Skills</strong>, choose <strong>Upload skill</strong> and pick the ZIP</li>
+      <li class="frag">Check the skill's switch is on, then start a <strong>new chat</strong></li>
+    </ol>
+    <div>
+      <a class="download" href="downloads/diplomatic-infographic.zip">Download diplomatic-infographic.zip</a><br>
+      <a class="download" href="downloads/diplomatic-video.zip" style="background:var(--blue)">Download diplomatic-video.zip</a>
+      <p class="note">Skills need a paid plan (Pro, Max, Team or Enterprise). On Team and Enterprise, your administrator may need to allow them first.</p>
+    </div>
+  </div>
+  <p class="note" style="margin-top:12px">Menus as of Nov 2026, check before class. If a step looks different, look for “Capabilities” or “Skills”.</p>
+</section>
+
+<section class="slide bleed">
+  <div class="peaks"></div>
+  <div class="kicker">Break · 5 minutes</div>
+  <h2 style="font-size:110px;margin-top:80px">Stretch. <em>Then we make things.</em></h2>
+  <p class="lead">While you're up: find one official figure about Nepal and your host country (trade, tourism, students, remittances) with its source and year. You'll need it next.</p>
+  <button class="timer" data-min="5">Start 5:00 timer</button>
+</section>
+
+<!-- ======================= INFOGRAPHICS ======================= -->
+<section class="slide">
+  <div class="kicker">Infographics · two routes</div>
+  <h2>Quick graphic, <em>or the careful procedure?</em></h2>
+  <div class="grid g2" style="gap:48px;align-items:start">
+    <div>
+      <h3><span class="pill">Route A</span> Ask for an artifact</h3>
+      <div class="prompt" style="font-size:20px;padding:22px 110px 22px 26px">Create an infographic as an HTML artifact, 1080×1350, using only these verified facts:
+<b>[facts, each with source and year]</b>
+Cream background, crimson and Nepal-blue accents. Title stating the finding, one headline number, a bar chart starting at zero, a sources footer.
+Do not add any figure I have not given you.</div>
+      <p class="small" style="margin-top:12px">Fast. Every number is typed, so exactly what you gave it. Screenshot it for the PNG.</p>
+    </div>
+    <div class="frag">
+      <h3><span class="pill">Route B</span> Use the skill</h3>
+      <div class="prompt" style="font-size:20px;padding:22px 110px 22px 26px">Use the diplomatic-infographic skill.
+Audience: <b>[public / ministry]</b>. Format: <b>[portrait / square]</b>.
+Verified facts:
+<b>[facts, each with source and year]</b></div>
+      <p class="small" style="margin-top:12px">Confirms facts with you first, follows the honest-chart rules, returns a PNG plus alt text and a source checklist.</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="kicker">Honest charts · 1 · press →</div>
+  <h2>Same numbers, <em>very different story</em></h2>
+  <div class="pair">
+    <figure><figcaption>✘ Axis starts at 99</figcaption>
+      <svg viewBox="0 0 600 340"><line x1="80" y1="290" x2="560" y2="290" stroke="var(--muted)" stroke-width="2"/>
+        <text x="70" y="295" text-anchor="end">99</text><text x="70" y="40" text-anchor="end">106</text>
+        <rect x="150" y="254" width="120" height="36" rx="4" fill="var(--c2)"/><rect x="370" y="76" width="120" height="214" rx="4" fill="var(--c1)"/>
+        <text class="v" x="210" y="240" text-anchor="middle">100</text><text class="v" x="430" y="62" text-anchor="middle">105</text>
+        <text x="210" y="320" text-anchor="middle">Year 1</text><text x="430" y="320" text-anchor="middle">Year 2</text></svg>
+      <p class="small">Looks like exports <strong>multiplied</strong>.</p></figure>
+    <figure class="good frag"><figcaption>✔ Axis starts at zero</figcaption>
+      <svg viewBox="0 0 600 340"><line x1="80" y1="290" x2="560" y2="290" stroke="var(--muted)" stroke-width="2"/>
+        <text x="70" y="295" text-anchor="end">0</text><text x="70" y="40" text-anchor="end">120</text>
+        <rect x="150" y="81" width="120" height="209" rx="4" fill="var(--c2)"/><rect x="370" y="71" width="120" height="219" rx="4" fill="var(--c1)"/>
+        <text class="v" x="210" y="67" text-anchor="middle">100</text><text class="v" x="430" y="57" text-anchor="middle">105</text>
+        <text x="210" y="320" text-anchor="middle">Year 1</text><text x="430" y="320" text-anchor="middle">Year 2</text></svg>
+      <p class="small">The truth: <strong>5% growth</strong>.</p></figure>
+  </div>
+  <p class="note">Illustrative index values, not real data.</p>
+</section>
+
+<section class="slide">
+  <div class="kicker">Honest charts · 2 · press →</div>
+  <h2>Two more traps: <em>slices and units</em></h2>
+  <div class="pair">
+    <figure><figcaption>✘ 3D pie, nine slices</figcaption>
+      <svg viewBox="0 0 460 300"><path d="M30 150 L30 185 A200 100 0 0 0 430 185 L430 150 Z" fill="#7a7a7a"/>
+        <path d="M230 150 L230.0 50.0 A200 100 0 0 1 426.5 131.3 Z" fill="#DC143C" stroke="#fff" stroke-width="1.5"/><path d="M230 150 L426.5 131.3 A200 100 0 0 1 347.6 230.9 Z" fill="#2F5FD0" stroke="#fff" stroke-width="1.5"/><path d="M230 150 L347.6 230.9 A200 100 0 0 1 180.3 246.9 Z" fill="#A87B00" stroke="#fff" stroke-width="1.5"/><path d="M230 150 L180.3 246.9 A200 100 0 0 1 68.2 208.8 Z" fill="#00896F" stroke="#fff" stroke-width="1.5"/><path d="M230 150 L68.2 208.8 A200 100 0 0 1 30.4 156.3 Z" fill="#8e44ad" stroke="#fff" stroke-width="1.5"/><path d="M230 150 L30.4 156.3 A200 100 0 0 1 49.0 107.4 Z" fill="#e67e22" stroke="#fff" stroke-width="1.5"/><path d="M230 150 L49.0 107.4 A200 100 0 0 1 102.5 72.9 Z" fill="#16a085" stroke="#fff" stroke-width="1.5"/><path d="M230 150 L102.5 72.9 A200 100 0 0 1 168.2 54.9 Z" fill="#7f8c8d" stroke="#fff" stroke-width="1.5"/><path d="M230 150 L168.2 54.9 A200 100 0 0 1 230.0 50.0 Z" fill="#c0392b" stroke="#fff" stroke-width="1.5"/></svg>
+      <p class="small">Which slice is bigger, 3 or 4? Nobody can tell.</p></figure>
+    <figure class="good frag"><figcaption>✔ Simple bars, top four + other</figcaption>
+      <svg viewBox="0 0 460 300">
+        <g><text x="0" y="45">Market A</text><text x="0" y="105">Market B</text><text x="0" y="165">Market C</text><text x="0" y="225">Market D</text><text x="0" y="285">Other</text></g>
+        <rect x="130" y="24" width="77" height="30" rx="4" fill="var(--c2)"/><rect x="130" y="84" width="63" height="30" rx="4" fill="var(--c2)"/><rect x="130" y="144" width="49" height="30" rx="4" fill="var(--c2)"/><rect x="130" y="204" width="38" height="30" rx="4" fill="var(--c2)"/><rect x="130" y="264" width="123" height="30" rx="4" fill="var(--c2)"/>
+        <text class="v" x="217" y="48">22%</text><text class="v" x="203" y="108">18%</text><text class="v" x="189" y="168">14%</text><text class="v" x="178" y="228">11%</text><text class="v" x="263" y="288">35%</text></svg>
+      <p class="small">Illustrative shares. Readable in one glance.</p></figure>
+  </div>
+  <p class="note frag">And never compare <strong>NPR</strong> with <strong>USD</strong>, or a fiscal year with a calendar year, on one chart.</p>
+</section>
+
+<section class="slide">
+  <div class="kicker">This is what you're making</div>
+  <h2>Anatomy of <em>an honest infographic</em></h2>
+  <div class="grid" style="grid-template-columns:480px 1fr;gap:80px;align-items:start">
+    <div style="width:480px;height:600px;background:var(--snow-2);border-top:14px solid var(--crimson);padding:32px 36px;box-shadow:0 24px 60px rgba(13,21,48,.15);position:relative">
+      <div style="font:400 36px/1.1 var(--display)">[Finding in eight words or fewer]</div>
+      <div style="font:400 104px/1 var(--display);color:var(--crimson);margin-top:24px">[X]%</div>
+      <div style="font-size:20px;color:var(--slate)">[what it measures, unit, year]</div>
+      <svg viewBox="0 0 460 170" style="width:100%;margin-top:22px"><line x1="0" y1="160" x2="460" y2="160" stroke="var(--muted)" stroke-width="2"/>
+        <rect x="20" y="100" width="80" height="60" rx="4" fill="var(--c2)"/><rect x="130" y="78" width="80" height="82" rx="4" fill="var(--c2)"/><rect x="240" y="54" width="80" height="106" rx="4" fill="var(--c2)"/><rect x="350" y="16" width="80" height="144" rx="4" fill="var(--c1)"/></svg>
+      <div style="font-size:20px;font-weight:600;margin-top:16px">One message, one number, bars from zero.</div>
+      <div style="position:absolute;left:36px;right:36px;bottom:22px;font:500 14px var(--mono);color:var(--muted);border-top:1px solid var(--line);padding-top:10px">Source: [official source, table, year]</div>
+    </div>
+    <ol class="steps">
+      <li class="frag"><strong>Title states the finding</strong>, eight words at most</li>
+      <li class="frag"><strong>One headline number</strong>, with unit and year</li>
+      <li class="frag"><strong>A simple chart</strong> that starts at zero</li>
+      <li class="frag"><strong>A takeaway line</strong> you could say aloud</li>
+      <li class="frag"><strong>A sources footer</strong>, readable on a phone</li>
+      <li class="frag"><strong>No flags, emblems or people</strong>: easy to get wrong, hard to take back</li>
+    </ol>
+  </div>
+</section>
+
+<section class="slide bleed">
+  <div class="peaks"></div>
+  <div class="kicker">Exercise 2 · 15 minutes · pairs</div>
+  <h2>One honest graphic <em>about Nepal and your host country</em></h2>
+  <div class="grid g2" style="gap:60px;align-items:start;margin-top:10px">
+    <div>
+      <p class="lead" style="font-size:30px">Pick one topic and find 2–4 official figures, each with source and year:</p>
+      <ul style="font-size:28px;margin-top:18px;padding-left:1.1em;line-height:1.6">
+        <li>Tourist arrivals from your host country (Nepal tourism statistics)</li>
+        <li>Bilateral trade (Nepal's customs or trade promotion data)</li>
+        <li>Remittances or students (Nepal Rastra Bank, ministry data)</li>
+      </ul>
+    </div>
+    <div>
+      <p class="deliver"><b>Deliver</b>One PNG via Route A or B, passing the checklist on the next slide.</p>
+      <p class="note">No figure without a source. If you can't find one, the graphic says less, not more.</p>
+    </div>
+  </div>
+  <button class="timer" data-min="15">Start 15:00 timer</button>
+</section>
+
+<section class="slide">
+  <div class="kicker">Review checklist · swap with your neighbour</div>
+  <h2>Before any graphic <em>leaves your desk</em></h2>
+  <table>
+    <tr><th>Check</th><th>Pass?</th></tr>
+    <tr class="frag"><td>Every number matches the source, digit by digit</td><td>✅ ❌</td></tr>
+    <tr class="frag"><td>Every word is spelt correctly, including place names</td><td>✅ ❌</td></tr>
+    <tr class="frag"><td>Bars start at zero; unit and year on every number</td><td>✅ ❌</td></tr>
+    <tr class="frag"><td>Sources footer present and readable</td><td>✅ ❌</td></tr>
+    <tr class="frag"><td>No flags, emblems, logos or people</td><td>✅ ❌</td></tr>
+  </table>
+</section>
+
+<!-- ======================= POWERPOINT ======================= -->
+<section class="slide">
+  <div class="kicker">PowerPoint · two approvals</div>
+  <h2>Outline first, <em>then the deck</em></h2>
+  <div class="flow" style="margin-top:40px">
+    <div class="node frag" style="border-top-color:var(--ink)"><b>Brief</b>Audience, purpose, number of slides, your facts.</div><div class="arrow frag">→</div>
+    <div class="node frag" style="border-top-color:var(--c1)"><b>Outline</b>One line per slide.<br><span class="pill" style="color:var(--crimson);margin-top:12px">✋ You approve</span></div><div class="arrow frag">→</div>
+    <div class="node frag"><b>.pptx file</b>Claude builds it with the built-in PowerPoint skill.</div><div class="arrow frag">→</div>
+    <div class="node frag" style="border-top-color:var(--c4)"><b>PowerPoint</b>Download, open, fix, apply your template.<br><span class="pill" style="color:var(--crimson);margin-top:12px">✋ You approve</span></div>
+  </div>
+  <p class="callout frag" style="margin-top:60px;font-size:34px">Fixing an outline takes one minute. Fixing a finished deck takes twenty.</p>
+</section>
+
+<section class="slide">
+  <div class="kicker">The prompt and the result</div>
+  <h2>Six slides <em>for a briefing</em></h2>
+  <div class="grid" style="grid-template-columns:820px 1fr;gap:56px;align-items:start">
+    <div class="prompt" style="font-size:21px;padding:24px 110px 24px 28px">Make a 6-slide PowerPoint briefing for <b>[audience]</b> on <b>[topic]</b>.
+Use only these facts: <b>[paste, with sources]</b>
+One message per slide, max 4 bullets, a source line on any slide with a number.
+Add speaker notes of about 60 words per slide.
+Colours: Nepal blue #003893, crimson #DC143C, cream background.
+Show me the outline first and wait for my approval.</div>
+    <div>
+      <div class="thumbs">
+        <div class="frag">[Topic]: a briefing<small>01 · title</small></div>
+        <div class="frag">Why it matters now<small>02</small></div>
+        <div class="frag">Three facts<small>03 · sourced</small></div>
+        <div class="frag">Where Nepal stands<small>04</small></div>
+        <div class="frag">Options<small>05</small></div>
+        <div class="frag">Recommendation<small>06</small></div>
+      </div>
+      <p class="small" style="margin-top:22px">Tips: ask for speaker notes, ask it to use your ministry template if you upload one, and re-check every number in PowerPoint.</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide bleed">
+  <div class="peaks"></div>
+  <div class="kicker">Exercise 3 · 12 minutes · individual</div>
+  <h2>A deck you'd <em>actually present</em></h2>
+  <ol class="steps" style="font-size:32px;max-width:1350px">
+    <li>Pick a real briefing: your host country for a visiting delegation, or an event plan</li>
+    <li>Use the prompt, approve the outline, then download the .pptx</li>
+    <li>Open it in PowerPoint and fix one thing you'd never let go out as it is</li>
+  </ol>
+  <button class="timer" data-min="12">Start 12:00 timer</button>
+</section>
+
+<!-- ======================= VIDEO ======================= -->
+<section class="slide">
+  <div class="kicker">Video · the diplomatic-video skill</div>
+  <h2>From approved text to video <em>in five steps</em></h2>
+  <div class="flow" style="margin-top:40px">
+    <div class="node frag" style="border-top-color:var(--ink)"><b>Script</b>Text you have already approved. Nothing else.</div><div class="arrow frag">→</div>
+    <div class="node frag" style="border-top-color:var(--c1)"><b>Scene table</b>Claude proposes scenes and timings.<br><span class="pill" style="color:var(--crimson);margin-top:12px">✋ You approve</span></div><div class="arrow frag">→</div>
+    <div class="node frag"><b>Frames</b>One image per scene, captions built in.</div><div class="arrow frag">→</div>
+    <div class="node frag" style="border-top-color:var(--c3)"><b>ffmpeg</b>Free video software. Claude runs it; you never type a command.</div><div class="arrow frag">→</div>
+    <div class="node frag" style="border-top-color:var(--c1)"><b>MP4 + SRT</b>Video plus subtitle file.<br><span class="pill" style="color:var(--crimson);margin-top:12px">✋ You approve</span></div>
+  </div>
+  <p class="callout frag" style="margin-top:60px;font-size:34px">Captions always: most people watch on their phones with the sound off.</p>
+</section>
+
+<section class="slide">
+  <div class="kicker">The storyboard · press → for each scene</div>
+  <h2>Thirty seconds, <em>five scenes</em></h2>
+  <div style="display:flex;gap:40px;margin-top:10px">
+    <div class="frag"><div class="phone sm" style="width:250px;height:500px;padding:12px;border-radius:38px"><div class="screen" style="background:var(--snow);border-radius:28px;display:flex;flex-direction:column;justify-content:center;padding:22px"><i style="display:block;width:60px;height:8px;background:var(--crimson);margin-bottom:18px"></i><strong style="font:400 30px/1.15 var(--display)">Consular camp in [city]</strong><span style="margin-top:12px;font-size:18px">[date]</span></div></div><p class="small" style="margin-top:12px"><strong>0–6 s</strong> · What</p></div>
+    <div class="frag"><div class="phone sm" style="width:250px;height:500px;padding:12px;border-radius:38px"><div class="screen" style="background:var(--blue);color:var(--snow);border-radius:28px;display:flex;flex-direction:column;justify-content:center;padding:22px"><strong style="font:400 28px/1.2 var(--display)">Passport renewals and document attestation</strong></div></div><p class="small" style="margin-top:12px"><strong>6–12 s</strong> · Services</p></div>
+    <div class="frag"><div class="phone sm" style="width:250px;height:500px;padding:12px;border-radius:38px"><div class="screen" style="background:var(--snow);border-radius:28px;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:22px;text-align:center"><span style="font-size:64px">📄</span><strong style="font:400 26px/1.2 var(--display);margin-top:10px">Bring: [documents list]</strong></div></div><p class="small" style="margin-top:12px"><strong>12–18 s</strong> · What to bring</p></div>
+    <div class="frag"><div class="phone sm" style="width:250px;height:500px;padding:12px;border-radius:38px"><div class="screen" style="background:var(--snow);border-radius:28px;display:flex;flex-direction:column;justify-content:center;padding:22px"><strong style="font:400 28px/1.2 var(--display)">Book a slot at [link]</strong><span style="margin-top:12px;font-size:18px">Walk-ins if time allows</span></div></div><p class="small" style="margin-top:12px"><strong>18–24 s</strong> · How</p></div>
+    <div class="frag"><div class="phone sm" style="width:250px;height:500px;padding:12px;border-radius:38px"><div class="screen" style="background:var(--ink);color:var(--snow);border-radius:28px;display:flex;flex-direction:column;justify-content:center;padding:22px"><strong style="font:400 28px/1.2 var(--display)">Embassy of Nepal, [city]</strong><span style="margin-top:14px;font:500 16px var(--mono)">[phone] · [website]</span></div></div><p class="small" style="margin-top:12px"><strong>24–30 s</strong> · Contact card</p></div>
+  </div>
+  <p class="note">Every word comes from your approved text. Placeholders stay until a person fills them in.</p>
+</section>
+
+<section class="slide">
+  <div class="kicker">Trainer demo · or Exercise 4 if time allows</div>
+  <h2>Ask for <em>the video</em></h2>
+  <div class="grid" style="grid-template-columns:1fr 560px;gap:56px;align-items:start">
+    <div class="prompt" style="font-size:22px;padding:26px 110px 26px 30px">Use the diplomatic-video skill to make a 30-second vertical (9:16) video for Nepali citizens in <b>[country]</b>.
+Tone: clear, warm, official.
+Use ONLY this approved text, with no added facts:
+<b>[paste approved announcement]</b>
+Contact: <b>[phone, website]</b>.
+Show me the scene table first and wait for my approval.</div>
+    <div>
+      <div class="card red frag"><small>Red lines</small><h3>Never</h3><ul style="padding-left:1.1em"><li>A synthetic voice or face of a real person</li><li>Unlabelled AI images presented as real</li><li>Flags or emblems drawn by AI</li></ul></div>
+      <p class="note frag" style="font-size:22px">Rendering takes a few minutes. The trainer test-renders this the day before: ffmpeg in Claude's environment has not been verified on every plan.</p>
+    </div>
+  </div>
+  <button class="timer" data-min="10">Start 10:00 timer</button>
+</section>
+
+<!-- ======================= PRIVACY ======================= -->
+<section class="slide">
+  <div class="kicker">Privacy in Claude · check yours now</div>
+  <h2>Three settings, <em>one rule</em></h2>
+  <div class="grid g3" style="gap:36px">
+    <div class="card frag"><small>Model training</small><h3>Help improve Claude <span class="switch" style="margin-left:8px"></span></h3>Off means your chats aren't used to train future models.<br><span class="path" style="margin-top:12px"><i>Settings</i><i>Privacy</i></span></div>
+    <div class="card frag"><small>One-off tasks</small><h3>Incognito chat 👻</h3>Not saved to your history or used for training. Find the ghost icon when you start a new chat.</div>
+    <div class="card frag"><small>Work accounts</small><h3>Team &amp; Enterprise</h3>Business terms: not used for training by default, managed by your IT. Use these if your ministry provides them.</div>
+  </div>
+  <div class="lights frag" style="margin-top:44px">
+    <div class="card green"><small>Green</small>Public material: paste freely</div>
+    <div class="card amber"><small>Amber</small>Anonymise first: CITIZEN A, B…</div>
+    <div class="card red"><small>Red</small>Never: classified, personal data, negotiating positions</div>
+  </div>
+  <p class="note" style="margin-top:18px">Menus as of Nov 2026, check before class.</p>
+</section>
+
+<section class="slide">
+  <div class="kicker">Real story · Canada</div>
+  <div class="story" style="margin-top:20px">
+    <div><div class="when">2024</div><div class="where">Air Canada · tribunal ruling</div></div>
+    <div>
+      <div class="browser"><div class="bar"><i></i><i></i><i></i>news report · 2024 · Canada</div>
+        <div class="page"><h3 style="font-size:44px">“The chatbot said so” was not a defence</h3>Air Canada's website chatbot gave a customer wrong advice about a refund. A tribunal held the airline responsible for what its chatbot said.</div></div>
+      <p class="lesson">If your embassy publishes it, your embassy said it, whoever drafted it.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= CLOSE ======================= -->
+<section class="slide">
+  <div class="kicker">Three days on one page · press →</div>
+  <h2>Which tool <em>for which task?</em></h2>
+  <table class="map3">
+    <tr><th>Task</th><th>ChatGPT</th><th>Gemini</th><th>NotebookLM</th><th>Claude</th></tr>
+    <tr class="frag"><td>A social post with an image</td><td class="y">●</td><td class="o">○</td><td></td><td></td></tr>
+    <tr class="frag"><td>Quick research with web sources</td><td class="y">●</td><td class="o">○</td><td></td><td class="o">○</td></tr>
+    <tr class="frag"><td>A speech or creative draft</td><td class="o">○</td><td class="y">●</td><td></td><td class="o">○</td></tr>
+    <tr class="frag"><td>Questions on your own documents</td><td></td><td></td><td class="y">●</td><td class="o">○</td></tr>
+    <tr class="frag"><td>A careful formal note, tone check</td><td class="o">○</td><td></td><td></td><td class="y">●</td></tr>
+    <tr class="frag"><td>An infographic, deck or video file</td><td class="o">○</td><td></td><td></td><td class="y">●</td></tr>
+  </table>
+  <p class="note">● first choice &nbsp; ○ also works. Whatever the tool: green material only, and check every fact.</p>
+</section>
+
+<section class="slide">
+  <div class="kicker">Your action plan</div>
+  <h2>One task per tool, <em>next week</em></h2>
+  <div class="grid g3">
+    <div class="card frag"><small>ChatGPT · Gemini</small><h3>Save time</h3>The weekly social post, or the next event speech</div>
+    <div class="card frag"><small>NotebookLM</small><h3>Know more</h3>A notebook of public documents on your host country</div>
+    <div class="card frag"><small>Claude</small><h3>Write and make</h3>Your drafting desk project, and one sourced infographic</div>
+  </div>
+  <p class="callout" style="margin-top:56px;font-size:34px">Every prompt from these three days is in the <a href="index.html#library">prompt book</a>. Write your three tasks on a card.</p>
+</section>
+
+<section class="slide bleed">
+  <div class="peaks"></div>
+  <div class="kicker">End of the programme</div>
+  <h2 style="font-size:104px;margin-top:120px">AI drafts.<br><em>The diplomat decides.</em></h2>
+  <p class="lead">Thank you, Excellencies.</p>
+  <p class="note"><a href="index.html#library">Open the prompt book →</a> &nbsp;·&nbsp; <a href="index.html#skills">Skill downloads</a> &nbsp;·&nbsp; <a href="index.html">Back to all days</a></p>
+</section>
+
+</main></div>
+<script src="assets/site.js"></script>
+</body>
+</html>

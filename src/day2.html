@@ -1,0 +1,619 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 2 · Gemini & NotebookLM</title>
+<link rel="stylesheet" href="assets/site.css">
+<style>
+  /* === DAY 2 ONE-OFFS === */
+  .tag { display: inline-block; font: 600 22px var(--body); color: #fff; padding: 8px 18px; margin-right: 10px; }
+  .menu-note { font: 500 17px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-top: 22px; }
+  .slide.bleed .menu-note { color: #b8c5e6; }
+  /* numbered callout markers placed over a mock */
+  .mark { position: absolute; left: var(--x); top: var(--y); width: 46px; height: 46px; border-radius: 50%; background: var(--crimson); color: #fff; font: 400 26px/46px var(--display); text-align: center; box-shadow: 0 0 0 5px rgba(220,20,60,.22); z-index: 3; }
+  .legend { counter-reset: m; display: grid; gap: 18px; font-size: 26px; }
+  .legend > div { position: relative; padding-left: 66px; }
+  .legend > div::before { counter-increment: m; content: counter(m); position: absolute; left: 0; top: -2px; width: 46px; height: 46px; border-radius: 50%; background: var(--crimson); color: #fff; font: 400 26px/46px var(--display); text-align: center; }
+  .legend b { display: block; font: 400 30px var(--display); }
+  .legend span { color: var(--slate); font-size: 23px; }
+  .chipbtn { display: inline-block; border: 1px solid var(--line); border-radius: 18px; padding: 4px 14px; font-size: 18px; color: var(--slate); background: #fff; }
+  .docmock { background: #fff; border: 1px solid var(--line); padding: 30px 34px; font-size: 24px; line-height: 1.7; color: var(--slate); box-shadow: 0 18px 40px rgba(13,21,48,.08); position: relative; }
+  .docmock mark { background: #fde3a7; color: var(--ink); padding: 2px 4px; }
+  .popmenu { position: absolute; background: var(--ink); color: var(--snow); font-size: 20px; border-radius: 10px; padding: 10px; display: grid; gap: 4px; box-shadow: 0 18px 40px rgba(13,21,48,.3); }
+  .popmenu span { padding: 6px 14px; border-radius: 6px; }
+  .popmenu span.on { background: var(--crimson); }
+  .reg { background: #fff; padding: 22px 26px; border-top: 6px solid var(--rc); font-size: 25px; }
+  .reg small { display: block; font: 500 17px var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--rc); margin-bottom: 8px; }
+  .equal { display: grid; grid-template-columns: 1fr 70px 1fr 70px 1fr; align-items: center; text-align: center; }
+  .equal > div { background: #fff; padding: 30px 24px; border-top: 6px solid var(--ec); min-height: 250px; }
+  .equal > span { font: 400 64px var(--display); color: var(--muted); }
+  .equal b { display: block; font: 400 38px var(--display); margin: 6px 0 10px; }
+  .equal small { font: 500 18px var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--ec); }
+  .three { display: grid; grid-template-columns: 1fr 1fr 1.25fr; gap: 6px; height: 500px; background: var(--line); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; box-shadow: 0 24px 60px rgba(13,21,48,.12); position: relative; }
+  .three > div { background: #fff; padding: 22px 24px; font-size: 21px; display: flex; flex-direction: column; gap: 12px; }
+  .three h4 { font: 500 17px var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin-left: 60px; }
+  .src { display: flex; gap: 12px; align-items: center; padding: 10px 12px; background: var(--snow); border-radius: 8px; }
+  .src i { width: 20px; height: 20px; border-radius: 4px; background: var(--blue); flex: none; }
+  .tile { background: var(--snow); border-radius: 10px; padding: 12px 14px; font-size: 19px; }
+  .mat { width: 100%; border-collapse: collapse; }
+  .slide .mat td, .slide .mat th { text-align: center; padding: 14px 10px; }
+  .slide .mat td:first-child, .slide .mat th:first-child { text-align: left; font-size: 27px; }
+  .dot { display: inline-block; width: 34px; height: 34px; border-radius: 50%; background: var(--dc, var(--crimson)); }
+  .dot.half { background: transparent; border: 4px solid var(--dc, var(--crimson)); width: 28px; height: 28px; }
+  .player { position: absolute; inset: 0; display: flex; flex-direction: column; padding: 34px 26px; gap: 18px; background: linear-gradient(180deg, #0b1d4d, #003893); color: var(--snow); }
+  .wave { display: flex; gap: 5px; align-items: center; height: 120px; justify-content: center; }
+  .wave i { width: 8px; border-radius: 4px; background: var(--crimson-soft); height: var(--h); animation: wv 1.2s ease-in-out infinite alternate; }
+  @keyframes wv { to { transform: scaleY(.35); } }
+  .mm .n { font: 600 24px var(--body); fill: var(--ink); }
+  .mm .s { font: 400 20px var(--body); fill: var(--slate); }
+</style>
+</head>
+<body class="deck" data-label="Day 02 · Gemini & NotebookLM">
+<div class="deck-viewport"><main class="deck-stage" id="deckStage">
+
+<!-- ======================= OPENING ======================= -->
+<section class="slide title">
+  <div class="t-left">
+    <div class="kicker">DiploTech · Day 02 · 1 December</div>
+    <h1>Gemini <span>&amp; NotebookLM</span></h1>
+    <p class="lead">Two Google tools for two jobs: Gemini helps you write speeches, toasts and greetings. NotebookLM answers only from the documents you give it.</p>
+    <div class="t-meta"><div><small>WRITE</small>A 3-minute speech</div><div><small>BUILD</small>Your own Gem</div><div><small>RESEARCH</small>A cited brief</div></div>
+  </div>
+  <div class="t-right"><div class="peaks"></div><div class="t-num"><b>02</b>of three days</div></div>
+</section>
+
+<section class="slide">
+  <div class="kicker">Warm-up · Day 1 in two questions</div>
+  <h2>What do you <em>remember?</em></h2>
+  <div class="grid g2" style="gap:70px">
+    <div>
+      <h3>Where do you tell ChatGPT who you are, once, for every chat?</h3>
+      <ol class="quiz" data-answer="2">
+        <li>At the start of every chat</li>
+        <li>Custom instructions</li>
+        <li>Temporary chat</li>
+      </ol>
+      <p class="explain">Custom instructions (and Projects) hold your standing context. Gemini's version is called a <strong>Gem</strong>. You'll build one today.</p>
+    </div>
+    <div>
+      <h3>ChatGPT gives you a figure with a link. What next?</h3>
+      <ol class="quiz" data-answer="3">
+        <li>Use it: it has a source</li>
+        <li>Ask ChatGPT if it is sure</li>
+        <li>Open the link and find the figure on the page</li>
+      </ol>
+      <p class="explain">A link proves nothing until you have read the page. NotebookLM makes that check one click.</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="kicker">Today · 120 minutes</div>
+  <h2>Two tools, <em>three things you'll make</em></h2>
+  <div class="agenda">
+    <div style="--w:10"><b>10′</b>Recap</div>
+    <div style="--w:15"><b>15′</b>Meet Gemini</div>
+    <div style="--w:10"><b>10′</b>Speech craft</div>
+    <div style="--w:15" class="hands"><b>15′</b>Ex 1 · Speech</div>
+    <div style="--w:15" class="hands"><b>15′</b>Gems · Ex 2</div>
+    <div style="--w:5"><b>5′</b>Privacy</div>
+    <div style="--w:5" class="brk"><b>5′</b>Break</div>
+    <div style="--w:15;--c:var(--c4)"><b>15′</b>NotebookLM</div>
+    <div style="--w:20" class="hands"><b>20′</b>Ex 3 · Brief</div>
+    <div style="--w:10;--c:var(--ink)"><b>10′</b>Which tool</div>
+  </div>
+  <div class="grid g3" style="margin-top:50px">
+    <div class="card frag"><small>Exercise 1</small><h3>A 3-minute speech</h3>For a real event in your host country</div>
+    <div class="card frag"><small>Exercise 2</small><h3>An Embassy Speechwriter Gem</h3>Your house style, saved once</div>
+    <div class="card frag"><small>Exercise 3</small><h3>A one-page cited brief</h3>From 3–5 public documents</div>
+  </div>
+</section>
+
+<!-- ======================= PART 1 · GEMINI ======================= -->
+<section class="slide bleed">
+  <div class="peaks"></div>
+  <div class="kicker">Part 1 · Gemini</div>
+  <p class="big">Google's assistant. Its edge: <em>writing,</em> and it sits where your Google files already are.</p>
+</section>
+
+<section class="slide">
+  <div class="kicker">Getting set up</div>
+  <h2>Three doors <em>into Gemini</em></h2>
+  <div class="grid g3" style="gap:56px;align-items:end">
+    <div>
+      <div class="browser"><div class="bar"><i></i><i></i><i></i>gemini.google.com</div>
+        <div class="page" style="height:300px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:20px">
+          <span style="font:400 40px var(--display)">Hello, Ambassador</span>
+          <span class="chipbtn" style="width:85%;text-align:left;padding:12px 18px">Ask Gemini</span>
+        </div></div>
+      <h3 style="margin-top:24px">On the web</h3><p class="small muted">Any browser, any laptop. Sign in with your Google account. Best for today.</p>
+    </div>
+    <div style="display:flex;flex-direction:column;align-items:center">
+      <div class="phone sm" style="width:200px;height:400px;border-radius:34px;padding:10px"><div class="screen" style="border-radius:26px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:14px;font-size:20px">
+        <svg viewBox="0 0 60 60" width="70" height="70" aria-hidden="true"><path d="M30 2 C32 18 42 28 58 30 C42 32 32 42 30 58 C28 42 18 32 2 30 C18 28 28 18 30 2Z" fill="var(--c2)"/></svg>Gemini</div></div>
+      <h3 style="margin-top:24px;align-self:flex-start">On your phone</h3><p class="small muted" style="align-self:flex-start">The Gemini app for Android and iPhone. Talk to it by voice in the car.</p>
+    </div>
+    <div>
+      <div class="browser"><div class="bar"><i></i><i></i><i></i>Gmail · Docs</div>
+        <div class="page" style="height:300px;display:grid;grid-template-columns:1fr 150px;gap:14px;padding:18px">
+          <div style="display:grid;gap:10px;align-content:start"><i style="height:12px;background:var(--line)"></i><i style="height:12px;background:var(--line);width:80%"></i><i style="height:12px;background:var(--line)"></i><i style="height:12px;background:var(--line);width:60%"></i></div>
+          <div style="background:#eef2fb;border-left:3px solid var(--c2);padding:10px;font-size:16px">Gemini side panel<br><br>“Summarise this thread”</div>
+        </div></div>
+      <h3 style="margin-top:24px">Inside Gmail and Docs</h3><p class="small muted">On many Google Workspace accounts, a Gemini panel sits beside your mail and documents.</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="kicker">Interface tour · press → to light each part</div>
+  <h2>Where <em>everything is</em></h2>
+  <div class="grid" style="grid-template-columns:1080px 1fr;gap:60px;align-items:start">
+    <div class="app" style="height:620px;position:relative">
+      <div class="side"><b>+ New chat</b><span>Gems</span><span style="padding-left:12px">· Embassy Speechwriter</span><span style="margin-top:16px;color:var(--muted)">Recent</span><span>Dashain greeting</span><span>Toast, state dinner</span><span>Op-ed draft</span></div>
+      <div class="main">
+        <div class="top"><span>Gemini ▾ <span style="color:var(--ink)">Fast · Thinking · Pro</span></span><span>●</span></div>
+        <div class="msg you">Draft a 3-minute speech for our Visit Nepal evening in [city].</div>
+        <div class="msg ai">Here's a warm, formal draft built around three messages. I've marked the Nepali line for a native speaker to check…</div>
+        <div class="composer">＋ <span class="chipbtn">Deep Research</span><span class="chipbtn">Canvas</span><span class="chipbtn">Image</span><span>🎙</span></div>
+      </div>
+      <span class="mark frag" style="--x:16%;--y:2.5%">1</span>
+      <span class="mark frag" style="--x:56%;--y:3%">2</span>
+      <span class="mark frag" style="--x:26.5%;--y:76%">3</span>
+      <span class="mark frag" style="--x:47%;--y:76%">4</span>
+      <span class="mark frag" style="--x:10%;--y:8.5%">5</span>
+    </div>
+    <div class="legend">
+      <div class="frag"><b>Sidebar</b><span>New chat, your past chats, and your Gems</span></div>
+      <div class="frag"><b>Model picker</b><span>Faster or more careful. Names change; pick the most capable for speeches</span></div>
+      <div class="frag"><b>＋ Upload</b><span>Add a PDF, a photo, or a file from Drive</span></div>
+      <div class="frag"><b>Tools</b><span>Deep Research writes a sourced report. Canvas opens a document you edit together</span></div>
+      <div class="frag"><b>Gems</b><span>Saved assistants with your standing instructions. More soon</span></div>
+    </div>
+  </div>
+  <p class="menu-note">Labels and model names as of Nov 2026 · check before class</p>
+</section>
+
+<section class="slide">
+  <div class="kicker">Honest strengths · click each</div>
+  <h2>What Gemini <em>is good at</em></h2>
+  <div class="grid g2" style="gap:30px">
+    <div class="flip" style="min-height:190px"><span class="tagm">01</span><span class="q">Writing and creative drafts</span><div class="a">Speeches, toasts, greetings, op-eds. It's quick at offering many versions, in many tones.</div></div>
+    <div class="flip" style="min-height:190px"><span class="tagm">02</span><span class="q">Very long documents</span><div class="a">It can read a long report or a stack of PDFs in one go, then answer questions about them.</div></div>
+    <div class="flip" style="min-height:190px"><span class="tagm">03</span><span class="q">Your Google account</span><div class="a">Type <code>@Gmail</code>, <code>@Drive</code> or <code>@Docs</code> and it can search your own mail and files, if you switch the connection on. Ask your IT team before using it on work mail.</div></div>
+    <div class="flip" style="min-height:190px"><span class="tagm">04</span><span class="q">Deep Research</span><div class="a">It plans a search, reads many sites and writes a multi-page report with sources. It takes several minutes. Check the sources as you did on Day 1.</div></div>
+  </div>
+  <p class="callout frag" style="margin-top:40px;font-size:36px">What it is not: always right. Every fact still gets checked.</p>
+</section>
+
+<!-- ======================= CREATIVE WRITING ======================= -->
+<section class="slide">
+  <div class="kicker">Creative writing · where diplomats need words</div>
+  <h2>A year of <em>occasions</em></h2>
+  <div class="timeline">
+    <div class="frag"><time>Sep</time><strong>Constitution Day</strong><br>National Day reception speech</div>
+    <div class="frag"><time>Oct</time><strong>Dashain</strong><br>Greetings to the community and hosts</div>
+    <div class="frag"><time>Nov</time><strong>Tihar</strong><br>Social posts and messages</div>
+    <div class="frag"><time>Any</time><strong>Visit Nepal</strong><br>Tourism-evening remarks</div>
+    <div class="frag"><time>Any</time><strong>State dinner</strong><br>A 60-second toast</div>
+  </div>
+  <div class="grid g3" style="margin-top:70px;gap:40px">
+    <div class="card frag"><small>Print</small><h3>An op-ed</h3>For a host-country newspaper</div>
+    <div class="card frag"><small>Sensitive</small><h3>A condolence note</h3>Short, sincere, no clichés</div>
+    <div class="card frag"><small>Everyday</small><h3>A thank-you letter</h3>After a visit or an event</div>
+  </div>
+  <p class="note">Festival months shift with the lunar calendar.</p>
+</section>
+
+<section class="slide">
+  <div class="kicker">The speech recipe</div>
+  <h2>Five ingredients, <em>one prompt</em></h2>
+  <div class="grid" style="grid-template-columns:720px 1fr;gap:70px;align-items:start">
+    <div>
+      <h3>Talk in minutes, not words</h3>
+      <div class="bars" style="margin-top:20px">
+        <div class="bar"><span>1 minute</span><i style="--v:20%"></i><b>~130</b></div>
+        <div class="bar"><span>3 minutes</span><i style="--v:60%"></i><b>~400</b></div>
+        <div class="bar"><span>5 minutes</span><i style="--v:100%"></i><b>~650</b></div>
+      </div>
+      <p class="note" style="font-size:22px">Words, at a typical formal speaking pace of about 130 a minute. Ask for the length in minutes and let the tool do the maths.</p>
+    </div>
+    <ol class="steps" style="margin-top:0">
+      <li class="frag"><strong>Audience</strong>: who is in the room?</li>
+      <li class="frag"><strong>Length</strong> in minutes</li>
+      <li class="frag"><strong>Three messages</strong>, no more</li>
+      <li class="frag"><strong>One anecdote</strong> from you: a real story it cannot invent</li>
+      <li class="frag"><strong>One Nepali line</strong>, checked by a native speaker</li>
+    </ol>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="kicker">The prompt · copy it</div>
+  <h2>Ask for a speech <em>like this</em></h2>
+  <div class="prompt">Draft a <b>[3]</b>-minute speech for Nepal's Ambassador at <b>[event, city]</b>.
+Audience: <b>[who is in the room]</b>.
+Three messages: <b>[1]</b>, <b>[2]</b>, <b>[3]</b>.
+Weave in this true story: <b>[your anecdote, two sentences]</b>.
+Tone: warm but formal. Short sentences that are easy to say aloud.
+Include one short line in Nepali with its English meaning.
+Give me THREE different openings first: a story, a question, a quote. Then the full draft using the first.
+Mark every fact I must check with [CHECK].</div>
+  <p class="note">The [CHECK] tags matter. Gemini will happily invent a “historic first visit” or a trade figure to make a speech sound better.</p>
+</section>
+
+<section class="slide">
+  <div class="kicker">Register · same thought, three voices</div>
+  <h2>Set the <em>tone dial</em></h2>
+  <div class="scale" style="height:200px;margin-top:10px">
+    <div class="track"></div>
+    <span class="end">Personal</span><span class="end r">Ceremonial</span>
+    <div class="w" style="--x:12%">Community event</div>
+    <div class="w" style="--x:50%">Reception</div>
+    <div class="w" style="--x:88%">State dinner</div>
+  </div>
+  <div class="grid g3" style="gap:30px;margin-top:20px">
+    <div class="reg frag" style="--rc:var(--c4)"><small>Personal</small>“Many of you have made [city] your second home, and every one of you carries a piece of Nepal with you.”</div>
+    <div class="reg frag" style="--rc:var(--c3)"><small>Warm-formal</small>“The friendship between our peoples is built, above all, by the people in this room.”</div>
+    <div class="reg frag" style="--rc:var(--c1)"><small>Ceremonial</small>“Excellencies, allow me to pay tribute to the enduring friendship between our two nations.”</div>
+  </div>
+  <p class="note">Name the room: “for a community event” works better than “make it friendlier”.</p>
+</section>
+
+<section class="slide">
+  <div class="kicker">Canvas · edit together</div>
+  <h2>Select a line, <em>say what to change</em></h2>
+  <div class="grid" style="grid-template-columns:1100px 1fr;gap:60px;align-items:start">
+    <div class="docmock" style="height:540px">
+      <div style="font:500 17px var(--mono);letter-spacing:.12em;color:var(--muted);margin-bottom:16px">CANVAS · VISIT NEPAL EVENING · DRAFT 2</div>
+      Excellencies, friends, namaste.<br>
+      Thank you for joining us this evening. <mark>Nepal is a land of unparalleled beauty, rich heritage and timeless traditions that have captivated travellers for centuries.</mark><br>
+      Tonight I want to share three reasons to visit…
+      <div class="popmenu frag" style="left:420px;top:240px">
+        <span>✎ Ask Gemini about this</span>
+        <span class="on">“Shorter, plainer, more personal”</span>
+        <span>Change tone ▸</span>
+        <span>Adjust length ▸</span>
+      </div>
+      <div class="frag" style="position:absolute;left:34px;right:34px;bottom:30px;border-left:4px solid var(--c4);padding-left:16px;color:var(--ink)">“The first time I walked into the hills above Pokhara, I understood why people come back.”</div>
+    </div>
+    <ul style="font-size:27px">
+      <li class="frag">Highlight just the clumsy sentence</li>
+      <li class="frag">Ask for a change in plain words</li>
+      <li class="frag">Only that part is rewritten. The rest stays</li>
+      <li class="frag">Export to Google Docs when it's done</li>
+    </ul>
+  </div>
+  <p class="menu-note">Mock-up · menu names as of Nov 2026 · check before class</p>
+</section>
+
+<section class="slide">
+  <div class="kicker">Nepali and other languages</div>
+  <h2>A wrong word at the podium <em>can't be taken back</em></h2>
+  <div class="flow" style="margin-top:20px">
+    <div class="node frag"><b>Gemini drafts</b>The Nepali line, plus a host-language version if you need one</div>
+    <span class="arrow frag">→</span>
+    <div class="node frag" style="border-top-color:var(--c3)"><b>Ask it back</b>“Translate your line word by word into English.” Spot any drift</div>
+    <span class="arrow frag">→</span>
+    <div class="node frag" style="border-top-color:var(--c4)"><b>A native speaker</b>Reads it aloud. Checks spelling, honorifics and tone</div>
+    <span class="arrow frag">→</span>
+    <div class="node frag" style="border-top-color:var(--c1)"><b>You approve</b>Only then does it go in the speech</div>
+  </div>
+  <p class="callout frag" style="margin-top:60px;font-size:38px">AI translation is a first draft. The level of respect (तपाईं or हजुर) is where it most often slips.</p>
+</section>
+
+<section class="slide bleed">
+  <div class="peaks"></div>
+  <div class="kicker">Exercise 1 · 15 minutes · on your own</div>
+  <h2>A 3-minute speech <em>for your host country</em></h2>
+  <ol class="steps" style="max-width:1150px">
+    <li>Pick a real upcoming event at your post: a reception, a festival, a tourism evening</li>
+    <li>Use the recipe prompt. Choose one of the three openings</li>
+    <li>Open it in Canvas. Fix two sentences by selecting them</li>
+    <li>Find every [CHECK]. Could you prove each one tomorrow?</li>
+  </ol>
+  <p class="deliver"><b>Share</b>Read your opening line aloud to the person beside you.</p>
+  <button class="timer" data-min="15">Start 15:00 timer</button>
+</section>
+
+<!-- ======================= GEMS ======================= -->
+<section class="slide">
+  <div class="kicker">Gems · standing context</div>
+  <h2>Say who you are once, <em>not every time</em></h2>
+  <div class="equal">
+    <div style="--ec:var(--c2)"><small>Day 1 · ChatGPT</small><b>Custom instructions</b>and Projects</div>
+    <span>≈</span>
+    <div style="--ec:var(--c1)"><small>Today · Gemini</small><b>Gems</b>a saved assistant with your rules</div>
+    <span>≈</span>
+    <div style="--ec:var(--ink)"><small>Day 3 · Claude</small><b>Projects</b>with instructions and files</div>
+  </div>
+  <p style="margin-top:50px;font-size:30px">Find it: <span class="path"><i>gemini.google.com</i><i>Gems</i><i>New Gem</i></span> &nbsp;Name it, paste instructions, add files if you like, save.</p>
+  <p class="menu-note">Menus as of Nov 2026 · check before class</p>
+</section>
+
+<section class="slide">
+  <div class="kicker">Gem instructions · copy and adapt</div>
+  <h2>Your <em>Embassy Speechwriter</em></h2>
+  <div class="prompt">You are the speechwriter for <b>[name]</b>, Ambassador of Nepal to <b>[country]</b>.
+Audience is usually: <b>[host officials / diaspora / business / students]</b>.
+House style: warm but formal; short sentences that are easy to say aloud; British spelling; no clichés such as "land of unparalleled beauty".
+Always: ask for the event, audience and length if I haven't given them; offer three openings; mark every fact to verify with [CHECK]; include one Nepali line with its English meaning, flagged for a native-speaker check.
+Never: invent statistics, quotes, dates or "historic firsts"; make promises on behalf of the Government of Nepal.</div>
+  <p class="note">Add a past speech you liked as a file, and tell the Gem to match its rhythm, not its facts.</p>
+</section>
+
+<section class="slide bleed">
+  <div class="peaks"></div>
+  <div class="kicker">Exercise 2 · 10 minutes</div>
+  <h2>Build your Gem, <em>then test it</em></h2>
+  <ol class="steps" style="max-width:1150px">
+    <li>Create a new Gem called “Embassy Speechwriter”. Paste and adapt the instructions</li>
+    <li>Test it with one line: “A Tihar greeting for our community social media page.”</li>
+    <li>Did it ask for what was missing? Did it mark facts with [CHECK]? If not, tighten the instructions</li>
+  </ol>
+  <button class="timer" data-min="10">Start 10:00 timer</button>
+</section>
+
+<!-- ======================= GEMINI PRIVACY ======================= -->
+<section class="slide">
+  <div class="kicker">Gemini privacy</div>
+  <h2>What happens <em>to what you type?</em></h2>
+  <div class="grid g2" style="gap:70px;align-items:start">
+    <div>
+      <h3>Gemini Apps Activity</h3>
+      <p style="font-size:26px;margin:16px 0"><span class="switch on"></span> &nbsp;On: chats are saved to your account and may be used to improve Google's products</p>
+      <p style="font-size:26px" class="frag"><span class="switch"></span> &nbsp;Off: new chats leave your history, though Google still holds them briefly (up to about 72 hours) to run the service</p>
+      <p style="margin-top:22px;font-size:26px">Find it: <span class="path"><i>Settings &amp; help</i><i>Activity</i><i>Turn off</i></span></p>
+      <p class="menu-note">Menus and retention as of Nov 2026 · check Google's notice</p>
+    </div>
+    <div>
+      <div class="card frag" style="margin-bottom:26px;font-size:25px"><small>Human review</small>Google says trained reviewers read some conversations to improve quality. Its own advice: don't enter anything you wouldn't want a reviewer to see.</div>
+      <div class="card frag" style="font-size:25px"><small>Personal vs work</small>A ministry Google Workspace account runs under the organisation's agreement with Google, with different rules from personal Gmail. Ask IT which you have.</div>
+    </div>
+  </div>
+  <div class="grid g3 frag" style="gap:24px;margin-top:30px;font-size:24px">
+    <div class="card green"><strong>Green</strong> · public speeches, published reports</div>
+    <div class="card amber"><strong>Amber</strong> · internal drafts: anonymise first</div>
+    <div class="card red"><strong>Red</strong> · classified, personal data, positions: never</div>
+  </div>
+</section>
+
+<section class="slide bleed">
+  <div class="peaks"></div>
+  <div class="kicker">Break</div>
+  <p class="big">Five minutes. <em>Then: your documents start answering back.</em></p>
+  <button class="timer" data-min="5">Start 5:00 timer</button>
+</section>
+
+<!-- ======================= PART 2 · NOTEBOOKLM ======================= -->
+<section class="slide">
+  <div class="kicker">Part 2 · NotebookLM · notebooklm.google.com</div>
+  <h2>Closed-book exam <em>vs open-book exam</em></h2>
+  <div class="grid g2" style="gap:70px">
+    <div>
+      <svg viewBox="0 0 600 340" style="width:100%;height:340px" aria-label="A head answering from memory">
+        <circle cx="180" cy="200" r="110" fill="none" stroke="var(--ink)" stroke-width="5"/>
+        <circle cx="380" cy="90" r="60" fill="#fff" stroke="var(--muted)" stroke-width="3"/><circle cx="300" cy="150" r="14" fill="#fff" stroke="var(--muted)" stroke-width="3"/><circle cx="270" cy="175" r="8" fill="#fff" stroke="var(--muted)" stroke-width="3"/>
+        <text x="380" y="106" text-anchor="middle" font-family="Young Serif" font-size="56" fill="var(--crimson)">?</text>
+        <text x="180" y="210" text-anchor="middle" font-family="JetBrains Mono" font-size="22" fill="var(--muted)">MEMORY</text>
+      </svg>
+      <h3>Gemini, ChatGPT: closed book</h3><p class="small muted">Answer from what they absorbed in training, or from a web search. Gaps get filled with plausible guesses.</p>
+    </div>
+    <div>
+      <svg class="draw" viewBox="0 0 600 340" style="width:100%;height:340px" aria-label="An answer linked to passages in documents">
+        <g fill="#fff" stroke="var(--line)" stroke-width="3"><rect x="20" y="30" width="150" height="190"/><rect x="40" y="130" width="150" height="190"/></g>
+        <g fill="var(--line)"><rect x="40" y="55" width="110" height="10"/><rect x="40" y="80" width="90" height="10"/><rect x="60" y="160" width="110" height="10"/><rect x="60" y="185" width="80" height="10"/></g>
+        <rect x="40" y="105" width="110" height="12" fill="#fde3a7"/><rect x="60" y="210" width="110" height="12" fill="#fde3a7"/>
+        <rect x="370" y="110" width="210" height="120" fill="#fff" stroke="var(--c4)" stroke-width="4"/>
+        <text x="475" y="165" text-anchor="middle" font-family="Young Serif" font-size="26" fill="var(--ink)">Answer</text><text x="475" y="198" text-anchor="middle" font-family="JetBrains Mono" font-size="18" fill="var(--c4)">[1] [2]</text>
+        <path pathLength="1" d="M150 111 C260 111 290 150 370 150" fill="none" stroke="var(--c4)" stroke-width="4"/>
+        <path class="d2" pathLength="1" d="M170 216 C270 216 300 190 370 190" fill="none" stroke="var(--c4)" stroke-width="4"/>
+      </svg>
+      <h3>NotebookLM: open book</h3><p class="small muted">Answers only from <strong>your</strong> sources, and every claim points to the passage. Fewer inventions, not zero.</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="kicker">What you can feed it</div>
+  <h2>Your sources, <em>one notebook</em></h2>
+  <svg class="draw" viewBox="0 0 1680 540" style="width:1580px;height:508px" role="img" aria-label="Six kinds of source flowing into one notebook">
+    <g font-family="Hanken Grotesk" font-size="28" fill="var(--ink)">
+      <g transform="translate(0,10)"><rect width="430" height="70" rx="10" fill="#fff" stroke="var(--c1)" stroke-width="3"/><text x="24" y="46">PDF · reports, policies</text></g>
+      <g transform="translate(0,95)"><rect width="430" height="70" rx="10" fill="#fff" stroke="var(--c2)" stroke-width="3"/><text x="24" y="46">Websites · official pages</text></g>
+      <g transform="translate(0,180)"><rect width="430" height="70" rx="10" fill="#fff" stroke="var(--c3)" stroke-width="3"/><text x="24" y="46">YouTube · speeches, talks</text></g>
+      <g transform="translate(0,265)"><rect width="430" height="70" rx="10" fill="#fff" stroke="var(--c4)" stroke-width="3"/><text x="24" y="46">Google Docs and Slides</text></g>
+      <g transform="translate(0,350)"><rect width="430" height="70" rx="10" fill="#fff" stroke="var(--ink)" stroke-width="3"/><text x="24" y="46">Pasted text · your notes</text></g>
+      <g transform="translate(0,435)"><rect width="430" height="70" rx="10" fill="#fff" stroke="var(--muted)" stroke-width="3"/><text x="24" y="46">Audio files</text></g>
+    </g>
+    <g fill="none" stroke="var(--line)" stroke-width="4">
+      <path pathLength="1" d="M430 45 C700 45 760 270 1000 270"/>
+      <path pathLength="1" d="M430 130 C700 130 760 270 1000 270"/>
+      <path pathLength="1" class="d2" d="M430 215 C700 215 760 270 1000 270"/>
+      <path pathLength="1" class="d2" d="M430 300 C700 300 760 270 1000 270"/>
+      <path pathLength="1" class="d3" d="M430 385 C700 385 760 270 1000 270"/>
+      <path pathLength="1" class="d3" d="M430 470 C700 470 760 270 1000 270"/>
+    </g>
+    <rect x="1000" y="120" width="420" height="300" rx="16" fill="var(--blue)"/>
+    <text x="1210" y="240" text-anchor="middle" font-family="Young Serif" font-size="46" fill="#f6f3ec">Your notebook</text>
+    <text x="1210" y="290" text-anchor="middle" font-family="JetBrains Mono" font-size="22" fill="#ff9fb1">ONE TOPIC · ONE NOTEBOOK</text>
+    <text x="1210" y="340" text-anchor="middle" font-family="Hanken Grotesk" font-size="24" fill="#dfe5f3">e.g. “Nepal–[host] trade, 2026”</text>
+  </svg>
+  <p class="note">The free plan allows dozens of sources per notebook (50 at the time of writing). Check the current limit before class.</p>
+</section>
+
+<section class="slide">
+  <div class="kicker">Interface tour · press → for each panel</div>
+  <h2>Three panels: <em>sources, chat, studio</em></h2>
+  <div class="three">
+    <div><h4>Sources</h4>
+      <div class="src"><i></i>Host-country trade report.pdf</div>
+      <div class="src"><i style="background:var(--c4)"></i>World Bank country page</div>
+      <div class="src"><i style="background:var(--c1)"></i>Minister's speech (YouTube)</div>
+      <div class="src"><i style="background:var(--c3)"></i>MoFA press release</div>
+      <span class="chipbtn" style="margin-top:auto;align-self:flex-start">＋ Add sources</span>
+    </div>
+    <div><h4>Chat</h4>
+      <div style="align-self:flex-end;background:var(--snow-2);padding:10px 14px;border-radius:14px">Which sectors grew fastest?</div>
+      <div>Two sectors stand out: services <span class="cite">1</span> and agro-processing <span class="cite">2</span>. The report notes the latest year's data is provisional <span class="cite">1</span>.</div>
+      <span class="chipbtn" style="margin-top:auto">Ask about your sources…</span>
+    </div>
+    <div><h4>Studio</h4>
+      <div class="grid g2" style="gap:10px">
+        <div class="tile">🎧 Audio Overview</div><div class="tile">▶ Video Overview</div>
+        <div class="tile">◉ Mind map</div><div class="tile">▤ Reports</div>
+        <div class="tile">✎ Flashcards</div><div class="tile">? Quiz</div>
+      </div>
+      <div class="tile" style="margin-top:auto;background:#fff;border:1px dashed var(--line)">Your saved notes appear here</div>
+    </div>
+    <span class="mark frag" style="--x:1%;--y:2.5%">1</span>
+    <span class="mark frag" style="--x:31.5%;--y:2.5%">2</span>
+    <span class="mark frag" style="--x:62.3%;--y:2.5%">3</span>
+  </div>
+  <div class="grid g3" style="margin-top:20px;gap:30px;font-size:23px">
+    <p class="frag"><strong>Sources:</strong> tick or untick which documents it may use</p>
+    <p class="frag"><strong>Chat:</strong> ask questions; answers carry numbered citations</p>
+    <p class="frag"><strong>Studio:</strong> turn sources into briefs, maps, audio</p>
+  </div>
+  <p class="menu-note">Mock-up of the layout as of Nov 2026 · source names illustrative</p>
+</section>
+
+<section class="slide">
+  <div class="kicker">Grounded answers · hover or tap each number</div>
+  <h2>Every claim <em>points to its page</em></h2>
+  <div class="browser" style="max-width:1560px">
+    <div class="bar"><i></i><i></i><i></i>NotebookLM · Nepal–[host] trade</div>
+    <div class="page" style="font-size:30px;line-height:1.8">
+      Exports from Nepal to [host] rose in the last fiscal year <span class="cite" data-tip="Source 1 · Trade report, p. 14: “Imports from Nepal increased compared with the previous year.” ✔ Exact.">1</span>,
+      led by carpets and tea <span class="cite" data-tip="Source 1 · Trade report, p. 16: the top-products table lists carpets and tea first. ✔ Exact.">2</span>.
+      The government <strong>has agreed</strong> to cut tariffs on Nepali goods <span class="cite" data-tip="Source 3 · Minister's speech, 12:40: “We are prepared to examine tariff questions.” ✘ Stretched: “examine” became “has agreed”.">3</span>.
+    </div>
+  </div>
+  <div style="margin-top:40px">
+    <span class="tag frag" style="background:#1f9d55">Exact: the page says it</span>
+    <span class="tag frag" style="background:var(--c3)">Stretched: the page says less</span>
+    <span class="tag frag" style="background:var(--c1)">Wrong: the page doesn't say it</span>
+  </div>
+  <p class="callout frag" style="margin-top:36px;font-size:36px">Citation 3 looks sourced, but “prepared to examine” is not “has agreed”. Click through before you quote.</p>
+  <p class="note">Illustrative example, not a real document.</p>
+</section>
+
+<section class="slide">
+  <div class="kicker">Studio · click each to see when to use it</div>
+  <h2>One set of sources, <em>many outputs</em></h2>
+  <div class="grid" style="grid-template-columns:1fr 340px;gap:60px;align-items:start">
+    <div class="grid g3" style="gap:24px">
+      <div class="flip" style="min-height:190px"><span class="tagm">Reports</span><span class="q">Briefing doc</span><div class="a">Key points from all sources on one page. A first draft of a brief.</div></div>
+      <div class="flip" style="min-height:190px"><span class="tagm">Reports</span><span class="q">Study guide · FAQ</span><div class="a">Questions and answers. Good before a meeting or a press conference.</div></div>
+      <div class="flip" style="min-height:190px"><span class="tagm">Reports</span><span class="q">Timeline</span><div class="a">Events in date order. Useful for the history of a negotiation.</div></div>
+      <div class="flip" style="min-height:190px"><span class="tagm">Visual</span><span class="q">Mind map</span><div class="a">Topics and how they connect. Click a branch to ask about it. Next slide.</div></div>
+      <div class="flip" style="min-height:190px"><span class="tagm">Listen</span><span class="q">Audio Overview</span><div class="a">Two AI voices discuss your sources, podcast-style. Choose length and language, and say what to focus on.</div></div>
+      <div class="flip" style="min-height:190px"><span class="tagm">Watch</span><span class="q">Video Overview</span><div class="a">A narrated slideshow made from your sources. Check every slide before sharing.</div></div>
+    </div>
+    <div class="phone sm" style="width:280px;height:500px"><div class="screen"><div class="player">
+      <span style="font:500 15px var(--mono);letter-spacing:.12em;color:#ff9fb1">AUDIO OVERVIEW</span>
+      <span style="font:400 28px/1.2 var(--display)">Nepal–[host] trade: what changed this year</span>
+      <div class="wave"><i style="--h:40px"></i><i style="--h:90px;animation-delay:.2s"></i><i style="--h:60px;animation-delay:.4s"></i><i style="--h:110px;animation-delay:.1s"></i><i style="--h:50px;animation-delay:.3s"></i><i style="--h:80px;animation-delay:.5s"></i><i style="--h:35px;animation-delay:.15s"></i><i style="--h:95px;animation-delay:.35s"></i><i style="--h:55px;animation-delay:.25s"></i></div>
+      <span style="font-size:18px;color:#dfe5f3">Listen in the car on the way to the meeting.</span>
+      <span style="margin-top:auto;font:500 16px var(--mono);color:#b8c5e6">▶ 0:00 ─────── 9:12</span>
+    </div></div></div>
+  </div>
+  <p class="note">The AI hosts can still misstate a source. Treat it as a briefing, not a quotable record.</p>
+</section>
+
+<section class="slide">
+  <div class="kicker">Mind map · press → to grow it</div>
+  <h2>See the whole topic <em>at a glance</em></h2>
+  <svg class="mm" viewBox="0 0 1680 640" style="width:1520px;height:580px" role="img" aria-label="Mind map of a Nepal and host-country relations notebook">
+    <g fill="none" stroke="var(--line)" stroke-width="4">
+      <path d="M840 320 C700 320 640 120 480 120"/><path d="M840 320 C700 320 640 520 480 520"/>
+      <path d="M840 320 C980 320 1040 120 1200 120"/><path d="M840 320 C980 320 1040 520 1200 520"/>
+    </g>
+    <rect x="650" y="275" width="380" height="90" rx="45" fill="var(--blue)"/>
+    <text x="840" y="331" text-anchor="middle" font-family="Young Serif" font-size="32" fill="#f6f3ec">Nepal – [host]</text>
+    <g class="frag"><rect x="250" y="88" width="230" height="64" rx="32" fill="#fff" stroke="var(--c1)" stroke-width="3"/><text class="n" x="365" y="129" text-anchor="middle">Trade</text>
+      <path d="M250 120 C200 120 190 60 140 60 M250 120 H140 M250 120 C200 120 190 180 140 180" fill="none" stroke="var(--line)" stroke-width="3"/>
+      <text class="s" x="130" y="66" text-anchor="end">Top exports</text><text class="s" x="130" y="127" text-anchor="end">Tariffs</text><text class="s" x="130" y="187" text-anchor="end">Trade fairs</text></g>
+    <g class="frag"><rect x="1200" y="88" width="270" height="64" rx="32" fill="#fff" stroke="var(--c2)" stroke-width="3"/><text class="n" x="1335" y="129" text-anchor="middle">Labour mobility</text>
+      <path d="M1470 120 C1520 120 1530 60 1580 60 M1470 120 H1580 M1470 120 C1520 120 1530 180 1580 180" fill="none" stroke="var(--line)" stroke-width="3"/>
+      <text class="s" x="1590" y="66">MoU</text><text class="s" x="1590" y="127">Welfare</text><text class="s" x="1590" y="187">Remittances</text></g>
+    <g class="frag"><rect x="250" y="488" width="230" height="64" rx="32" fill="#fff" stroke="var(--c3)" stroke-width="3"/><text class="n" x="365" y="529" text-anchor="middle">Tourism</text>
+      <path d="M250 520 C200 520 190 460 140 460 M250 520 H140 M250 520 C200 520 190 580 140 580" fill="none" stroke="var(--line)" stroke-width="3"/>
+      <text class="s" x="130" y="466" text-anchor="end">Flights</text><text class="s" x="130" y="527" text-anchor="end">Visas</text><text class="s" x="130" y="587" text-anchor="end">Promotion</text></g>
+    <g class="frag"><rect x="1200" y="488" width="270" height="64" rx="32" fill="#fff" stroke="var(--c4)" stroke-width="3"/><text class="n" x="1335" y="529" text-anchor="middle">Development</text>
+      <path d="M1470 520 C1520 520 1530 460 1580 460 M1470 520 H1580 M1470 520 C1520 520 1530 580 1580 580" fill="none" stroke="var(--line)" stroke-width="3"/>
+      <text class="s" x="1590" y="466">Grants</text><text class="s" x="1590" y="527">Scholarships</text><text class="s" x="1590" y="587">Climate</text></g>
+  </svg>
+  <p class="note">Illustrative. Your map is built only from topics in your own sources, so a missing branch tells you which source to add.</p>
+</section>
+
+<!-- ======================= USE CASE: MINISTERIAL BRIEF ======================= -->
+<section class="slide">
+  <div class="kicker">Use case · the ministerial brief</div>
+  <h2>From five documents <em>to one page</em></h2>
+  <div class="flow">
+    <div class="node frag" style="border-top-color:var(--c2)"><b>1 · Gather</b>3–5 public documents: a host trade or policy report, a World Bank or UN country page, a Nepal policy, a recent speech</div>
+    <span class="arrow frag">→</span>
+    <div class="node frag" style="border-top-color:var(--c3)"><b>2 · Ask</b>Three questions a minister would ask. Read the citations</div>
+    <span class="arrow frag">→</span>
+    <div class="node frag" style="border-top-color:var(--c4)"><b>3 · Draft</b>Use the brief prompt, or Studio's briefing doc as a start</div>
+    <span class="arrow frag">→</span>
+    <div class="node frag" style="border-top-color:var(--c1)"><b>4 · Check</b>Click two citations per page. Fix anything stretched. Sign it off yourself</div>
+  </div>
+  <div class="prompt frag" style="margin-top:40px">Using only these sources, draft a one-page brief for Nepal's <b>[Foreign Minister]</b> ahead of a meeting with <b>[host counterpart]</b>: 3 key facts with figures and years, 2 opportunities for Nepal, 2 sensitivities, and 3 suggested talking points. Cite every sentence. If the sources don't cover something, write "not in sources".</div>
+</section>
+
+<section class="slide bleed">
+  <div class="peaks"></div>
+  <div class="kicker">Exercise 3 · 20 minutes · pairs</div>
+  <h2>A one-page brief <em>with citations</em></h2>
+  <ol class="steps" style="max-width:1200px">
+    <li>New notebook: “Nepal–[your host country]”. Add 3–5 public sources (links or PDFs)</li>
+    <li>Run the brief prompt. Then ask: “What do these sources NOT tell us?”</li>
+    <li>Click two citations. Label each exact, stretched or wrong</li>
+    <li>Bonus: generate a short Audio Overview and listen to the first minute</li>
+  </ol>
+  <p class="deliver"><b>Report back</b>One citation you checked, and whether it held up.</p>
+  <button class="timer" data-min="20">Start 20:00 timer</button>
+</section>
+
+<section class="slide">
+  <div class="kicker">Limits · click each</div>
+  <h2>Open book <em>is not infallible</em></h2>
+  <div class="grid g3" style="gap:30px">
+    <div class="flip" style="min-height:280px"><span class="tagm">Garbage in</span><span class="q">Only as good as its sources</span><div class="a">An outdated report gives outdated answers, with a perfectly correct citation. Check the date of every source.</div></div>
+    <div class="flip" style="min-height:280px"><span class="tagm">Misreading</span><span class="q">It can still stretch a passage</span><div class="a">“May grow” becomes “is growing”. Tables and scanned PDFs are misread most often. That's why you click.</div></div>
+    <div class="flip" style="min-height:280px"><span class="tagm">Privacy</span><span class="q">Uploads leave your desk</span><div class="a">Google says it doesn't train its models on personal NotebookLM sources, but your files still sit on its servers. Public documents only, unless your ministry has approved it.</div></div>
+  </div>
+  <p class="callout frag" style="margin-top:50px;font-size:38px">NotebookLM shortens the reading. It doesn't replace the reader.</p>
+  <p class="menu-note">Data policy as of Nov 2026 · check Google's notice before class</p>
+</section>
+
+<!-- ======================= WRAP-UP ======================= -->
+<section class="slide">
+  <div class="kicker">Which tool when · press → to fill in</div>
+  <h2>Three tools, <em>three jobs</em></h2>
+  <table class="mat">
+    <tr><th>The task</th><th>ChatGPT</th><th>Gemini</th><th>NotebookLM</th></tr>
+    <tr class="frag"><td>A quick social post with an image</td><td><span class="dot"></span></td><td><span class="dot half"></span></td><td></td></tr>
+    <tr class="frag"><td>A speech, toast or greeting</td><td><span class="dot half"></span></td><td><span class="dot"></span></td><td></td></tr>
+    <tr class="frag"><td>A draft from my own Gmail or Drive</td><td><span class="dot half"></span></td><td><span class="dot"></span></td><td></td></tr>
+    <tr class="frag"><td>Fresh news from the web, with links</td><td><span class="dot"></span></td><td><span class="dot"></span></td><td></td></tr>
+    <tr class="frag"><td>Answers only from documents I trust</td><td></td><td></td><td><span class="dot" style="--dc:var(--c4)"></span></td></tr>
+    <tr class="frag"><td>A brief I can check line by line</td><td></td><td></td><td><span class="dot" style="--dc:var(--c4)"></span></td></tr>
+  </table>
+  <p class="note"><span class="dot" style="width:22px;height:22px;vertical-align:-3px"></span> best fit &nbsp; <span class="dot half" style="width:16px;height:16px;vertical-align:-3px"></span> works too</p>
+</section>
+
+<section class="slide bleed">
+  <div class="peaks"></div>
+  <div class="kicker">End of Day 02</div>
+  <p class="big">Gemini helps you <em>say it.</em> NotebookLM helps you <em>prove it.</em></p>
+  <p class="lead" style="margin-top:40px">Tomorrow: Claude, and skills that let it make infographics, PowerPoint decks and video.</p>
+  <p class="note"><a href="day3.html">Open Day 03 →</a> &nbsp;·&nbsp; <a href="index.html">Back to all days</a></p>
+</section>
+
+</main></div>
+<script src="assets/site.js"></script>
+</body>
+</html>

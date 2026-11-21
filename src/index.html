@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI for Ambassadors</title>
+<link rel="stylesheet" href="assets/site.css">
+<style>
+  /* === HUB PAGE (responsive, scrolls normally; decks use the fixed stage) === */
+  body { background: var(--snow); color: var(--ink); font: 400 clamp(16px, 1.15vw, 19px)/1.55 var(--body); }
+  .wrap { max-width: 1200px; margin: 0 auto; padding: 0 clamp(16px, 4vw, 48px); }
+  .mono { font: 500 .78em var(--mono); letter-spacing: .14em; text-transform: uppercase; }
+  h1, h2, h3 { font-family: var(--display); font-weight: 400; letter-spacing: -.015em; line-height: 1.05; }
+  h2 { font-size: clamp(30px, 4vw, 48px); margin-bottom: 28px; }
+  h2 em, h1 span { font-style: normal; color: var(--crimson); }
+  section { padding: clamp(48px, 8vw, 96px) 0; border-top: 1px solid var(--line); }
+
+  /* Hero: split cream / Nepal-blue panel */
+  .hero { display: grid; grid-template-columns: 1.5fr 1fr; min-height: min(88vh, 820px); border: 0; padding: 0; }
+  .hero-left { padding: clamp(40px, 8vw, 110px) clamp(16px, 6vw, 96px); display: flex; flex-direction: column; justify-content: center; }
+  .hero-left .mono { color: var(--crimson); }
+  .hero h1 { font-size: clamp(48px, 7.4vw, 124px); margin: 28px 0; }
+  .hero p { font-size: clamp(18px, 1.6vw, 24px); color: var(--slate); max-width: 34em; }
+  .hero-right { position: relative; background: var(--blue); overflow: hidden; min-height: 260px; }
+  .hero-right .peaks { position: absolute; inset: 0; }
+  .hero-right .tally { position: absolute; right: clamp(16px, 4vw, 56px); bottom: clamp(16px, 4vw, 56px); color: var(--snow); text-align: right; }
+  .hero-right .tally b { display: block; font: 400 clamp(56px, 8vw, 120px)/1 var(--display); margin-bottom: 12px; }
+  .rule { margin-top: 32px; padding-left: 16px; border-left: 4px solid var(--crimson); font-weight: 600; }
+
+  /* Day cards */
+  .days { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(16px, 2.4vw, 32px); }
+  .day { display: flex; flex-direction: column; background: #fff; border-top: 8px solid var(--crimson); padding: 28px; text-decoration: none; color: inherit; transition: transform .3s var(--ease), box-shadow .3s var(--ease); }
+  .day:nth-child(2) { border-color: var(--blue); } .day:nth-child(3) { border-color: var(--ink); }
+  .day:hover, .day:focus-visible { transform: translateY(-4px); box-shadow: 0 18px 40px rgba(13, 21, 48, .12); outline: none; }
+  .day .num { font: 400 72px/1 var(--display); color: var(--crimson); }
+  .day:nth-child(2) .num { color: var(--blue); } .day:nth-child(3) .num { color: var(--ink); }
+  .day h3 { font-size: 28px; margin: 12px 0; }
+  .day dl { font-size: .92em; color: var(--slate); margin: 8px 0 24px; }
+  .day dt { font: 500 .72em var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin-top: 12px; }
+  .day .go { margin-top: auto; font-weight: 800; color: var(--crimson); }
+
+  /* Toolkit + setup */
+  .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: clamp(20px, 3vw, 40px); }
+  .col { border-top: 6px solid var(--crimson); padding-top: 16px; }
+  .col:nth-child(3n+2) { border-color: var(--blue); } .col:nth-child(3n) { border-color: var(--ink); }
+  .col h3 { font-size: 26px; margin-bottom: 8px; }
+  .col ul { padding-left: 1.1em; } .col li { margin: 4px 0; }
+  .col .mono { color: var(--muted); display: block; margin-bottom: 4px; }
+
+  /* Prompt library */
+  .library { display: grid; gap: 20px; }
+  .library .prompt { font-size: clamp(13px, 1vw, 15px); line-height: 1.6; padding: 22px 110px 22px 26px; }
+  .library h3 { font-size: 22px; margin-bottom: 8px; }
+
+  .me { display: grid; grid-template-columns: 260px 1fr; gap: clamp(24px, 4vw, 56px); align-items: center; }
+  .me img { width: 100%; aspect-ratio: 2 / 3; object-fit: cover; border-bottom: 8px solid var(--crimson); }
+  .me .mono { color: var(--crimson); }
+  .me h3 { font-size: clamp(32px, 3.6vw, 48px); margin: 8px 0 16px; }
+  .check li { margin: 6px 0; }
+  footer { padding: 40px 0 56px; border-top: 1px solid var(--line); color: var(--muted); }
+
+  @media (max-width: 860px) {
+    .hero { grid-template-columns: 1fr; min-height: 0; }
+    .days { grid-template-columns: 1fr; }
+    .me { grid-template-columns: 1fr; } .me img { max-width: 260px; }
+    .library .prompt { padding: 56px 18px 18px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- === HERO === -->
+<header class="hero">
+  <div class="hero-left">
+    <div class="mono">DiploTech · 30 November – 2 December · 2 hours a day</div>
+    <h1>AI for<br><span>Ambassadors</span></h1>
+    <p>Three sessions, one tool family each. Install it, set it up, use it for real embassy work, and learn what never to paste into it.</p>
+    <p class="rule">AI drafts. The diplomat decides.</p>
+  </div>
+  <div class="hero-right"><div class="peaks"></div><div class="tally mono"><b>3</b>days · 4 tools · 6 hours</div></div>
+</header>
+
+<main>
+<!-- === TRAINER === -->
+<section><div class="wrap me">
+  <img src="assets/trainer.webp" alt="Pravesh Chapagain" width="360" height="540">
+  <div>
+    <span class="mono">Your trainer</span>
+    <h3>Pravesh Chapagain</h3>
+    <p class="mono" style="color:var(--muted)">Founder &amp; CTO, Nevasce</p>
+    <p style="margin-top:16px;max-width:38em">Nevasce is an independent AI technology company that builds apps, websites and digital systems. Pravesh leads its engineering and works with these tools every day.</p>
+  </div>
+</div></section>
+
+<!-- === THE THREE DAYS === -->
+<section><div class="wrap">
+  <h2>Three days, <em>three toolkits</em></h2>
+  <div class="days">
+    <a class="day" href="day1.html">
+      <span class="mono">Day 01 · 30 Nov</span><span class="num">01</span>
+      <h3>ChatGPT</h3>
+      <dl><dt>Set up</dt><dd>Install it, find your way around, and give it your standing context with custom instructions, memory and Projects</dd><dt>Use it for</dt><dd>Social posts and images, quick research with sources, and connecting your email and files</dd><dt>Stay safe</dt><dd>Privacy settings, temporary chats, and what never to paste</dd></dl>
+      <span class="go">Open Day 1 slides →</span>
+    </a>
+    <a class="day" href="day2.html">
+      <span class="mono">Day 02 · 1 Dec</span><span class="num">02</span>
+      <h3>Gemini &amp; NotebookLM</h3>
+      <dl><dt>Gemini</dt><dd>Speeches, statements and creative drafts, with Gems for your house style and your Google account linked in</dd><dt>NotebookLM</dt><dd>Research grounded in your own documents: cited answers, briefing notes, audio overviews and mind maps</dd><dt>Stay safe</dt><dd>Checking every citation, and Google activity settings</dd></dl>
+      <span class="go">Open Day 2 slides →</span>
+    </a>
+    <a class="day" href="day3.html">
+      <span class="mono">Day 03 · 2 Dec</span><span class="num">03</span>
+      <h3>Claude &amp; skills</h3>
+      <dl><dt>Claude</dt><dd>Careful drafting and long documents, with Projects for standing context</dd><dt>Skills</dt><dd>What skills are, how they extend Claude, and how to install them</dd><dt>Make</dt><dd>An infographic, a PowerPoint deck and a short video</dd></dl>
+      <span class="go">Open Day 3 slides →</span>
+    </a>
+  </div>
+  <p class="mono" style="margin-top:28px;color:var(--muted)">In the slides: ← → arrow keys, swipe, or the buttons at the bottom right</p>
+</div></section>
+
+<!-- === TOOLKIT === -->
+<section><div class="wrap">
+  <h2>Pick the tool <em>for the task</em></h2>
+  <div class="cols" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr))">
+    <div class="col"><span class="mono">Everyday all-rounder</span><h3>ChatGPT</h3><ul><li>Social posts and images</li><li>Quick research with sources</li><li>Rewriting for different audiences</li></ul></div>
+    <div class="col"><span class="mono">Writing, in Google</span><h3>Gemini</h3><ul><li>Speeches and creative drafts</li><li>Works with Gmail, Docs and Drive</li><li>Gems that keep your house style</li></ul></div>
+    <div class="col"><span class="mono">Your documents</span><h3>NotebookLM</h3><ul><li>Answers only from the sources you add</li><li>Every claim links to its page</li><li>Briefings, audio overviews, mind maps</li></ul></div>
+    <div class="col"><span class="mono">Careful work, real files</span><h3>Claude</h3><ul><li>Long documents and measured drafting</li><li>Infographics, PowerPoint decks, video</li><li>Skills that add new abilities</li></ul></div>
+  </div>
+</div></section>
+
+<!-- === SETUP === -->
+<section id="setup"><div class="wrap">
+  <h2>Before <em>Day 1</em></h2>
+  <p style="max-width:46em;margin-bottom:28px">Do this before the first session. Signing up in the room eats the time, and some government laptops block app installs, so check yours early. Menus change often: names below were correct in November 2026.</p>
+  <div class="cols">
+    <div class="col"><h3>Create accounts</h3><ul class="check"><li><strong>chatgpt.com</strong>: free works; image generation is limited on the free plan</li><li><strong>gemini.google.com</strong> and <strong>notebooklm.google.com</strong>: free, with a Google account</li><li><strong>claude.ai</strong>: Day 3's skills, decks and video need a paid plan (Pro or above)</li></ul></div>
+    <div class="col"><h3>Install the apps</h3><ul class="check"><li>ChatGPT and Claude: desktop apps for Mac and Windows, plus phone apps</li><li>Gemini: phone app; on a laptop, use the website</li><li>NotebookLM: website, plus a phone app</li></ul></div>
+    <div class="col"><h3>The traffic-light rule</h3><ul><li><strong>Green:</strong> public material, paste freely</li><li><strong>Amber:</strong> anonymise first</li><li><strong>Red:</strong> never paste classified material, personal data or negotiating positions</li></ul></div>
+  </div>
+</div></section>
+
+<!-- === SKILLS DOWNLOADS === -->
+<section id="skills"><div class="wrap">
+  <h2>Claude <em>skills</em></h2>
+  <p style="max-width:46em;margin-bottom:28px">A skill is a packaged set of instructions that Claude loads for one kind of task, and it can run code for you. We use two of them on Day 3, alongside the PowerPoint skill that Claude already has built in. They need a paid Claude plan, with <strong>code execution and file creation</strong> switched on in Settings → Capabilities. Upload the ZIP there as a skill.</p>
+  <div class="cols">
+    <div class="col"><span class="mono">Day 3</span><h3>Diplomatic infographic</h3><p>Turns verified figures into an accurate one-page infographic (PNG), with a sources footer and a checklist for verifying every number.</p><p style="margin-top:12px"><a class="go" href="downloads/diplomatic-infographic.zip" download style="color:var(--crimson);font-weight:800">Download ZIP →</a></p></div>
+    <div class="col"><span class="mono">Day 3</span><h3>Diplomatic video</h3><p>Turns an approved script and images into a short captioned MP4 and subtitle file using ffmpeg. Claude runs the ffmpeg commands, so you never type any.</p><p style="margin-top:12px"><a class="go" href="downloads/diplomatic-video.zip" download style="color:var(--crimson);font-weight:800">Download ZIP →</a></p></div>
+  </div>
+</div></section>
+
+<!-- === PROMPT BOOK === -->
+<section id="library"><div class="wrap">
+  <h2>The Monday-morning <em>prompt book</em></h2>
+  <p style="max-width:46em;margin-bottom:28px">Thirteen prompts for the questions diplomats answer every day. Copy one, fill in the <b style="color:var(--crimson)">[brackets]</b>, and check everything before it leaves your desk.</p>
+  <div class="library">
+    <div><span class="mono" style="color:var(--muted)">Every morning</span><h3>What happened overnight, and does it matter for Nepal?</h3><div class="prompt">Search the news from the last 24 hours about <b>[country / topic]</b>. Give me the 5 developments that matter most for Nepal, one bullet each, with a link to an official or reputable source for every bullet. Say clearly if something is unconfirmed.</div></div>
+    <div><span class="mono" style="color:var(--muted)">Reading</span><h3>What did they really mean?</h3><div class="prompt">Here is a statement by <b>[name, title]</b>. For each key sentence, tell me what is actually committed, what is only hoped for or hedged, and what is left unsaid. Quote the exact words each time.
+<b>[paste statement]</b></div></div>
+    <div><span class="mono" style="color:var(--muted)">Before a meeting</span><h3>Who am I meeting, and what do they want?</h3><div class="prompt">Using ONLY the profile and documents below, prepare a one-page note on <b>[name]</b> before my meeting: their stated priorities, what they are likely to ask of Nepal, and three topics to avoid. Mark anything you are inferring.
+<b>[paste profile / public statements]</b></div></div>
+    <div><span class="mono" style="color:var(--muted)">Before a meeting</span><h3>Rehearse the conversation</h3><div class="prompt">Role-play as <b>[title]</b> of <b>[country]</b> in a meeting with Nepal's Ambassador about <b>[topic]</b>, based on their public positions below. Push back realistically. After 6 exchanges, step out of the role and tell me where I conceded too much or was unclear.
+<b>[paste positions]</b></div></div>
+    <div><span class="mono" style="color:var(--muted)">In public</span><h3>What can I say, and what must I not say?</h3><div class="prompt">Draft 3 talking points and 3 "lines to take" for press questions on <b>[topic]</b>. Use only the facts below. Avoid any word that commits the Government of Nepal (will, guarantee, ensure). Flag anything sensitive.
+FACTS: <b>[paste]</b></div></div>
+    <div><span class="mono" style="color:var(--muted)">Reporting</span><h3>What do I tell Kathmandu?</h3><div class="prompt">Turn my rough notes below into a record of conversation for headquarters: who said what (attributed accurately), what was agreed, what was left open, and recommended follow-ups. Neutral, factual tone. Do not add anything not in my notes.
+<b>[paste notes]</b></div></div>
+    <div><span class="mono" style="color:var(--muted)">Correspondence</span><h3>How do I reply?</h3><div class="prompt">Draft a <b>[note verbale / letter]</b> from the Embassy of Nepal to <b>[recipient]</b> to <b>[purpose: accept / decline / request / thank]</b>. Formal diplomatic register, standard courtesy openings and closings, under <b>[N]</b> words.</div></div>
+    <div><span class="mono" style="color:var(--muted)">Research</span><h3>Is there an opportunity for Nepal?</h3><div class="prompt">Using only official government, central bank, UN, World Bank, WTO or UNCTAD sources, what are the current opportunities for Nepal to expand <b>[sector]</b> trade or investment with <b>[country]</b>? Give every figure with its year, and cite the source for each one.</div></div>
+    <div><span class="mono" style="color:var(--muted)">Consular</span><h3>A citizen is in trouble. What now?</h3><div class="prompt">Using only the anonymised facts below (people are CITIZEN A, B…), draft a checklist of immediate consular actions for the next 24 hours, and the questions we must answer before saying anything publicly.
+<b>[paste anonymised facts]</b></div></div>
+    <div><span class="mono" style="color:var(--muted)">Protocol</span><h3>What's the correct form?</h3><div class="prompt">What is the correct form of address, salutation and closing for a letter from Nepal's Ambassador to <b>[title]</b> in <b>[country]</b>? List anything I should check with the host Ministry's protocol office.</div></div>
+    <div><span class="mono" style="color:var(--muted)">Misinformation</span><h3>Something false about Nepal is spreading. Do we respond?</h3><div class="prompt">A post claims: <b>[claim]</b>. Help me decide whether to respond. List what we can confirm, what we cannot, the risks of responding and of staying silent, and draft a two-line holding statement using confirmed facts only.</div></div>
+    <div><span class="mono" style="color:var(--muted)">Speeches</span><h3>I need a speech by this evening</h3><div class="prompt">Draft a <b>[N]</b>-minute speech for Nepal's Ambassador at <b>[event]</b>. Audience: <b>[who]</b>. Three messages: <b>[1, 2, 3]</b>. Warm but formal. Include one short line in Nepali, and mark every fact I must verify.</div></div>
+    <div><span class="mono" style="color:var(--muted)">Before sending anything</span><h3>Safety review</h3><div class="prompt">Review the draft below as a cautious senior diplomat. List every claim not supported by the facts I provided, every phrase that commits the government to something, and every detail that should not be public. Suggest safer wording for each.
+FACTS: <b>[paste]</b>
+DRAFT: <b>[paste]</b></div></div>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap mono">DiploTech · Three-day AI curriculum for ambassadors · For participants only</div></footer>
+<script src="assets/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+name: Deploy encrypted site
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Encrypt with the SITE_PASSWORD secret
+        env:
+          SITE_PASSWORD: ${{ secrets.SITE_PASSWORD }}
+        run: |
+          test -n "$SITE_PASSWORD" || { echo "::error::Add the SITE_PASSWORD repository secret"; exit 1; }
+          # Same salt on every page, so one login (with "Remember me") unlocks the hub and all three decks.
+          npx --yes staticrypt@3.5.4 src/*.html -p "$SITE_PASSWORD" -d _site -c false --short --remember 30 \
+            --salt d7c2492c4340e8fe688e1d4c70bb614a \
+            --template-title "DiploTech AI Training" \
+            --template-instructions "Enter the password shared by the training team." \
+            --template-color-primary "#003893" --template-color-secondary "#f6f3ec"
+          # Styles and script hold no training content, so they ship unencrypted.
+          cp -r src/assets _site/assets
+          # Package each Claude skill folder as a ZIP for participants to upload.
+          mkdir -p _site/downloads
+          for d in skills/*/; do (cd skills && zip -qr "../_site/downloads/$(basename "$d").zip" "$(basename "$d")"); done
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - id: deployment
+        uses: actions/deploy-pages@v4
