@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exercise Pack</title>
+<link rel="stylesheet" href="assets/site.css">
+<style>
+  body { background: var(--snow); color: var(--ink); font: 400 clamp(16px, 1.1vw, 18px)/1.6 var(--body); }
+  .wrap { max-width: 1000px; margin: 0 auto; padding: 0 clamp(16px, 4vw, 40px); }
+  .mono { font: 500 .78em var(--mono); letter-spacing: .14em; text-transform: uppercase; }
+  h1, h2, h3 { font-family: var(--display); font-weight: 400; line-height: 1.1; }
+  h1 { font-size: clamp(40px, 6vw, 72px); margin: 16px 0; } h1 span, h2 em { font-style: normal; color: var(--crimson); }
+  h2 { font-size: clamp(28px, 3.4vw, 40px); margin: 0 0 8px; }
+  h3 { font-size: 22px; margin: 28px 0 8px; }
+  header { padding: clamp(40px, 7vw, 80px) 0 32px; }
+  header p { color: var(--slate); max-width: 40em; }
+  nav { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
+  nav a { font: 500 14px var(--mono); padding: 6px 12px; background: #fff; border: 1px solid var(--line); color: var(--ink); text-decoration: none; }
+  nav a:hover { border-color: var(--crimson); }
+  section { padding: 48px 0; border-top: 1px solid var(--line); }
+  .tag { display: inline-block; font: 500 13px var(--mono); letter-spacing: .1em; color: #fff; background: var(--blue); padding: 3px 10px; margin-bottom: 12px; }
+  .tag.d2 { background: var(--c4); } .tag.d3 { background: var(--crimson); }
+  .task { background: #fff; border-left: 6px solid var(--crimson); padding: 18px 22px; margin: 16px 0; }
+  .task b { font-weight: 800; }
+  .doc, .prompt { font-size: 15px; line-height: 1.6; padding: 22px 110px 22px 26px; margin: 12px 0; }
+  .doc { white-space: pre-wrap; background: #fff; border: 1px solid var(--line); font-family: var(--body); position: relative; }
+  table { width: 100%; border-collapse: collapse; background: #fff; margin: 12px 0; font-size: 15px; }
+  th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--line); }
+  th { font: 500 13px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+  td.n { text-align: right; font-variant-numeric: tabular-nums; }
+  .note { color: var(--muted); font-size: .9em; }
+  .warn { background: #fff3f5; border-left: 6px solid var(--crimson); padding: 14px 18px; margin: 16px 0; }
+  .go { color: var(--crimson); font-weight: 800; }
+  footer { padding: 40px 0 56px; border-top: 1px solid var(--line); color: var(--muted); }
+  @media (max-width: 700px) { .doc, .prompt { padding: 56px 16px 16px; } table { font-size: 13px; } th, td { padding: 6px; } }
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="mono go" href="index.html" style="text-decoration:none">← Course home</a>
+  <div class="mono" style="color:var(--crimson);margin-top:24px">Artificial Intelligence in Diplomatic Practice</div>
+  <h1>Exercise <span>pack</span></h1>
+  <p>Every scenario used in class, ready to copy into the AI tool. The situations are real: Nepal–Japan relations in their 70th year, Nepal's 2025 tourism figures, published World Bank and ADB forecasts, the Nepal–Malaysia labour MoU, Japan's skilled-worker scheme. Where a scenario adds an event, a draft or a negotiating position for practice, it is marked <strong>practice scenario</strong> and is not an official position. Facts were checked in November 2026: check them again before you rely on them.</p>
+  <nav>
+    <a href="#d1-prompt">1A Vague prompt</a><a href="#d1-event">1B Event brief</a>
+    <a href="#d2-paraphrase">2A Paraphrase</a><a href="#d2-translate">2B Translate</a><a href="#d2-brainstorm">2C Brainstorm</a><a href="#d2-meeting">2D Meeting cycle</a><a href="#d2-search">2E Research plan</a><a href="#d2-docs">2F Two forecasts</a><a href="#d2-data">2G Tourism data</a><a href="#d2-brief">2H Bilateral brief</a>
+    <a href="#d3-chain">3A Prompt chain</a><a href="#d3-visual">3B Campaign visual</a><a href="#d3-negotiation">3C Negotiation</a><a href="#d3-daily">3D Daily brief</a><a href="#d3-embassy">3E Small embassy</a><a href="#d3-capstone">3F Capstone</a>
+  </nav>
+</div></header>
+
+<main class="wrap">
+
+<section id="d1-prompt">
+  <span class="tag">Day 1 · Exercise 1A</span>
+  <h2>Fix a <em>vague prompt</em></h2>
+  <div class="prompt">Write an invitation for our event.</div>
+  <div class="task"><b>Task.</b> Rebuild it with the seven parts: Role, Task, Context, Audience, Constraints, Format, Verification. Use the event brief in <a class="go" href="#d1-event">1B</a> for the facts. Compare the two outputs side by side.</div>
+</section>
+<section id="d1-event">
+  <span class="tag">Day 1 · Main exercise 1B</span>
+  <h2>Event brief: <em>Nepal–Japan Business and Tourism Seminar</em></h2>
+  <p>The anniversary is real; the seminar is a practice scenario.</p>
+  <table>
+    <tr><th>Item</th><th>Detail</th></tr>
+    <tr><td>Occasion</td><td>70th anniversary of Nepal–Japan diplomatic relations (established 1 September 1956)</td></tr>
+    <tr><td>Event</td><td>Nepal–Japan Business and Tourism Seminar</td></tr>
+    <tr><td>Date and time</td><td>Friday 11 December 2026, 14:00–17:00, followed by a reception</td></tr>
+    <tr><td>Venue</td><td><em>[to confirm]</em>, Tokyo</td></tr>
+    <tr><td>Host</td><td>Embassy of Nepal in Tokyo, with Japanese business partners <em>[names to confirm]</em></td></tr>
+    <tr><td>Audience</td><td>About 150 guests: Japanese companies, travel agencies, chambers of commerce, the diplomatic corps, Nepali community leaders</td></tr>
+    <tr><td>Programme</td><td>Opening remarks by the Ambassador · Panel on tourism to Nepal · Panel on skilled workers and business links · Networking reception with Nepali tea and coffee</td></tr>
+    <tr><td>Chief guest</td><td><em>[to confirm]</em>: an invitation has gone to a senior Japanese official</td></tr>
+    <tr><td>RSVP</td><td>By 4 December 2026 to the Embassy</td></tr>
+    <tr><td>Background facts</td><td>Nepal opened its embassy in Tokyo in 1965; Japan opened its embassy in Kathmandu in 1967. In March 2019 the two governments signed a memorandum of cooperation on Japan's Specified Skilled Worker system, opening 14 sectors to Nepali workers.</td></tr>
+    <tr><td>Key messages</td><td>Seventy years of friendship · Nepal welcomes Japanese visitors and investors · Nepali skills and products for Japan's economy</td></tr>
+  </table>
+  <div class="task"><b>Part 1, email.</b> Turn the brief into a formal invitation email of about 120 words to Japanese business leaders. Mark anything unconfirmed as <em>[to confirm]</em>; never invent the venue or the chief guest.<br><br><b>Part 2, address.</b> Adapt it into a 90-second opening address for the Ambassador (about 200 spoken words) and five speaking points.<br><br><b>Part 3, check.</b> Swap with a neighbour. Find one factual and one stylistic correction in their draft. Did any date change?</div>
+  <div class="prompt">Act as a diplomatic communications adviser to the Embassy of Nepal in Tokyo. Draft a 120-word formal invitation to the Nepal–Japan Business and Tourism Seminar marking 70 years of diplomatic relations, using only the facts below. The audience is Japanese business leaders. Use refined British English, neutral language and appropriate protocol. Do not invent titles, dates, venues or commitments; mark unknown details as [to confirm]. Return the invitation and a short verification checklist.
+FACTS: <b>[paste the table above]</b></div>
+</section>
+<section id="d2-paraphrase">
+  <span class="tag d2">Day 2 · Exercise 2A</span>
+  <h2>Paraphrase a <em>clumsy draft</em></h2>
+  <p>Practice scenario. After a reception in Tokyo marking 70 years of Nepal–Japan diplomatic relations, a junior officer drafted this thank-you note to a Japanese host organisation. It is accurate, but stiff, repetitive and too long.</p>
+  <div class="doc">Dear Sir, We are writing to you in order to thank you very much for the reception which was held by you on the evening of 14 November on the occasion of the 70th anniversary of the diplomatic relations between Nepal and Japan which was attended by our Ambassador and which was a very good reception. The Ambassador was very happy with the reception and wishes to thank you for the reception and also for the food and the cultural programme which was very nice. We hope that there will be more receptions like this in future and that our two countries will continue to be friends for many more years.</div>
+  <div class="task"><b>Task.</b> Ask the AI for three versions under 70 words each: (1) a formal note from the Embassy, (2) a warm personal email from the Ambassador, (3) a two-line post for the Embassy's social media. Check that no new facts were added and that "70th anniversary" and the date survive.</div>
+</section>
+<section id="d2-translate">
+  <span class="tag d2">Day 2 · Exercise 2B</span>
+  <h2>Translate a <em>public statement</em></h2>
+  <div class="doc">Statement by the Embassy of Nepal in Tokyo (practice scenario)
+
+Nepal and Japan established diplomatic relations on 1 September 1956. To mark the 70th anniversary, the Embassy of Nepal in Tokyo will host a Nepal–Japan Business and Tourism Seminar in December 2026, together with partners from the business community. The Ambassador of Nepal to Japan will deliver the opening remarks. The Embassy thanks the Ministry of Foreign Affairs of Japan and all friends of Nepal in Japan for their continued support.</div>
+  <div class="task"><b>Task.</b> Translate into Nepali, or into Japanese if you read it well. Then ask the AI to translate its own version back into English. Check: are the date, the names of the countries, the ministry and the title "Ambassador" unchanged? Is the register formal enough? A fluent speaker must approve any translation before it is used.</div>
+</section>
+<section id="d2-brainstorm">
+  <span class="tag d2">Day 2 · Exercise 2C</span>
+  <h2>Brainstorm: <em>Nepali tea and coffee in Japan</em></h2>
+  <p>Practice scenario. The Embassy wants to use the 70th-anniversary year to raise the profile of Nepali tea and coffee in Japan. It has a small budget and two staff for outreach.</p>
+  <div class="prompt">Act as an economic diplomacy adviser to the Embassy of Nepal in Tokyo. Brainstorm 20 ways to promote Nepali tea and coffee to Japanese buyers, cafés and consumers over the next six months, linked to the 70th anniversary of Nepal–Japan relations. Mix low-cost and ambitious ideas, and include ideas from three perspectives: a Japanese importer, a café owner and a food journalist. Return a table: idea · who it reaches · rough cost (low/medium/high) · main risk. Do not invent facts or statistics; mark any assumption.</div>
+  <div class="task"><b>Task.</b> (1) Get 20 ideas. (2) Ask the AI to cluster them and score each on cost, reach and risk. (3) Pick three, then ask it to argue against your top pick. Keep it or drop it?</div>
+</section>
+<section id="d2-meeting">
+  <span class="tag d2">Day 2 · Exercise 2D</span>
+  <h2>The meeting cycle: <em>prepare, schedule, record</em></h2>
+  <p>Practice scenario. The Ambassador of Nepal in Tokyo is to pay a courtesy call on a senior official of Japan's Ministry of Foreign Affairs (Director-General level, name <em>[to confirm]</em>) to discuss the 70th-anniversary programme and Nepali workers under the Specified Skilled Worker scheme. The meeting notes below are invented for practice.</p>
+  <h3>Part 1: prepare</h3>
+  <div class="prompt">Act as a political officer at the Embassy of Nepal in Tokyo. Using only official public sources (mofa.go.jp, mofa.gov.np, both embassies), prepare a one-page meeting brief for the Ambassador's courtesy call on a Director-General of Japan's Ministry of Foreign Affairs. Include: purpose, three objectives for Nepal, background on the 70th anniversary of relations and the 2019 Specified Skilled Worker memorandum, likely Japanese interests, three questions to ask and two topics to handle carefully. Cite every fact with its date. Mark anything you cannot confirm.</div>
+  <h3>Part 2: schedule</h3>
+  <p>Tokyo is UTC+9; Kathmandu is UTC+5:45, so Kathmandu is 3 hours 15 minutes behind Tokyo. The Ambassador is free next Tuesday to Thursday, 10:00–17:00 Tokyo time, except Wednesday 12:00–14:00.</p>
+  <div class="prompt">Propose three 45-minute slots for this courtesy call next Tuesday to Thursday, between 10:00 and 17:00 Tokyo time, avoiding Wednesday 12:00–14:00. Show each slot in Tokyo time and in Kathmandu time (Kathmandu is 3 hours 15 minutes behind Tokyo). Then draft a short, formal meeting request email from the Embassy to the Director-General's office offering the three slots. Mark the official's name as [to confirm].</div>
+  <h3>Part 3: record</h3>
+  <div class="doc">Rough notes, courtesy call (invented for practice):
+- DG warm, congratulated us on 70 yrs, mentioned Feb visit of President as highlight
+- DG welcomed our 11 Dec seminar, may send a deputy instead (to confirm by 1 Dec)
+- Asked how many SSW skills-test sessions are held in Nepal each year; we said we would check with the Labour Ministry
+- Interest in joint tourism promotion in 2027, no specifics
+- We raised direct flights; DG non-committal, said it is for airlines
+- Follow-ups: send list of our anniversary events; confirm deputy attendance; reply on SSW test sessions</div>
+  <div class="prompt">Turn my rough notes below into a record of conversation for headquarters: date [to confirm], participants, who said what (attributed accurately), points agreed, points left open, and follow-up actions with owners and deadlines. Neutral, factual tone. Do not add anything that is not in my notes.
+NOTES: <b>[paste the notes]</b></div>
+  <div class="task"><b>Task.</b> Do all three parts. Check: did the brief cite dated sources? Are the Kathmandu times exactly 3 h 15 min behind? Did the record add anything that was not in the notes, such as a commitment the official never made?</div>
+</section>
+
+<section id="d2-search">
+  <span class="tag d2">Day 2 · Exercise 2E</span>
+  <h2>Plan a <em>research question</em></h2>
+  <p>Your Foreign Secretary asks on Monday morning: <strong>"What has happened in Nepal–Japan relations during the 70th-anniversary year, and what is still to come?"</strong> (Or use your own country of posting.)</p>
+  <div class="task"><b>Task.</b> First ask with plain web search and note what you get. Then write a deep-research plan: scope, timeframe (January 2026 to today), trusted domains (mofa.gov.np, mofa.go.jp, the two embassies' websites, reputable national newspapers), and what to do when sources disagree. Run it, then open three citations and check their dates. Tip: sources already disagree on the dates of the President's February 2026 visit to Japan. Which one is right?</div>
+  <div class="prompt">I need a deep research report on Nepal–Japan relations during the 70th anniversary of diplomatic relations (established 1 September 1956), from January 2026 to today. Cover high-level visits, agreements, commemorative events and economic or labour cooperation. Use official sources first: Nepal's Ministry of Foreign Affairs (mofa.gov.np), Japan's Ministry of Foreign Affairs (mofa.go.jp) and both embassies, then reputable newspapers. Give the date of every source. Where sources conflict, show both and say which is more authoritative. End with upcoming events and a list of what you could not confirm.</div>
+</section>
+<section id="d2-docs">
+  <span class="tag d2">Day 2 · Exercise 2F</span>
+  <h2>Two published forecasts that <em>disagree</em></h2>
+  <p>Two real, public reports on Nepal's economy give different growth forecasts for the same fiscal year. Download both PDFs from the official pages, then upload them to Gemini Notebook (NotebookLM), Claude or ChatGPT.</p>
+  <table>
+    <tr><th>Document</th><th>Where to get it</th></tr>
+    <tr><td><b>A.</b> World Bank, <em>Nepal Development Update</em>, April 2026</td><td><a class="go" href="https://www.worldbank.org/en/country/nepal/publication/nepaldevelopmentupdate" target="_blank" rel="noopener">worldbank.org › Nepal Development Update</a></td></tr>
+    <tr><td><b>B.</b> Asian Development Bank, <em>Nepal Macroeconomic Update</em>, December 2025</td><td><a class="go" href="https://www.adb.org/countries/nepal/main" target="_blank" rel="noopener">adb.org › Nepal</a>, then search for "Nepal Macroeconomic Update December 2025"</td></tr>
+  </table>
+  <div class="task"><b>Task.</b> Ask the AI to (1) give each report's growth forecast for FY2025/26 with the page number, (2) list the reasons each gives, (3) explain why the numbers differ, and (4) say which is more recent. Then check the AI's numbers against the pages yourself.<br><br><b>What you should find</b> (check it): the World Bank projects about <b>2.3%</b> growth for FY26, down from 4.6% in FY25, citing the Middle East conflict and the effects of the September 2025 unrest. The ADB's December 2025 update projected about <b>3%</b>, citing climate shocks and slower agriculture, industry and services. The reports were written four months apart, with different information.</div>
+  <div class="prompt">I have uploaded two reports on Nepal's economy. For each: (1) the GDP growth forecast for FY2025/26 with the exact page and quote, (2) the main reasons given, (3) the publication date. Then explain why the forecasts differ and which is more recent. Use only the uploaded documents. If a figure is not in them, say so.</div>
+</section>
+<section id="d2-data">
+  <span class="tag d2">Day 2 · Exercise 2G</span>
+  <h2>Real data: <em>tourist arrivals in Nepal, 2025</em></h2>
+  <p>Calendar-year figures from the Nepal Tourism Board, as reported in January 2026. <a class="go" href="assets/tourism-2025.csv" download>Download the CSV file →</a> and upload it to ChatGPT (or Claude, or Excel with Copilot), or paste the table.</p>
+  <table>
+    <tr><th>Nationality</th><th>Arrivals 2025</th></tr>
+    <tr><td>India</td><td class="n">292,438</td></tr>
+    <tr><td>United States</td><td class="n">112,316</td></tr>
+    <tr><td>China</td><td class="n">95,480</td></tr>
+    <tr><td>United Kingdom</td><td class="n">57,545</td></tr>
+    <tr><td>All other nationalities</td><td class="n">600,680</td></tr>
+    <tr><td><b>Total</b></td><td class="n"><b>1,158,459</b></td></tr>
+  </table>
+  <p class="note">Total arrivals in 2024: 1,147,548. Source: Nepal Tourism Board, reported by The Himalayan Times, eKantipur and others, January 2026. "All other" is the total minus the four named countries.</p>
+  <div class="task"><b>Task.</b> Ask the AI for each country's share of 2025 arrivals, the growth in total arrivals from 2024, and one clear chart for a ministerial brief. Then do the verification step below.<br><br><b>The verification step.</b> Some news reports give China as <b>58,684</b> visitors in 2025. The Nepal Tourism Board's data, as reported by myRepublica, gives <b>95,480</b>, down from 101,874 in 2024. Ask a search tool (Perplexity or ChatGPT search) to find the original Board release. Which figure goes in your brief, and how do you footnote the other?</div>
+  <div class="prompt">Here are tourist arrivals in Nepal for 2025 by nationality (Nepal Tourism Board). Calculate each nationality's share of the total, and the percentage change in total arrivals from 2024 (1,147,548). Show your working in a table. Then create one clear bar chart of arrivals by nationality, with a title, labelled values, and the source line "Source: Nepal Tourism Board, 2025 calendar year". Do not add any countries or figures that are not in the table.</div>
+  <p class="note">Expected answers: India 25.2%, United States 9.7%, China 8.2%, United Kingdom 5.0%, all other 51.9%; total arrivals up 0.95% from 2024.</p>
+</section>
+<section id="d2-brief">
+  <span class="tag d2">Day 2 · Main exercise 2H</span>
+  <h2>One-page <em>bilateral brief</em></h2>
+  <p>Choose a real country you know or may be posted to (Japan works well, using 2E–2G). Use current official public sources only.</p>
+  <div class="prompt">Prepare a one-page briefing for Nepal's Ambassador to <b>[country]</b> on two feasible economic cooperation opportunities. Use current official sources such as Nepal's Ministry of Foreign Affairs, the host government, national statistical offices and relevant international organisations. Specify reference dates and units, link every material claim, distinguish evidence from judgement, and state where data are missing. Conclude with three questions for the next bilateral meeting.</div>
+  <div class="task"><b>Then verify.</b> Open two cited claims and check that the source says what the brief says. Recalculate one figure yourself. Write down one evidence gap you could not close.</div>
+</section>
+<section id="d3-chain">
+  <span class="tag d3">Day 3 · Exercise 3A</span>
+  <h2>A three-step prompt chain: <em>Japan's skilled-worker scheme</em></h2>
+  <p>On 25 March 2019 Nepal and Japan signed a memorandum of cooperation on Japan's Specified Skilled Worker (SSW) system. It opened 14 sectors to Nepali workers for stays of up to five years, and set up a joint committee of officials from both countries to review it. Japan's position, set out later, is that the memorandum creates an information partnership, not a government-to-government recruitment channel.</p>
+  <p>Source documents: Japan's Ministry of Foreign Affairs press release and memorandum text (mofa.go.jp), and the Embassy of Japan in Nepal's press release (np.emb-japan.go.jp).</p>
+  <div class="task"><b>Step 1:</b> paste or upload the source and ask for a five-bullet summary of what matters for Nepali workers and for Nepal's missions. <b>Step 2:</b> using only that summary, draft three talking points for Nepal's side at the next joint committee meeting (practice scenario). <b>Step 3:</b> ask the AI to argue against its own talking points as a careful Japanese official, then revise.</div>
+</section>
+<section id="d3-visual">
+  <span class="tag d3">Day 3 · Exercise 3B</span>
+  <h2>A public diplomacy <em>campaign visual</em></h2>
+  <p>Practice scenario. Campaign: <strong>"Seventy years of friendship: visit Nepal"</strong>, inviting Japanese travellers to Nepal in spring 2027, as the anniversary year closes. Audience: Japanese professionals aged 25–50 who like hiking and culture.</p>
+  <div class="task"><b>Task.</b> Generate one illustrative campaign image in ChatGPT Images, improve it in two follow-up rounds, then ask Claude for a one-page campaign diagram or a five-slide presentation outline. Optional: lay out a poster in Canva.<br><b>Check:</b> no real people; <b>leave flags out</b> (image tools often get Nepal's flag wrong); any Japanese or English text spelled correctly; no fake landmarks. <b>Do not imitate the official 70th-anniversary logo</b>: use it only as issued and with permission. Label the image "AI-generated illustration".</div>
+</section>
+<section id="d3-negotiation">
+  <span class="tag d3">Day 3 · Exercise 3C</span>
+  <h2>Role-play: renewing the <em>Nepal–Malaysia labour MoU</em></h2>
+  <p>The background is real. Nepal and Malaysia signed a labour MoU on 29 October 2018 under a "zero cost" or "employer pays" model: Malaysian employers bear recruitment costs such as service charges, visa fees, medical checks, security screening and airfare. According to Nepal's Ministry of Foreign Affairs, its five-year validity ended in October 2023 and it is being revised and renewed; Nepal has repeatedly asked for better enforcement of the zero-cost rule, and in October 2026 proposed talks in Kathmandu on renewal.</p>
+  <p><strong>The positions below are invented for practice. They are not either government's official position.</strong></p>
+  <table>
+    <tr><th></th><th>Nepal's delegation</th><th>Malaysia's delegation</th></tr>
+    <tr><td>Wants</td><td>Renewal with zero cost kept and enforced; a joint monitoring mechanism with published findings; faster handling of workers' complaints</td><td>A renewal that keeps hiring affordable for employers; flexibility on which costs count; streamlined, digital recruitment</td></tr>
+    <tr><td>Can offer</td><td>Pre-departure orientation and skills checks; action against Nepali agencies that overcharge</td><td>Faster approvals for compliant employers; joint awareness campaigns for workers</td></tr>
+    <tr><td>Red line</td><td>Workers must not pay recruitment costs</td><td>No open-ended cost obligations without review</td></tr>
+  </table>
+  <div class="prompt">Role-play as the head of Malaysia's delegation in talks with Nepal on renewing the 2018 labour MoU. Background: <b>[paste the background paragraph]</b>. Your positions (practice only): <b>[paste the Malaysia column]</b>. Push back realistically and politely. After eight exchanges, step out of the role and give me: a stakeholder map, the options on the table, a risk matrix (likelihood × impact), and where I relied on assumptions rather than facts.</div>
+</section>
+
+<section id="d3-daily">
+  <span class="tag d3">Day 3 · Exercise 3D</span>
+  <h2>Automate the <em>daily brief</em></h2>
+  <p>A recurring task that runs every weekday at 07:00 and prepares a public-source brief on your host country. It drafts; a person approves. Example: the Embassy of Nepal in Tokyo.</p>
+  <div class="prompt">Every weekday at 07:00 Japan time, search public news and official sources from the last 24 hours about Japan and its relations with Nepal. Prepare a brief with: (1) five developments that matter for Nepal, one line each, with source and date; (2) anything about Nepali nationals in Japan, including students and Specified Skilled Workers; (3) 70th-anniversary events this week. Mark anything unconfirmed. Use only these sources: mofa.go.jp, mofa.gov.np, the two embassies' websites, NHK World, Kyodo, The Japan Times, The Kathmandu Post. Do not send or post anything.</div>
+  <div class="warn"><strong>In class:</strong> design and test the prompt only. Do not connect email or official accounts, and do not let any tool send or post.</div>
+</section>
+<section id="d3-embassy">
+  <span class="tag d3">Day 3 · Exercise 3E</span>
+  <h2>A week in a <em>small Nepali mission</em></h2>
+  <p>Many Nepali missions run with a handful of home-based staff. Picture one with five: the Ambassador, a Deputy Chief of Mission, a consular and labour officer, an administrative officer and a locally engaged assistant. In a labour-destination country, worker welfare takes a large share of the week. Recurring work:</p>
+  <table>
+    <tr><th>Task</th><th>Hours a week now</th><th>Who</th></tr>
+    <tr><td>Morning news and media monitoring</td><td class="n">5</td><td>Assistant</td></tr>
+    <tr><td>Weekly report to Kathmandu</td><td class="n">4</td><td>DCM</td></tr>
+    <tr><td>Correspondence: letters, notes verbales, invitations</td><td class="n">6</td><td>DCM, Ambassador</td></tr>
+    <tr><td>Answering routine enquiries (passports, documents, labour permits)</td><td class="n">8</td><td>Consular and labour officer</td></tr>
+    <tr><td>Speeches and talking points</td><td class="n">3</td><td>Ambassador, DCM</td></tr>
+    <tr><td>Social media posts</td><td class="n">3</td><td>Assistant</td></tr>
+    <tr><td>Event planning and guest lists</td><td class="n">4</td><td>Admin officer</td></tr>
+    <tr><td>Individual worker cases: complaints, injuries, deaths, rescue</td><td class="n">6</td><td>Consular and labour officer</td></tr>
+  </table>
+  <div class="task"><b>Task.</b> For each row, decide: <b>AI drafts, a person approves</b> · <b>AI assists, a person leads</b> · <b>No AI</b> (personal or restricted data). Which task gives back the most hours? Which must never touch an AI tool, and why?</div>
+  <p class="note">The staff structure and hours are illustrative.</p>
+</section>
+<section id="d3-capstone">
+  <span class="tag d3">Day 3 · Capstone 3F</span>
+  <h2>Design a supervised <em>mission briefing workflow</em></h2>
+  <p>Design it for your own mission, or for the Embassy of Nepal in Tokyo using 3D as the starting point.</p>
+  <div class="prompt">Design a weekly public-source briefing workflow for a diplomatic mission. Identify approved sources, information to extract, citation checks, escalation criteria, review owner and approval requirements. Draft an example briefing template. Do not connect accounts, use restricted data or send messages. All external communications require explicit human authorisation.</div>
+  <div class="task"><b>Your output:</b> (1) the workflow: public sources → verified summary → diplomatic recommendations → human approval; (2) one visual concept of it (a diagram from Claude, or a sketch); (3) a review checklist. Be ready to present it in two minutes, naming one risk and how you check it.</div>
+  <h3>Review checklist (start from this)</h3>
+  <table>
+    <tr><td>☐ Every claim has a dated, official or reputable source</td></tr>
+    <tr><td>☐ Figures and units re-checked against the source</td></tr>
+    <tr><td>☐ Names, titles and protocol checked</td></tr>
+    <tr><td>☐ No personal, internal or classified data used</td></tr>
+    <tr><td>☐ Unconfirmed items marked</td></tr>
+    <tr><td>☐ A named person approves before anything is sent, published or committed</td></tr>
+  </table>
+</section>
+</main>
+
+<footer><div class="wrap mono">Diplomatic Academy Nepal · DiploTech Initiative · Real public facts and practice scenarios for training only · Facts checked November 2026</div></footer>
+<script src="assets/site.js"></script>
+</body>
+</html>

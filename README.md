@@ -2,10 +2,11 @@
 
 Plain HTML, CSS and JavaScript, with no build step on your machine.
 
-- `src/index.html`: the hub page (trainer, the three days, toolkit, pre-work checklist, skill downloads, prompt library)
-- `src/day1.html`, `day2.html`, `day3.html`: one 2-hour slide deck per day (arrow keys, swipe or the on-screen buttons): Day 1 ChatGPT, Day 2 Gemini and NotebookLM, Day 3 Claude and skills
+- `src/index.html`: the hub page (course overview, learning outcomes, programme, trainer, toolkit, safeguards, optional skills, prompt library)
+- `src/day1.html`, `day2.html`, `day3.html`: one 2-hour deck per day, following the course brief (Day 1 foundation and prompting, Day 2 research and data, Day 3 advanced applications and supervised workflows)
+- `src/pack.html` and `src/assets/tourism-2025.csv`: the exercise pack. Every scenario, document and dataset the hands-on exercises use, built on real public facts (checked November 2026); added events and negotiating positions are marked as practice scenarios
 - `src/assets/trainer.webp`: trainer photo, from nevasce.com
-- `skills/`: two Claude skills (infographic, video) used on Day 3. The workflow zips them into `downloads/` on the site
+- `skills/`: two Claude skills (infographic, video), offered as optional extras. The workflow zips them into `downloads/` on the site
 - `src/assets/site.css`, `site.js`: shared styles and slide controls. Change colours in `:root`.
 
 Open any file directly in a browser to preview it.
