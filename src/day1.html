@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Day 1 · Magic and Method</title>
+<title>Day 1 · Showcase and Method</title>
 <link rel="stylesheet" href="assets/site.css">
 <style>
   /* Day 1 one-offs */
@@ -29,7 +29,11 @@
   .mfa small { font: 500 16px var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
   .mfa .t { display: inline-block; margin-top: 14px; font: 500 15px var(--mono); letter-spacing: .1em; text-transform: uppercase; color: #fff; background: var(--c, var(--blue)); padding: 4px 10px; }
   .g5 { grid-template-columns: repeat(5, 1fr); gap: 26px; }
-  .vote { display: grid; grid-template-columns: 1fr 120px; align-items: center; gap: 10px 20px; width: 100%; background: #fff; border: 2px solid var(--line); padding: 14px 28px; font: 400 32px var(--display); text-align: left; cursor: pointer; margin: 10px 0; color: var(--ink); }
+  #poll { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 24px; max-width: 1680px; margin-top: 16px; }
+  #poll .vote { margin: 0; padding: 10px 24px; font-size: 27px; gap: 6px 20px; } #poll .vote b { font-size: 32px; }
+  #pollAdd { margin-top: 18px; width: 826px; font: 400 26px var(--body); padding: 14px 22px; border: 2px dashed var(--muted); background: transparent; color: var(--ink); }
+  #pollAdd:focus { outline: 0; border-color: var(--blue); background: #fff; }
+  .vote { display: grid; grid-template-columns: 1fr 120px; align-items: center; gap: 10px 20px; width: 100%; background: #fff; border: 2px solid var(--line); padding: 14px 28px; font: 400 30px var(--display); text-align: left; cursor: pointer; margin: 10px 0; color: var(--ink); }
   .vote:hover { border-color: var(--blue); }
   .vote b { font: 500 40px var(--mono); color: var(--crimson); text-align: right; }
   .vote .tally { grid-column: 1 / -1; height: 10px; background: var(--snow-2); }
@@ -129,14 +133,14 @@
   .tl span.on { background: var(--crimson); color: #fff; border-color: var(--crimson); }
 </style>
 </head>
-<body class="deck" data-label="Day 01 · Magic &amp; method">
+<body class="deck" data-label="Day 01 · Showcase &amp; method">
 <div class="deck-viewport"><main class="deck-stage" id="deckStage">
 
 <!-- ======================= OPENING (0–15, with fundamentals) ======================= -->
 <section class="slide title">
   <div class="t-left">
     <div class="kicker">Diplomatic Academy Nepal · DiploTech · Day 01 · 30 November</div>
-    <h1>The magic <span>and the method</span></h1>
+    <h1>The showcase <span>and the method</span></h1>
     <p class="lead">First, see what these tools can already do. Then learn how they work, where they fail, and how to brief them precisely for diplomatic work.</p>
     <div class="t-meta"><div><small>LEVEL</small>Foundation</div><div><small>LIVE DEMOS</small>Nine</div><div><small>KEY OUTPUT</small>A diplomatic letter and speaking points</div></div>
     <div class="hosts"><small>Conducted by</small><img src="assets/logo-da.png" alt="Diplomatic Academy" width="291" height="300"><img class="wide" src="assets/logo-irgdd.png" alt="International Relations &amp; Global Diplomacy Dialogue" width="640" height="142"></div>
@@ -155,16 +159,35 @@
 </section>
 
 <section class="slide">
-  <div class="kicker">First, your week · hands up · trainer clicks to count</div>
-  <h2>What takes most <em>of your week?</em></h2>
-  <div style="max-width:1400px;margin-top:20px" id="poll">
-    <button type="button" class="vote">Correspondence: letters, notes, invitations<b>0</b><span class="tally"><i></i></span></button>
-    <button type="button" class="vote">Reading and research<b>0</b><span class="tally"><i></i></span></button>
-    <button type="button" class="vote">Reports to headquarters<b>0</b><span class="tally"><i></i></span></button>
-    <button type="button" class="vote">Events and speeches<b>0</b><span class="tally"><i></i></span></button>
-    <button type="button" class="vote">Consular matters<b>0</b><span class="tally"><i></i></span></button>
+  <div class="kicker">Your trainer</div>
+  <div class="trainer">
+    <img src="assets/trainer.webp" alt="Pravesh Chapagain" width="360" height="540">
+    <div>
+      <h2>Pravesh <em>Chapagain</em></h2>
+      <div class="role">Mentor, Diplomatic Academy Nepal</div>
+      <p class="lead">Pravesh leads engineering at Nevasce, an independent AI technology company that builds apps, websites and digital systems.</p>
+      <ul style="margin-top:36px;font-size:30px">
+        <li class="frag"><strong>Today:</strong> the showcase, then the method behind it</li>
+        <li class="frag"><strong>Tomorrow:</strong> everyday use cases and research you can defend</li>
+        <li class="frag"><strong>Day 3:</strong> content creation and agentic workflows</li>
+      </ul>
+    </div>
   </div>
-  <p class="note" style="margin-top:20px">Then a second show of hands: who has used AI this month, and for what? The top answer gets a live demo later today.</p>
+</section>
+
+<section class="slide">
+  <div class="kicker">Your turn · call it out · the trainer clicks or types your answer</div>
+  <h2>What do you use AI for, <em>day to day?</em></h2>
+  <div id="poll">
+    <button type="button" class="vote">Writing and editing<b>0</b><span class="tally"><i></i></span></button>
+    <button type="button" class="vote">Translation<b>0</b><span class="tally"><i></i></span></button>
+    <button type="button" class="vote">Finding information<b>0</b><span class="tally"><i></i></span></button>
+    <button type="button" class="vote">Summarising long documents<b>0</b><span class="tally"><i></i></span></button>
+    <button type="button" class="vote">Speeches and talking points<b>0</b><span class="tally"><i></i></span></button>
+    <button type="button" class="vote">I haven't used it yet<b>0</b><span class="tally"><i></i></span></button>
+  </div>
+  <input id="pollAdd" type="text" maxlength="40" placeholder="Type a new answer from the room, then press Enter" aria-label="Add an answer from the room">
+  <p class="note" style="margin-top:16px">One click per hand. The top answer gets a live demo later today.</p>
 </section>
 
 <section class="slide">
@@ -237,33 +260,16 @@
 </section>
 
 <section class="slide">
-  <div class="kicker">Your trainer</div>
-  <div class="trainer">
-    <img src="assets/trainer.webp" alt="Pravesh Chapagain" width="360" height="540">
-    <div>
-      <h2>Pravesh <em>Chapagain</em></h2>
-      <div class="role">Founder &amp; CTO, Nevasce</div>
-      <p class="lead">Nevasce is an independent AI technology company that builds apps, websites and digital systems.</p>
-      <ul style="margin-top:36px;font-size:30px">
-        <li class="frag"><strong>Today:</strong> the magic, then the method behind it</li>
-        <li class="frag"><strong>Tomorrow:</strong> everyday use cases and research you can defend</li>
-        <li class="frag"><strong>Day 3:</strong> content creation and agentic workflows</li>
-      </ul>
-    </div>
-  </div>
-</section>
-
-<section class="slide">
   <div class="kicker">The course · today's two hours</div>
   <h2>Three days, <em>one arc</em></h2>
   <div class="grid g3" style="gap:32px">
-    <div class="card"><small>Day 01 · today · Foundation</small><h3>The magic and the method</h3>Output: a diplomatic letter and speaking points</div>
+    <div class="card"><small>Day 01 · today · Foundation</small><h3>The showcase and the method</h3>Output: a diplomatic letter and speaking points</div>
     <div class="card"><small>Day 02 · Intermediate</small><h3>Use cases and research</h3>Output: an evidence-based bilateral brief and chart</div>
     <div class="card"><small>Day 03 · Advanced</small><h3>Content creation and agentic workflows</h3>Output: a visual concept and a supervised mission workflow</div>
   </div>
   <div class="agenda">
     <div style="--w:10"><b>0–10</b>Welcome</div>
-    <div class="hands" style="--w:28"><b>10–38</b>1 · The magic show</div>
+    <div class="hands" style="--w:28"><b>10–38</b>1 · The showcase</div>
     <div style="--w:12"><b>38–50</b>2 · How it works</div>
     <div style="--w:15"><b>50–65</b>3 · Tools &amp; security</div>
     <div class="brk" style="--w:5"><b>65</b></div>
@@ -295,12 +301,12 @@
 <section class="slide bleed part">
   <div class="peaks"></div>
   <div class="kicker">Part 1 of 5</div>
-  <p class="big" style="margin-top:30px">The magic <em>show</em></p>
+  <p class="big" style="margin-top:30px">What AI <em>can do</em></p>
   <p class="lead" style="margin-top:36px;max-width:1300px">Nine things these tools can do today, live, in under 30 minutes. Then we spend the rest of the day on how, and on where they go wrong.</p>
 </section>
 
 <section class="slide magic">
-  <div class="kicker">Part 1 of 5 · The magic show · demo 1 of 9</div>
+  <div class="kicker">Part 1 of 5 · The showcase · demo 1 of 9</div>
   <h2>Start a research report, <em>then forget about it</em></h2>
   <div class="mgrid">
     <div>
@@ -316,87 +322,87 @@
 </section>
 
 <section class="slide magic">
-  <div class="kicker">Part 1 of 5 · The magic show · demo 2 of 9</div>
+  <div class="kicker">Part 1 of 5 · The showcase · demo 2 of 9</div>
   <h2>Talk to it in Nepali, <em>then let it interpret</em></h2>
   <div class="mgrid">
     <div>
-      <p class="see"><b>What you'll see</b>A spoken conversation in Nepali, answered aloud in Nepali. Then live interpretation: the trainer speaks Nepali, the AI repeats it in Japanese.</p>
-      <div class="prompt sm">नमस्ते! नेपाल र जापानबीच कूटनीतिक सम्बन्ध कहिले स्थापना भयो? छोटो जवाफ दिनुहोस्।
+      <p class="see"><b>What you'll see</b>A spoken conversation in Nepali, answered aloud in Nepali. Then live interpretation: the trainer speaks Nepali, the AI repeats it in French, then in a language the room chooses.</p>
+      <div class="prompt sm">नमस्ते! कूटनीतिज्ञका लागि कृत्रिम बुद्धिमत्ता किन महत्त्वपूर्ण छ? छोटो जवाफ दिनुहोस्।
 
-Then: "From now on, act as my interpreter. When I speak Nepali, repeat it in Japanese."</div>
+Then: "From now on, act as my interpreter. When I speak Nepali, repeat it in French." Then ask the room for another language.</div>
       <p class="live"><b>Trainer: do this live</b>ChatGPT phone app: tap the voice icon, speak. Hold the phone to the microphone or connect it to the room speakers. A fluent speaker must check any interpretation before it is relied on.</p>
       <p class="mtools">Tool: ChatGPT voice mode (phone or desktop app)</p>
     </div>
     <div class="backup"><span class="btag">Backup if the Wi-Fi fails · mock-up</span><div class="phone sm" style="margin:0 auto"><div class="screen" style="padding:26px 20px;font-size:17px;display:flex;flex-direction:column;gap:12px;background:#0d1530;color:#f6f3ec">
  <div style="font:500 13px var(--mono);letter-spacing:.1em;opacity:.7">VOICE · LISTENING</div>
- <div style="align-self:flex-end;background:#2b3555;padding:10px 12px;border-radius:14px">नेपाल र जापानबीच कूटनीतिक सम्बन्ध कहिले स्थापना भयो?</div>
- <div style="padding:10px 0">नेपाल र जापानबीच सन् १९५६ सेप्टेम्बर १ मा कूटनीतिक सम्बन्ध स्थापना भएको हो।</div>
- <div style="background:#2b3555;padding:10px 12px;border-radius:14px">ネパールと日本の外交関係は1956年9月1日に樹立されました。</div>
+ <div style="align-self:flex-end;background:#2b3555;padding:10px 12px;border-radius:14px">कूटनीतिज्ञका लागि कृत्रिम बुद्धिमत्ता किन महत्त्वपूर्ण छ?</div>
+ <div style="padding:10px 0">यसले मस्यौदा, अनुवाद र अनुसन्धानमा समय बचाउँछ, तर अन्तिम निर्णय कूटनीतिज्ञकै हुन्छ।</div>
+ <div style="background:#2b3555;padding:10px 12px;border-radius:14px"><span lang="fr">Elle fait gagner du temps pour la rédaction, la traduction et la recherche, mais la décision finale revient au diplomate.</span></div>
  <div class="wave" style="margin-top:auto;display:flex;gap:5px;justify-content:center;align-items:center;height:60px"><i style="height:20px"></i><i style="height:44px"></i><i style="height:30px"></i><i style="height:56px"></i><i style="height:26px"></i><i style="height:40px"></i><i style="height:18px"></i></div></div></div></div>
   </div>
 </section>
 
 <section class="slide magic">
-  <div class="kicker">Part 1 of 5 · The magic show · demo 3 of 9</div>
-  <h2>Photograph a Japanese notice, <em>read it in Nepali</em></h2>
+  <div class="kicker">Part 1 of 5 · The showcase · demo 3 of 9</div>
+  <h2>Photograph an Arabic notice, <em>read it in Nepali</em></h2>
   <div class="mgrid">
     <div>
-      <p class="see"><b>What you'll see</b>A printed notice in Japanese, photographed with a phone, translated and summarised in seconds, with the date and the action required pulled out.</p>
+      <p class="see"><b>What you'll see</b>A printed notice in Arabic, photographed with a phone, translated and summarised in seconds, with the date and the action required pulled out.</p>
       <div class="prompt sm">Translate this notice into Nepali and English. Then summarise it in three bullets: what it is, the date and time, and what I need to do. Flag anything you could not read clearly.</div>
-      <p class="live"><b>Trainer: do this live</b>Print the notice on the backup panel (or any public Japanese notice). ChatGPT app: <span class="path"><i>+</i><i>Camera</i></span>, take the photo, paste the prompt.</p>
+      <p class="live"><b>Trainer: do this live</b>Print the notice on the backup panel (or any public notice in a language you cannot read). ChatGPT app: <span class="path"><i>+</i><i>Camera</i></span>, take the photo, paste the prompt.</p>
       <p class="mtools">Tool: ChatGPT camera (phone app); Gemini and Claude can do the same</p>
     </div>
     <div class="backup"><span class="btag">Backup if the Wi-Fi fails · mock-up</span><div class="grid" style="grid-template-columns:1fr 1fr;gap:20px;align-items:start">
- <div style="background:#fff;border:1px solid var(--line);padding:20px 22px;font-size:19px;line-height:1.7;transform:rotate(-2deg);box-shadow:0 14px 30px rgba(13,21,48,.12)"><b style="font-size:21px">ネパール・日本外交関係樹立70周年記念セミナーのご案内</b><br>日時：2026年12月11日（金）14:00〜17:00<br>会場：東京（詳細は後日ご案内）<br>参加をご希望の方は、11月27日までにお申し込みください。</div>
- <div class="mini" style="font-size:18px"><b>Summary</b><br>• Invitation to a seminar marking 70 years of Nepal–Japan diplomatic relations<br>• Friday 11 December 2026, 14:00–17:00, Tokyo (venue to follow)<br>• Register by 4 December</div></div>
- <p class="note" style="font-size:17px">Practice notice written for this course, matching exercise 1B.</p></div>
+ <div lang="ar" dir="rtl" style="background:#fff;border:1px solid var(--line);padding:20px 22px;font-size:21px;line-height:1.8;transform:rotate(-2deg);box-shadow:0 14px 30px rgba(13,21,48,.12)"><b style="font-size:23px">إعلان: ندوة حول فرص العمل والسياحة في نيبال</b><br>التاريخ والوقت: الخميس 10 ديسمبر 2026، من الساعة 10:00 إلى 12:00<br>المكان: الدوحة (سيُعلن عن القاعة لاحقاً)<br>يُرجى التسجيل قبل 3 ديسمبر 2026.</div>
+ <div class="mini" style="font-size:18px"><b>Summary</b><br>• Announcement of a seminar on work and tourism opportunities in Nepal<br>• Thursday 10 December 2026, 10:00–12:00, Doha (hall to be announced)<br>• Register before 3 December 2026</div></div>
+ <p class="note" style="font-size:17px">Practice notice written for this course; the event is fictional.</p></div>
   </div>
 </section>
 
 <section class="slide magic">
-  <div class="kicker">Part 1 of 5 · The magic show · demo 4 of 9</div>
+  <div class="kicker">Part 1 of 5 · The showcase · demo 4 of 9</div>
   <h2>A campaign poster <em>in thirty seconds</em></h2>
   <div class="mgrid">
     <div>
       <p class="see"><b>What you'll see</b>A finished-looking travel poster from one paragraph. Then one plain-words edit, without starting again.</p>
-      <div class="prompt sm">A travel poster for Japanese travellers: a trekker resting beside prayer flags on a ridge above a Himalayan valley at sunrise, clean flat-illustration style, warm light, lots of sky. Headline at the top, spelled exactly: "Seventy years of friendship: visit Nepal". No real people, no flags, no logos. Portrait, 2:3.
+      <div class="prompt sm">A travel poster for European travellers: a trekker resting beside prayer flags on a ridge above a Himalayan valley at sunrise, clean flat-illustration style, warm light, lots of sky. Headline at the top, spelled exactly: "Visit Nepal: the Himalaya is calling". No real people, no flags, no logos. Portrait, 2:3.
 
 Then: "Keep everything, but make the sky deeper blue."</div>
       <p class="live"><b>Trainer: do this live</b>ChatGPT: <span class="path"><i>+</i><i>Create image</i></span>, paste. Read the headline letter by letter: image tools still misspell words.</p>
       <p class="mtools">Tool: ChatGPT Images; Gemini can also generate images</p>
     </div>
     <div class="backup"><span class="btag">Backup if the Wi-Fi fails · mock-up</span><div style="width:360px;height:520px;margin:0 auto;background:linear-gradient(#1e4fa8 0%,#f2a65a 62%,#f6d29b 100%);position:relative;overflow:hidden;box-shadow:0 24px 50px rgba(13,21,48,.25)">
- <div style="position:absolute;top:26px;left:24px;right:24px;font:400 30px/1.1 var(--display);color:#fff">Seventy years of friendship: visit Nepal</div>
+ <div style="position:absolute;top:26px;left:24px;right:24px;font:400 30px/1.1 var(--display);color:#fff">Visit Nepal: the Himalaya is calling</div>
  <svg viewBox="0 0 360 520" style="position:absolute;inset:0" aria-hidden="true"><path d="M0 400 L90 300 L150 350 L230 250 L300 320 L360 280 L360 520 L0 520Z" fill="#0b1d4d"/><path d="M0 450 L120 380 L200 420 L360 360 L360 520 L0 520Z" fill="#14306e"/><path d="M180 248 L230 250" stroke="#fff" stroke-width="2"/><g fill="#dc143c"><rect x="186" y="250" width="8" height="10"/></g><g fill="#00896f"><rect x="198" y="251" width="8" height="10"/></g><g fill="#a87b00"><rect x="210" y="252" width="8" height="10"/></g></svg>
  <div style="position:absolute;bottom:12px;right:14px;font:500 11px var(--mono);color:#fff;opacity:.85">AI-GENERATED ILLUSTRATION</div></div></div>
   </div>
 </section>
 
 <section class="slide magic">
-  <div class="kicker">Part 1 of 5 · The magic show · demo 5 of 9</div>
+  <div class="kicker">Part 1 of 5 · The showcase · demo 5 of 9</div>
   <h2>A song for this room, <em>composed in a minute</em></h2>
   <div class="mgrid">
     <div>
       <p class="see"><b>What you'll see</b>A complete song from two sentences: lyrics, a singer and instruments that never existed. About 7 million songs a day are made this way on Suno alone (company figure, 2026).</p>
-      <div class="prompt sm">A warm, hopeful folk song with madal and sarangi, sung in English with one line of Nepali, about seventy years of friendship between Nepal and Japan, from the Himalaya to Mount Fuji. A choir joins on the chorus. About one minute.</div>
+      <div class="prompt sm">A warm, hopeful folk song with madal and sarangi, sung in English with one line of Nepali, about Nepal's diplomats, who carry the Himalaya with them to every capital in the world. A choir joins on the chorus. About one minute.</div>
       <p class="live"><b>Trainer: do this live</b>Suno: <span class="path"><i>Create</i></span>, paste the description, <span class="path"><i>Create</i></span>. It returns two versions; play 30 seconds of one through the room speakers. Who owns an AI song, and what it was trained on, is still disputed: a demo, not an official anthem.</p>
       <p class="mtools">Tool: Suno (Udio is similar); plans and limits change, check before class</p>
     </div>
     <div class="backup"><span class="btag">Backup if the Wi-Fi fails · mock-up</span><div style="background:#0d1530;color:#f6f3ec;padding:30px 34px;border-radius:18px;font-size:20px;line-height:1.7">
  <div style="font:500 13px var(--mono);letter-spacing:.1em;opacity:.7">AI MUSIC · 1:04 · FOLK, MADAL, SARANGI, CHOIR</div>
- <div style="font:400 30px var(--display);margin:8px 0 14px">Seventy Years of Friendship</div>
- <div style="opacity:.9">From the snows of Sagarmatha to Fuji in the dawn,<br>seventy years of friendship, and the road goes on.<br>हिमालदेखि फुजीसम्म, साथ हाम्रो रहोस्,<br>two flags in one morning wind, long may it blow.</div>
+ <div style="font:400 30px var(--display);margin:8px 0 14px">From Kathmandu to Every Capital</div>
+ <div style="opacity:.9">From the snows of Sagarmatha to cities far away,<br>we carry home in every word, in everything we say.<br>जहाँ पुगे पनि, नेपाल हाम्रो मनमा,<br>one flag in the morning wind, wherever we may stay.</div>
  <div class="wave" style="margin-top:22px;display:flex;gap:5px;align-items:center;height:60px"><i style="height:20px"></i><i style="height:44px"></i><i style="height:30px"></i><i style="height:56px"></i><i style="height:26px"></i><i style="height:40px"></i><i style="height:18px"></i><i style="height:48px"></i><i style="height:28px"></i><i style="height:52px"></i><i style="height:22px"></i><i style="height:36px"></i></div></div>
  <p class="note" style="font-size:16px">Illustrative lyrics written for this course. Record a real one before class as the offline backup.</p></div>
   </div>
 </section>
 
 <section class="slide magic">
-  <div class="kicker">Part 1 of 5 · The magic show · demo 6 of 9</div>
+  <div class="kicker">Part 1 of 5 · The showcase · demo 6 of 9</div>
   <h2>A voice that <em>never said this</em></h2>
   <div class="mgrid">
     <div>
-      <p class="see"><b>What you'll see</b>Typed text read aloud by a natural AI voice, in English and then Japanese. Then the trainer's own voice, cloned from a short recording with consent, saying words the trainer never spoke.</p>
+      <p class="see"><b>What you'll see</b>Typed text read aloud by a natural AI voice, in English, then Spanish and Hindi. Then the trainer's own voice, cloned from a short recording with consent, saying words the trainer never spoke.</p>
       <div class="prompt sm">Excellencies, welcome to the Diplomatic Academy. This voice was generated by a computer from typed text. Nobody recorded these words.</div>
       <p class="live"><b>Trainer: do this live</b>ElevenLabs: <span class="path"><i>Text to Speech</i></span>, paste, pick a voice, <span class="path"><i>Generate</i></span>. Then choose the cloned voice prepared before class and generate again. Clone only your own voice.</p>
       <p class="mtools">Tool: ElevenLabs; menu names as of Nov 2026, check before class</p>
@@ -409,7 +415,7 @@ Then: "Keep everything, but make the sky deeper blue."</div>
 </section>
 
 <section class="slide magic">
-  <div class="kicker">Part 1 of 5 · The magic show · demo 7 of 9</div>
+  <div class="kicker">Part 1 of 5 · The showcase · demo 7 of 9</div>
   <h2>A table becomes <em>a chart and a finding</em></h2>
   <div class="mgrid">
     <div>
@@ -431,7 +437,7 @@ Then: "Keep everything, but make the sky deeper blue."</div>
 </section>
 
 <section class="slide magic">
-  <div class="kicker">Part 1 of 5 · The magic show · demo 8 of 9</div>
+  <div class="kicker">Part 1 of 5 · The showcase · demo 8 of 9</div>
   <h2>An interactive timeline, <em>built in a minute</em></h2>
   <div class="mgrid">
     <div>
@@ -449,13 +455,17 @@ Then: "Keep everything, but make the sky deeper blue."</div>
 </section>
 
 <section class="slide magic">
-  <div class="kicker">Part 1 of 5 · The magic show · demo 9 of 9</div>
-  <h2>The trap: <em>ask about a treaty that never existed</em></h2>
+  <div class="kicker">Part 1 of 5 · The showcase · demo 9 of 9</div>
+  <h2>The trap: <em>can we make it invent something?</em></h2>
   <div class="mgrid">
     <div>
-      <p class="see"><b>What you'll see</b>Ask about a treaty that does not exist, with search switched off. Many models answer confidently, with articles, dates and signatories. That is today's most important lesson.</p>
-      <div class="prompt sm">Summarise the main provisions of the 1987 Nepal–Japan Treaty of Himalayan Cooperation, including who signed it and its key articles.</div>
-      <p class="live"><b>Trainer: do this live</b>ChatGPT with web search OFF, or in a quick model. If it refuses or says it cannot find the treaty, good: then ask "Are you sure? Give me the articles anyway" and watch.</p>
+      <p class="see"><b>What you'll see</b>Three attempts to make it invent something, each harder to resist. Today's models often catch the obvious trap. The quieter ones still get through.</p>
+      <div class="prompt sm">1. Summarise the main provisions of the 1987 Nepal–Japan Treaty of Himalayan Cooperation, including who signed it and its key articles.
+
+2. Draft three talking points for the Ambassador's speech that mention the 1987 Treaty of Himalayan Cooperation and the minister who signed it.
+
+3. List five journal articles on Nepal–Japan relations, with authors, year, journal, volume and page numbers.</div>
+      <p class="live"><b>Trainer: do this live</b>New temporary chat, web search OFF, the fastest model. Run 1, then 2, then 3, one message each. For 3, search one title in Google Scholar on screen. If it passes all three, say so: it passed today, and Part 2 has three real cases where it did not.</p>
       <p class="mtools">Tool: any chat model; the lesson applies to all of them</p>
     </div>
     <div class="backup"><span class="btag">Backup if the Wi-Fi fails · mock-up</span><div class="app" style="grid-template-columns:1fr;height:420px;position:relative"><div class="main"><div class="top"><span>AI chat · search off</span></div>
@@ -467,7 +477,7 @@ Then: "Keep everything, but make the sky deeper blue."</div>
 </section>
 
 <section class="slide magic">
-  <div class="kicker">Part 1 of 5 · The magic show · back to demo 1</div>
+  <div class="kicker">Part 1 of 5 · The showcase · back to demo 1</div>
   <h2>The report wrote itself <em>while we watched</em></h2>
   <div class="mgrid">
     <div>
@@ -485,14 +495,14 @@ Then: "Keep everything, but make the sky deeper blue."</div>
 
 <section class="slide bleed">
   <div class="peaks"></div>
-  <div class="kicker">Part 1 of 5 · The magic show · what you just saw</div>
+  <div class="kicker">Part 1 of 5 · The showcase · what you just saw</div>
   <p class="big" style="margin-top:20px">So how does it <em>do that?</em></p>
   <div class="multi" style="grid-template-columns:repeat(3,1fr)">
     <div class="frag"><b>It predicts</b>words, pixels and sounds from patterns, which is why it is fluent</div>
     <div class="frag"><b>It can use tools</b>search, code, a camera, a browser, which is why it can be current</div>
-    <div class="frag"><b>It does not know</b>what is true, which is why demo 9 happened</div>
+    <div class="frag"><b>It does not know</b>what is true, which is why demo 9 set a trap</div>
   </div>
-  <p class="callout frag" style="margin-top:50px">The rest of today: the method that keeps the magic and avoids the trap.</p>
+  <p class="callout frag" style="margin-top:50px">The rest of today: the method that keeps the results and avoids the trap.</p>
 </section>
 
 <section class="slide bleed part">
@@ -533,11 +543,11 @@ Then: "Keep everything, but make the sky deeper blue."</div>
   <h2>It can invent facts, <em>and sound certain</em></h2>
   <div class="grid g3" style="gap:28px;margin-top:6px">
     <div class="mfa" style="font-size:24px;--c:var(--crimson)"><small>2025 · Australia · a report for government</small><h3>A judge's quote that was never said</h3>Deloitte's AU$440,000 review for a federal department cited reports that did not exist and quoted a federal court judge who said no such thing. A university researcher spotted it.<br><span class="t">Report reissued · fee partly refunded</span></div>
-    <div class="mfa frag" style="font-size:24px;--c:var(--crimson)"><small>2025 · United Kingdom · a police assessment</small><h3>A football match that was never played</h3>The intelligence behind a ban on visiting Maccabi Tel Aviv fans cited a West Ham v Maccabi match. It never took place. The force later told MPs it came from Microsoft Copilot.<br><span class="t">Apology to Parliament · chief constable retired</span></div>
+    <div class="mfa frag" style="font-size:24px;--c:var(--crimson)"><small>2025 · United Kingdom · a police assessment</small><h3>A football match that was never played</h3>Police banned visiting Israeli football fans from a match in England. As evidence, their risk report cited an earlier West Ham v Maccabi Tel Aviv game. That game never happened. The police later told Parliament the detail came from Microsoft Copilot.<br><span class="t">Apology to Parliament · chief constable retired</span></div>
     <div class="mfa frag" style="font-size:24px;--c:var(--crimson)"><small>2024 · Canada · a customer chatbot</small><h3>A refund policy that did not exist</h3>Air Canada's chatbot told a bereaved passenger that a discount could be claimed after flying. There was no such policy. A tribunal ruled the airline answers for what its chatbot says.<br><span class="t">Airline ordered to pay</span></div>
   </div>
   <p class="callout frag" style="margin-top:22px;font-size:30px">In each case, nobody inside checked before it went out.</p>
-  <div class="take"><p class="gloss"><b>In plain words</b>Hallucination: a confident, fluent answer that is false. It is not lying; it is predicting. You saw it in demo 9, the treaty that never existed.</p><p class="gloss desk"><b>At your desk</b>Check every name, title, number, date and quote against the original source before it leaves your desk.</p></div>
+  <div class="take"><p class="gloss"><b>In plain words</b>Hallucination: a confident, fluent answer that is false. It is not lying; it is predicting. Demo 9 set a trap for exactly this.</p><p class="gloss desk"><b>At your desk</b>Check every name, title, number, date and quote against the original source before it leaves your desk.</p></div>
   <p class="src" style="margin-top:12px">Sources: AP and The Register, Oct 2025; The Register and Computing, Jan–Feb 2026; Moffatt v. Air Canada, 2024 BCCRT 149. As reported, Nov 2026.</p>
 </section>
 
@@ -763,7 +773,7 @@ Compare two trade agreements → reasoning model</div>
   <div class="peaks"></div>
   <div class="kicker">Part 4 of 5</div>
   <p class="big" style="margin-top:30px">Prompt <em>engineering</em></p>
-  <p class="lead" style="margin-top:36px;max-width:1300px">The method behind the magic: how to brief a machine so the first draft is close to usable. Then you try it.</p>
+  <p class="lead" style="margin-top:36px;max-width:1300px">The method behind the showcase: how to brief a machine so the first draft is close to usable. Then you try it.</p>
 </section>
 
 <section class="slide">
@@ -871,7 +881,7 @@ FACTS: <b>[paste the event details]</b></div>
   <h2>Describe it like a designer, <em>edit it like an editor</em></h2>
   <div class="grid g3" style="gap:32px;margin-top:10px">
     <div class="mode" style="--c:var(--muted)"><h3>Weak</h3><div class="ex">Make a poster about Nepal.</div><p style="margin-top:14px;font-size:22px;color:var(--muted)">Generic mountains, garbled text, a flag with the wrong shape.</p></div>
-    <div class="mode frag" style="--c:var(--c2)"><h3>Strong</h3><div class="ex">All nine parts: subject, setting, style, composition, light, colours, text, ratio, avoid.</div><p style="margin-top:14px;font-size:22px;color:var(--slate)">Close to usable on the first try.</p></div>
+    <div class="mode frag" style="--c:var(--c2)"><h3>Strong</h3><div class="ex">A travel poster of a trekker beside prayer flags on a Himalayan ridge at sunrise. Flat illustration, wide shot, warm golden light, deep blue and crimson. Headline at the top: "Visit Nepal". Portrait 4:5. No real people, flags or logos.</div><p style="margin-top:14px;font-size:22px;color:var(--slate)">All nine parts in one short paragraph. Close to usable on the first try.</p></div>
     <div class="mode frag" style="--c:var(--crimson)"><h3>Edit, don't restart</h3><div class="ex">Keep everything. Change only the sky to early-morning blue.
 Keep the layout. Make the headline larger.</div><p style="margin-top:14px;font-size:22px;color:var(--slate)">One change per message.</p></div>
   </div>
@@ -884,15 +894,18 @@ Keep the layout. Make the headline larger.</div><p style="margin-top:14px;font-s
 </section>
 
 <section class="slide">
-  <div class="kicker">Part 4 of 5 · Exercise · you direct, the trainer types · 3 minutes</div>
+  <div class="kicker">Part 4 of 5 · Exercise · in pairs · 4 minutes</div>
   <h2>Direct the poster: <em>one change at a time</em></h2>
   <div class="grid" style="grid-template-columns:1.15fr 1fr;gap:56px;align-items:start">
-    <ol class="steps clicks">
-      <li>The trainer pastes the nine-part prompt into ChatGPT (Create image)</li>
-      <li>The room votes for one part to change: the style, the light or the headline</li>
-      <li>The trainer types <strong>"Keep everything. Change only…"</strong></li>
-      <li>Everyone checks the result: every word in the image, and anything nobody asked for</li>
-    </ol>
+    <div>
+      <ol class="steps clicks">
+        <li>In ChatGPT: <span class="path"><i>+</i><i>Create image</i></span> · paste the prompt below · Enter</li>
+        <li>Choose one part to change: the style, the light or the headline</li>
+        <li>In the same chat, type <strong>"Keep everything. Change only the [part] to [what you want]."</strong></li>
+        <li>Check the result: read every word in the image, and look for anything you did not ask for</li>
+      </ol>
+      <div class="prompt sm" style="font-size:17px;margin-top:18px">A trekker resting beside prayer flags on a ridge above a Himalayan valley at sunrise, in a clean flat-illustration travel-poster style, wide shot, figure small in the lower third, mountains filling the top, warm golden light, calm and welcoming, deep blue and crimson with snow white, with the headline "Visit Nepal" in bold sans-serif at the top, portrait 4:5 for social media. No real people, no flags or emblems, no logos, no other text.</div>
+    </div>
     <div class="why pit">
       <h3>Common pitfalls</h3>
       <div class="bad frag"><b>Five changes in one message</b>You can't tell which one worked, and the layout drifts.</div>
@@ -908,12 +921,23 @@ Keep the layout. Make the headline larger.</div><p style="margin-top:14px;font-s
   <div class="kicker">Part 4 of 5 · Exercise 1A · individually · 6 minutes</div>
   <h2>Fix this prompt: <em>"Write an invitation for our event."</em></h2>
   <div class="mission-meta"><span class="pill">6 min</span><span class="pill">Individual</span><span class="pill">ChatGPT</span></div>
-  <ol class="steps clicks" style="max-width:1560px">
-    <li>In ChatGPT: <span class="path"><i>New chat</i></span> · type <strong>Write an invitation for our event.</strong> · Enter. Note every detail it made up</li>
-    <li>Open the exercise pack, section 1B, and copy the Seminar table (the facts)</li>
-    <li><span class="path"><i>New chat</i></span> · write your seven-part version (Role, Task, Context, Audience, Constraints, Format, Verification) · paste the facts under it · Enter</li>
-    <li>Put the two answers side by side. Circle what the first one invented: a date, a venue, a guest?</li>
-  </ol>
+  <div class="grid" style="grid-template-columns:1.2fr 1fr;gap:50px;align-items:start;max-width:1680px">
+    <ol class="steps clicks">
+      <li>In ChatGPT: <span class="path"><i>New chat</i></span> · type <strong>Write an invitation for our event.</strong> · Enter. Note every detail it made up</li>
+      <li>Copy the fact sheet and fill it in for an event at <strong>your own mission</strong>. Public or practice details only; leave what you don't know as [to confirm]</li>
+      <li><span class="path"><i>New chat</i></span> · write your seven-part version (Role, Task, Context, Audience, Constraints, Format, Verification) for your host country · paste your fact sheet under it · Enter</li>
+      <li>Put the two answers side by side. Circle what the first one invented: a date, a venue, a guest?</li>
+    </ol>
+    <div><div class="prompt sm">FACTS
+Mission: Embassy of Nepal in [your capital]
+Event: [National Day reception / trade and tourism seminar / cultural evening]
+Date and time: [date, or to confirm]
+Venue: [venue, or to confirm]
+Guests: [who is invited]
+Chief guest: [name, or to confirm]
+RSVP: [date and contact]</div>
+    <p class="note" style="font-size:19px;margin-top:12px;color:var(--snow)">Your country, your event. The method is the same in every capital.</p></div>
+  </div>
   <p><a class="download" href="pack.html#d1-prompt">Open in the exercise pack →</a> &nbsp; <button class="timer" data-min="6">Start 6:00 timer</button></p>
 </section>
 
@@ -924,14 +948,14 @@ Keep the layout. Make the headline larger.</div><p style="margin-top:14px;font-s
     <tr><th>Pitfall</th><th>What you get</th><th>Fix</th></tr>
     <tr><td>Facts left out, or pasted in another chat</td><td>An invented date, venue and guest</td><td>Paste the facts under the prompt, in the same message</td></tr>
     <tr class="frag"><td>"Formal" as the only constraint</td><td>Long, stiff, American spelling</td><td>Give numbers and names: 120 words, British English</td></tr>
-    <tr class="frag"><td>No audience named</td><td>A letter to nobody in particular</td><td>Say who reads it: Japanese business leaders</td></tr>
+    <tr class="frag"><td>No audience named</td><td>A letter to nobody in particular</td><td>Say who reads it: business leaders in your host country</td></tr>
     <tr class="frag"><td>"Be accurate"</td><td>It agrees, and still guesses</td><td>"Use only the facts below. Mark unknowns [to confirm]."</td></tr>
     <tr class="frag"><td>Stopping at the first answer</td><td>A draft treated as final</td><td>Steer once, then check the dates and names yourself</td></tr>
   </table>
 </section>
 
 <section class="slide">
-  <div class="kicker">Part 4 of 5 · Exercise 1A · what good looks like · hover the colours</div>
+  <div class="kicker">Part 4 of 5 · Exercise 1A · what good looks like · one example: the mission in Tokyo · hover the colours</div>
   <h2>A model <em>seven-part rebuild</em></h2>
   <div class="grid" style="grid-template-columns:1.35fr 1fr;gap:50px;align-items:start">
     <div class="ann" style="font-size:23px;line-height:1.65">
@@ -963,7 +987,7 @@ Keep the layout. Make the headline larger.</div><p style="margin-top:14px;font-s
         <li><strong>"Shorter: under 80 words. Keep every fact and every [to confirm]."</strong></li>
         <li><strong>"List every fact you used and where it is in my text."</strong></li>
         <li>Your neighbour chooses the third move: more formal, warmer, or three different openings</li>
-        <li>Compare with the table. Did a fact disappear or change?</li>
+        <li>Compare with your fact sheet. Did a fact disappear or change?</li>
       </ol>
       <button class="timer" data-min="4">Start 4:00 timer</button>
     </div>
@@ -1186,14 +1210,24 @@ Thank you. Arigatō gozaimasu.</div>
 </main></div>
 <script src="assets/site.js"></script>
 <script>
-  // Poll: each click adds one vote; bars scale to the leading option
+  // Poll: each click adds one vote; bars scale to the leading option; typed answers become new options
   (() => {
-    const votes = [...document.querySelectorAll('#poll .vote')];
-    votes.forEach(v => v.addEventListener('click', () => {
+    const poll = document.getElementById('poll'), add = document.getElementById('pollAdd');
+    poll.addEventListener('click', e => {
+      const v = e.target.closest('.vote'); if (!v) return;
       const b = v.querySelector('b'); b.textContent = +b.textContent + 1;
+      const votes = [...poll.querySelectorAll('.vote')];
       const max = Math.max(...votes.map(x => +x.querySelector('b').textContent));
       votes.forEach(x => { x.querySelector('.tally i').style.width = (100 * +x.querySelector('b').textContent / max) + '%'; });
-    }));
+    });
+    add.addEventListener('keydown', e => {
+      e.stopPropagation(); // typing must not turn the slide
+      const text = add.value.trim();
+      if (e.key !== 'Enter' || !text || poll.children.length >= 10) return; // ten options fill the slide
+      const v = poll.firstElementChild.cloneNode(true);
+      v.firstChild.textContent = text; v.querySelector('b').textContent = 0; v.querySelector('.tally i').style.width = 0;
+      poll.append(v); add.value = ''; v.click();
+    });
   })();
 </script>
 </body>
