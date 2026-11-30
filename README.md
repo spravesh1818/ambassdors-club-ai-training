@@ -15,7 +15,7 @@ Open any file directly in a browser to preview it.
 
 On every push to `main`, GitHub Actions (`.github/workflows/deploy.yml`) encrypts every page in `src/` with the `SITE_PASSWORD` repository secret and publishes only the encrypted pages to GitHub Pages, along with the shared assets and the skill ZIPs. One login unlocks all pages for 30 days ("Remember me").
 
-Menus in ChatGPT, Gemini, NotebookLM and Claude change often. The day before each session, a trainer should click through every settings path shown in that day's slides. Before Day 3, a trainer should also upload both skills to a Claude account and run a full test render of a video. This confirms that ffmpeg works in Claude's code environment on your plan.
+Menus in ChatGPT, Gemini, NotebookLM and Claude change often. The day before each session, a trainer should click through every settings path shown in that day's slides. Before Day 1, sign in to Suno and ElevenLabs, save one generated song and one voice clip as offline backups, and prepare the trainer's own cloned voice for demo 6. Before Day 3, a trainer should also upload both skills to a Claude account and run a full test render of a video. This confirms that ffmpeg works in Claude's code environment on your plan.
 
 ## One-time setup
 
