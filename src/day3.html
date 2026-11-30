@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Day 3 · Content creation and agentic workflows</title>
+<title>Day 2 · Session 2 · Negotiation, data and video</title>
 <link rel="stylesheet" href="assets/site.css">
 <style>
   /* === DAY 3 ONE-OFFS: loop, image rounds, flag check, quadrant, risk grid, agent hub, sorter, gates === */
@@ -263,81 +263,467 @@
   .f3 .rtext .rk { font: 600 18px/1.3 var(--body); border-radius: 10px; padding: 8px 12px; }
   .slide.fn.title .hosts { margin-top: 18px; } .slide.fn.title .hosts img { height: 96px; } .slide.fn.title .hosts img.wide { height: 52px; }
 
-  </style>
+  
+  /* nx: slides added for the one-day, two-session rebuild */
+  .nx .x3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; margin-top: 10px; }
+  .nx .x2 { display: grid; grid-template-columns: 1.15fr 1fr; gap: 56px; align-items: start; }
+  .nx .xc { background: #fff; border-top: 8px solid var(--c, var(--blue)); padding: 22px 26px; font-size: 23px; line-height: 1.4; color: var(--ink); }
+  .nx .xc small { display: block; font: 500 16px var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+  .nx .xc h3 { font-size: 32px; margin: 4px 0 10px; }
+  .nx .xc .t { display: inline-block; margin-top: 14px; font: 500 15px var(--mono); letter-spacing: .1em; text-transform: uppercase; color: #fff; background: var(--c, var(--blue)); padding: 4px 10px; }
+  .nx .xp h3 { font-size: 32px; margin-bottom: 14px; }
+  .nx .xp > div { background: #fff; border-left: 6px solid var(--crimson); padding: 10px 16px; margin: 0 0 12px; font-size: 22px; line-height: 1.4; }
+  .nx .xp > div b { display: block; font: 500 15px var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--crimson); }
+  .nx .xp > div.ok { border-left-color: #1f9d55; } .nx .xp > div.ok b { color: #1f9d55; }
+  .nx ol.steps li { font-size: 25px; margin: 12px 0; }
+  .nx .xt { width: 100%; border-collapse: collapse; font-size: 25px; }
+  .nx .xt th, .nx .xt td { padding: 13px 18px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+  .nx .xt th { font: 500 17px var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+  .nx .xt td:first-child { font-weight: 800; width: 560px; }
+  .nx .xdoc { background: #fff; border: 1px solid var(--line); border-left: 6px solid var(--blue); padding: 24px 28px; font-size: 23px; line-height: 1.6; }
+  .nx .xdoc .inj { background: #fdecef; color: var(--crimson); border-bottom: 3px solid var(--crimson); }
+  .nx .light { display: inline-block; width: 22px; height: 22px; border-radius: 50%; margin-right: 12px; vertical-align: -3px; }
+  .nx .prompt.sm { font-size: 18px; padding: 14px 110px 14px 20px; margin-top: 16px; white-space: pre-wrap; }
+  .nx .xsrc { font: 500 16px var(--mono); color: var(--muted); margin-top: 14px; }
+  .nx .xcards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 30px; }
+</style>
 </head>
-<body class="deck" data-label="Day 03 · Create &amp; automate">
+<body class="deck" data-label="Day 02 · Session 2 · Negotiation, data &amp; video">
 <div class="deck-viewport"><main class="deck-stage" id="deckStage">
 
 <section class="slide title">
   <div class="t-left">
-    <div class="kicker">DiploTech · Day 03 · 2 December</div>
-    <h1 style="font-size:82px;margin-top:56px">Content creation <span>&amp; agentic workflows</span></h1>
-    <p class="lead" style="font-size:30px;margin-top:32px">Make campaign images, diagrams, decks, infographics and video. Then build assistants and agents that do the routine work, with a person approving every step.</p>
-    <div class="t-meta"><div><small>LEVEL</small>Advanced applications</div><div><small>HANDS-ON</small>Five exercises + capstone</div><div><small>KEY OUTPUT</small>Visual concept and supervised workflow</div></div>
+    <div class="kicker">DiploTech · Day 02 · 1 December · Session 2 of 2</div>
+    <h1 style="font-size:82px;margin-top:56px">Negotiation, data <span>&amp; video</span></h1>
+    <p class="lead" style="font-size:30px;margin-top:32px">Rehearse a negotiation with an AI counterpart. Analyse real data with a team of AI helpers and reusable skills. Then turn one checked finding into a short video.</p>
+    <div class="t-meta"><div><small>LEVEL</small>Applied</div><div><small>HANDS-ON</small>Three follow-alongs</div><div><small>KEY OUTPUT</small>A checked finding, an infographic and a video</div></div>
     <div class="hosts"><small>Conducted by</small><img src="assets/logo-da.png" alt="Diplomatic Academy" width="291" height="300"><img class="wide" src="assets/logo-irgdd.png" alt="International Relations &amp; Global Diplomacy Dialogue" width="640" height="142"></div>
   </div>
-  <div class="t-right"><div class="peaks"></div><div class="t-num"><b>03</b>of three days</div></div>
+  <div class="t-right"><div class="peaks"></div><div class="t-num"><b>02</b>of two days</div></div>
 </section>
 
-<section class="slide">
-  <div class="kicker">Warm-up · Days 1 and 2 · click an answer</div>
-  <h2 class="s">Two questions <em>before we go further</em></h2>
-  <div class="grid g2q">
-    <div>
-      <h3>Which part of the Day 1 prompt framework protects you from invented details?</h3>
-      <ol class="quiz" data-answer="3">
-        <li>Role</li>
-        <li>Format</li>
-        <li>Verification: "mark unknowns as [to confirm] and give a checklist"</li>
-      </ol>
-      <p class="explain">Verification asks the AI to flag what it doesn't know, so you check before you sign.</p>
-    </div>
-    <div>
-      <h3>Two reports give China's 2025 tourist arrivals in Nepal as 95,480 and 58,684. What do you do?</h3>
-      <ol class="quiz" data-answer="3">
-        <li>Use the higher figure</li>
-        <li>Average the two</li>
-        <li>Trace both to the Nepal Tourism Board's own release, then footnote the conflict</li>
-      </ol>
-      <p class="explain">Day 2's verification step: a figure goes in a brief only after you have found the original.</p>
-    </div>
-  </div>
-</section>
-
-<section class="slide">
-  <div class="kicker">Today · 120 minutes · five parts and a capstone</div>
-  <h2 class="s">Make things, <em>then make them run</em></h2>
+<section class="slide nx">
+  <div class="kicker">Session 2 · minutes 110–210 · three parts and a review</div>
+  <h2 class="s">Rehearse, analyse, <em>then show it</em></h2>
   <div class="agenda">
-    <div style="--w:5;--c:var(--ink)"><b>0–5</b>Recap</div>
-    <div style="--w:10"><b>5–15</b>Part 1 · Prompting</div>
-    <div class="hands" style="--w:25"><b>15–40</b>Part 2 · Content creation</div>
-    <div class="hands" style="--w:15"><b>40–55</b>Part 3 · Strategic simulation</div>
-    <div class="brk" style="--w:5"><b>5′</b>Break</div>
-    <div style="--w:20"><b>60–80</b>Part 4 · Assistants &amp; agents</div>
-    <div style="--w:10"><b>80–90</b>Part 5 · Embassy ops</div>
-    <div class="hands" style="--w:25"><b>90–115</b>Capstone</div>
-    <div style="--w:5;--c:var(--ink)"><b>115</b>Close</div>
+    <div style="--w:5;--c:var(--ink);padding:16px 5px;font-size:14px"><b>0</b>Recap</div>
+    <div style="--w:35" class="hands"><b>5–40</b>1 · NotebookLM</div>
+    <div style="--w:25"><b>40–65</b>2 · Prompt injection &amp; security</div>
+    <div style="--w:35" class="hands"><b>65–100</b>3 · Research</div>
+    <div style="--w:10" class="brk"><b>100</b>Break</div>
+    <div style="--w:25" class="hands"><b>110–135</b>4 · Negotiation</div>
+    <div style="--w:35" class="hands"><b>135–170</b>5 · Data, subagents &amp; skills</div>
+    <div style="--w:25" class="hands"><b>170–195</b>6 · Video</div>
+    <div style="--w:15;--c:var(--ink)"><b>195–210</b>Review</div>
   </div>
-  <div class="grid" style="grid-template-columns:repeat(6,1fr);gap:18px;margin-top:40px">
-    <div class="card frag"><small>Part 1</small><h3>Advanced prompting</h3>Chains and critique loops. <b>You make:</b> 3A, a three-step chain on Japan's skilled-worker scheme</div>
-    <div class="card frag"><small>Part 2</small><h3>Content creation</h3>Images, Canva, Artifacts, decks, Claude skills. <b>You make:</b> 3B, a campaign visual</div>
-    <div class="card frag"><small>Part 3</small><h3>Strategic simulation</h3>A negotiation role-play, then the analysis. <b>You make:</b> 3C, a risk matrix</div>
-    <div class="card frag"><small>Part 4</small><h3>Assistants &amp; agents</h3>Custom GPTs, agent mode, Claude Cowork, schedules. <b>You make:</b> 3D, a daily brief</div>
-    <div class="card frag"><small>Part 5</small><h3>Embassy operations</h3>A five-person mission, run with AI. <b>You make:</b> 3E, the week sorted</div>
-    <div class="card red frag"><small>Capstone</small><h3>Your workflow</h3>Public sources to a decision a person signs. <b>You make:</b> 3F, the Day 3 output</div>
+  <div class="xcards">
+    <div class="xc frag" style="--c:var(--crimson)"><small>Part 1 · 25 minutes</small><h3>Negotiation</h3>A role-play with an AI counterpart on the Nepal–Malaysia labour MoU. <b>You make:</b> 3C, a risk matrix.</div>
+    <div class="xc frag" style="--c:var(--blue)"><small>Part 2 · 35 minutes</small><h3>Data, subagents and skills</h3>Three AI helpers on one table of tourist arrivals, then a skill that turns the finding into an infographic. <b>You make:</b> 3G.</div>
+    <div class="xc frag" style="--c:var(--ink)"><small>Part 3 · 25 minutes</small><h3>Video</h3>From an approved script to a 30-second captioned video. <b>You make:</b> a short video you could defend.</div>
   </div>
-  <p class="note frag">Day 1: a diplomatic letter and speaking points · Day 2: a sourced bilateral brief and chart · <strong>Day 3: a visual concept and a supervised mission workflow.</strong> Real public facts throughout; practice scenarios are labelled.</p>
+  <p class="note frag">Real public facts throughout; practice scenarios are labelled. Everything else from the programme is at the end of this deck, marked "If time".</p>
 </section>
 
 <section class="slide bleed">
   <div class="peaks"></div>
-  <div class="kicker">Part 1 of 5 · minutes 5–15</div>
+  <div class="kicker">Part 1 of 3 · AI as your sparring partner</div>
+  <h2 style="font-size:104px;margin-top:70px;max-width:1500px">Strategic <em>simulation</em></h2>
+  <p class="lead" style="max-width:1300px">Rehearse a real negotiation with an AI counterpart, then map the stakeholders, the risks and the scenarios. Separate facts from assumptions.</p>
+</section>
+
+<section class="slide f3">
+  <div class="kicker">Part 1 of 3 · Strategic analysis · the scenario · real background</div>
+  <h2 class="s">Renewing the <em>Nepal–Malaysia labour MoU</em></h2>
+  <div class="facts">
+    <div class="frag"><b>29 Oct 2018</b>Nepal and Malaysia sign a labour MoU</div>
+    <div class="frag" style="border-color:var(--c4)"><b>Zero cost</b>"Employer pays": service charges, visa fee, medical check, security screening and airfare</div>
+    <div class="frag" style="border-color:var(--c3)"><b>Oct 2023</b>its five-year validity ended; renewal still pending</div>
+    <div class="frag" style="border-color:var(--crimson)"><b>Oct 2026</b>Nepal proposed talks in Kathmandu on renewal; it has long asked for better enforcement</div>
+  </div>
+  <p class="callout frag" style="font-size:30px;margin-top:44px">Today you rehearse the renewal talks. The AI plays Malaysia's delegation.</p>
+  <p class="src">Sources: Nepal Ministry of Foreign Affairs (Nepal–Malaysia relations page), The Kathmandu Post (2018, 2023, Oct 2026), Republica (2018). Checked Nov 2026; check current status before using.</p>
+</section>
+
+<section class="slide f3">
+  <div class="kicker">Part 1 of 3 · Strategic analysis · practice positions</div>
+  <h2 class="s">Two delegations, <em>invented positions</em></h2>
+  <p style="margin:-14px 0 22px"><span class="label-p">Invented for practice · not either government's official position</span></p>
+  <table style="font-size:24px">
+    <tr><th style="width:190px"></th><th>Nepal's delegation</th><th>Malaysia's delegation</th></tr>
+    <tr class="frag"><td><strong>Wants</strong></td><td>Renewal with zero cost kept and enforced · a joint monitoring mechanism with published findings · faster handling of complaints</td><td>A renewal that keeps hiring affordable for employers · flexibility on which costs count · streamlined digital recruitment</td></tr>
+    <tr class="frag"><td><strong>Can offer</strong></td><td>Pre-departure orientation and skills checks · action against Nepali agencies that overcharge</td><td>Faster approvals for compliant employers · joint awareness campaigns for workers</td></tr>
+    <tr class="frag"><td><strong>Red line</strong></td><td style="color:var(--crimson);font-weight:700">Workers must not pay recruitment costs</td><td style="color:var(--crimson);font-weight:700">No open-ended cost obligations without review</td></tr>
+  </table>
+  <p class="callout frag" style="font-size:32px;margin-top:40px">The AI plays Malaysia. You practise. Then it steps out and analyses how it went.</p>
+</section>
+
+<section class="slide f3">
+  <div class="kicker">Part 1 of 3 · Strategic analysis · rehearse with a counterpart</div>
+  <h2 class="s">Let the AI <em>push back</em></h2>
+  <div class="grid" style="grid-template-columns:900px 1fr;gap:56px;align-items:start">
+    <div class="app" style="grid-template-columns:1fr;height:600px">
+      <div class="main">
+        <div class="top"><span>Role-play · Malaysia's delegation (practice)</span><span>Exchange 3 of 8</span></div>
+        <div class="msg you frag" style="font-size:20px">Nepal's firm position: workers must not pay recruitment costs. The zero-cost principle of the 2018 MoU must stay, and be enforced.</div>
+        <div class="msg ai frag" style="font-size:20px">We share the aim. But our employers say the full cost list makes hiring expensive. Which costs, exactly, must they carry?</div>
+        <div class="msg you frag" style="font-size:20px">Every cost the 2018 MoU lists. In return, we will act against Nepali agencies that overcharge, and run pre-departure orientation.</div>
+        <div class="msg ai frag" style="font-size:20px">That helps. Then we propose reviewing the cost list after two years, not an open-ended obligation.</div>
+        <div class="composer" style="font-size:18px">Your reply…<span>↑</span></div>
+      </div>
+    </div>
+    <div class="frag">
+      <div class="prompt" style="font-size:20px">Role-play as the head of Malaysia's delegation in talks with Nepal on renewing the 2018 labour MoU. Background: <b>[paste the background]</b>. Your positions (practice only): <b>[paste Malaysia column]</b>. Push back realistically and politely. After eight exchanges, step out of the role and give me: a stakeholder map, the options on the table, a risk matrix (likelihood × impact), and where I relied on assumptions rather than facts.</div>
+    </div>
+  </div>
+  <p class="note" style="font-size:19px">Practice dialogue written for this slide, not a record of real talks.</p>
+</section>
+
+<section class="slide f3 bleed">
+  <div class="peaks"></div>
+  <div class="kicker">Part 1 of 3 · Exercise 3C · 10 minutes · in pairs · core</div>
+  <h2 class="s">Negotiate, <em>then step out</em></h2>
+  <ol class="steps" style="font-size:29px;max-width:1450px">
+    <li>One of you leads Nepal's side, the other takes notes. Paste the role-play prompt with the background and Malaysia's column</li>
+    <li>Run eight exchanges. Hold the red line: workers must not pay recruitment costs</li>
+    <li>Ask the AI to step out: stakeholder map, options, risk matrix, assumptions</li>
+    <li>Note one thing it got wrong or assumed without evidence</li>
+  </ol>
+  <button class="timer" data-min="10">Start 10:00 timer</button> <a class="download pack" href="pack.html#d3-negotiation">Open in the exercise pack →</a>
+</section>
+
+<section class="slide f3">
+  <div class="kicker">Part 1 of 3 · Strategic analysis · stakeholder map</div>
+  <h2 class="s">Who matters, <em>and how much?</em></h2>
+  <div class="quad">
+    <div class="ax ay">Influence →</div>
+    <div class="q frag" style="--qc:var(--c3)"><h3>Keep satisfied</h3><span class="chipx">Malaysian employers' associations</span><span class="chipx">Malaysia's immigration authorities</span></div>
+    <div class="q frag" style="--qc:var(--crimson)"><h3>Manage closely</h3><span class="chipx">Malaysia's Ministry of Human Resources</span><span class="chipx">Nepal's Ministry of Labour, Employment and Social Security</span><span class="chipx">Nepal's Department of Foreign Employment</span></div>
+    <div class="q frag" style="--qc:var(--muted)"><h3>Monitor</h3><span class="chipx">International media</span><span class="chipx">Other labour-sending countries</span></div>
+    <div class="q frag" style="--qc:var(--c4)"><h3>Keep informed</h3><span class="chipx">Nepali workers and families</span><span class="chipx">Recruitment agencies in both countries</span><span class="chipx">Unions and migrant-rights groups</span></div>
+    <div></div><div class="ax ax2">Interest →</div>
+  </div>
+  <p class="note" style="font-size:20px;margin-top:10px">Illustrative map for practice. Ask the AI to draft it, then correct it with what you know.</p>
+</section>
+
+<section class="slide f3">
+  <div class="kicker">Part 1 of 3 · Strategic analysis · risk matrix · model answer</div>
+  <h2 class="s">Likelihood × impact: <em>where to spend your effort</em></h2>
+  <div class="grid" style="grid-template-columns:1100px 1fr;gap:56px;align-items:start">
+    <div class="risk rtext">
+      <div class="ax">High impact</div><div class="c a"></div><div class="c r"><span class="rk frag">Zero-cost rule not enforced: hidden charges pushed onto workers</span></div><div class="c r"><span class="rk frag">Renewal stalls further; the MoU stays unrenewed</span></div>
+      <div class="ax">Medium</div><div class="c g"><span class="rk frag">Hostile media framing of the talks</span></div><div class="c a"><span class="rk frag">Employers shift hiring to other countries, citing cost</span></div><div class="c r"></div>
+      <div class="ax">Low</div><div class="c g"></div><div class="c g"><span class="rk frag">Monitoring mechanism agreed but never funded</span></div><div class="c a"></div>
+      <div></div><div class="ax">Low</div><div class="ax">Medium</div><div class="ax">High likelihood</div>
+    </div>
+    <div>
+      <p class="small" style="color:var(--muted);margin-bottom:16px">Rows: impact. Columns: likelihood.</p>
+      <p class="callout frag" style="font-size:28px">Red cells get a named owner and a plan before the talks.</p>
+      <p class="callout frag" style="font-size:24px;margin-top:20px;border-color:var(--c4)">Ask the AI for the matrix, then move the risks yourself: placement is your judgement, not its.</p>
+      <p class="note" style="font-size:18px">Model answer. Placements are practice judgements, not assessments.</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide f3">
+  <div class="kicker">Part 1 of 3 · Strategic analysis · scenario planning</div>
+  <h2 class="s">Best, likely, worst: <em>and what to watch</em></h2>
+  <div class="scen">
+    <div class="frag" style="--sc:var(--c4)"><h3>Best</h3>Renewal signed, zero cost kept, a joint monitoring mechanism agreed.<dl><dt>Signpost</dt><dd>Malaysia proposes a date for a joint working group</dd><dt>Our move</dt><dd>Have draft monitoring terms ready</dd></dl></div>
+    <div class="frag" style="--sc:var(--c3)"><h3>Likely</h3>Renewal agreed in principle; the cost list left for a later review.<dl><dt>Signpost</dt><dd>Employers' associations lobby publicly on costs</dd><dt>Our move</dt><dd>Offer action on Nepali agencies in exchange for keeping the cost list</dd></dl></div>
+    <div class="frag" style="--sc:var(--crimson)"><h3>Worst</h3>No renewal, and hiring of Nepali workers slows.<dl><dt>Signpost</dt><dd>No reply to Nepal's proposal for months</dd><dt>Our move</dt><dd>Escalate to ministerial level, brief Kathmandu early</dd></dl></div>
+  </div>
+  <p class="note frag">Model answer, practice only. Prompt: "Give me best, likely and worst scenarios, with one signpost to watch and one move for Nepal in each."</p>
+</section>
+
+<section class="slide f3">
+  <div class="kicker">Part 1 of 3 · Strategic analysis · facts vs assumptions · click what's not in the scenario</div>
+  <h2 class="s">The AI's analysis mixes facts <em>and assumptions</em></h2>
+  <div>
+    <div class="spot" style="font-size:25px;line-height:1.6;padding:26px 36px">Nepal and Malaysia signed the labour MoU on <span class="claim" data-truth="ok">29 October 2018</span>. Under it, <span class="claim" data-truth="ok">employers bear recruitment costs such as visa fees and airfare</span>, and <span class="claim" data-truth="invented">Malaysia has agreed in principle to renew it unchanged</span>. The MoU <span class="claim" data-truth="ok">expired in October 2023 after five years</span>. Because <span class="claim" data-truth="invented">Nepali workers are 40 per cent of Malaysia's foreign workforce</span>, <span class="claim" data-truth="invented">Malaysia cannot afford to let the talks fail</span>.</div>
+    <button class="spot-btn">Reveal</button><span class="spot-score"></span>
+  </div>
+  <div class="grid g2" style="margin-top:24px;gap:40px">
+    <p class="callout frag" style="font-size:25px">Ask: "Label every sentence FACT (with source) or ASSUMPTION."</p>
+    <p class="callout frag" style="font-size:25px">Culture: ask "How would a Malaysian official read this? What would cause offence or loss of face?"</p>
+  </div>
+</section>
+
+<section class="slide f3">
+  <div class="kicker">Part 1 of 3 · Exercise 3C · debrief</div>
+  <h2 class="s">What a good <em>step-out</em> looks like</h2>
+  <div class="grid" style="grid-template-columns:1.2fr 1fr;gap:56px;align-items:start">
+    <div class="frag"><div class="model p">
+      <table class="mtab"><tr><th>Statement in the analysis</th><th>Label</th></tr>
+      <tr><td>The MoU was signed on 29 October 2018</td><td style="color:#1f9d55;font-weight:700">FACT · Kathmandu Post, 2018</td></tr>
+      <tr><td>Employers bear visa, medical and airfare costs</td><td style="color:#1f9d55;font-weight:700">FACT · the MoU, as reported</td></tr>
+      <tr><td>Malaysia will accept a monitoring mechanism if costs are reviewed</td><td style="color:var(--crimson);font-weight:700">ASSUMPTION · from the role-play only</td></tr>
+      <tr><td>Employers may shift hiring elsewhere</td><td style="color:var(--c3);font-weight:700">JUDGEMENT · experts raised this in 2019</td></tr></table>
+    </div><p class="ann">A good analysis labels every line. Anything from the role-play is an assumption, never a fact.</p></div>
+    <div>
+      <h3>Debrief in pairs</h3>
+      <ul style="font-size:24px">
+        <li class="frag">Did you hold the red line?</li>
+        <li class="frag">What did you trade, and was it yours to trade?</li>
+        <li class="frag">Which "fact" did the AI make up?</li>
+        <li class="frag">What would you check with Kathmandu before real talks?</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="slide bleed nx">
+  <div class="peaks"></div>
+  <div class="kicker">Part 2 of 3</div>
+  <p class="big" style="margin-top:30px">Data analysis, <em>with subagents and skills</em></p>
+  <p class="lead" style="margin-top:36px;max-width:1300px">One AI splits the job among helpers. A skill makes it follow your procedure every time. You check what comes back.</p>
+</section>
+
+<section class="slide nx">
+  <div class="kicker">Part 2 of 3 · Subagents · what they are · press →</div>
+  <h2 class="s">One lead, <em>several helpers</em></h2>
+  <div class="x2" style="grid-template-columns:1fr 1fr">
+    <div>
+      <div class="xc" style="--c:var(--ink);text-align:center"><small>Lead agent</small><h3>Splits the job, then combines the answers</h3></div>
+      <div class="x3" style="gap:14px;margin-top:14px">
+        <div class="xc frag" style="--c:var(--blue);font-size:20px"><small>Helper 1</small>Checks the arithmetic</div>
+        <div class="xc frag" style="--c:var(--c4);font-size:20px"><small>Helper 2</small>Finds the official source</div>
+        <div class="xc frag" style="--c:var(--crimson);font-size:20px"><small>Helper 3</small>Drafts the chart</div>
+      </div>
+      <p class="note frag" style="font-size:20px;margin-top:16px">Each helper starts with a clean slate, works at the same time as the others, and reports back a summary.</p>
+    </div>
+    <div class="xp">
+      <h3>What to know</h3>
+      <div class="ok frag"><b>In plain words</b>Subagent: a helper AI that the main AI starts for one part of a job.</div>
+      <div class="frag"><b>When it helps</b>Big reading jobs and independent checks: three reports, five countries, two sources that should agree.</div>
+      <div class="frag"><b>What it costs</b>More time and usage. Each helper can be wrong, and the lead sees only their summaries.</div>
+      <div class="frag"><b>Where you find it</b>Claude Cowork starts helpers on its own for larger tasks. You can also ask for them.</div>
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="kicker">Part 2 of 3 · Claude Cowork · what it is</div>
+  <h2 class="s">Claude Cowork: <em>an agent that works through the task</em></h2>
+  <div class="grid" style="grid-template-columns:620px 1fr;gap:60px;align-items:start">
+    <div>
+      <p class="lead" style="font-size:28px">Cowork is Claude's agent for non-developers, in the Claude desktop and web apps. You give it a task; it plans the steps and works through them, showing you each one.</p>
+      <p class="lead" style="font-size:24px;margin-top:22px;color:var(--slate)">Generally available since April 2026, on paid plans.</p>
+      <div class="confirm frag" style="margin-top:30px"><b>It acts, so it asks.</b>Before it signs in, sends, deletes or does anything with consequences, it stops for your approval. You can stop it at any time.</div>
+    </div>
+    <div class="tc" style="grid-template-columns:1fr 1fr">
+      <div class="frag"><small>Files</small><h3>Folders you allow</h3><p style="font-size:20px">It reads and writes only in folders you give it, e.g. "Daily brief – Tokyo".</p></div>
+      <div class="frag" style="--tc:var(--c4)"><small>Connectors</small><h3>Your apps</h3><p style="font-size:20px">Gmail, Calendar, Drive and others, only if you connect them. <b>Connector:</b> a permission to read one app.</p></div>
+      <div class="frag" style="--tc:var(--c3)"><small>Skills</small><h3>Your procedures</h3><p style="font-size:20px">Desk manuals it follows when the task matches. Coming up next.</p></div>
+      <div class="frag" style="--tc:var(--crimson)"><small>Browser</small><h3>Claude in Chrome</h3><p style="font-size:20px">It can open and act on web pages. That needs the care you saw in Session 1.</p></div>
+    </div>
+  </div>
+  <p class="note" style="font-size:19px">Features vary by plan. Menus as of Nov 2026, check before class.</p>
+</section>
+
+<section class="slide nx">
+  <div class="kicker">Part 2 of 3 · Exercise 3G · follow along · 10 minutes · real data</div>
+  <h2 class="s">Three helpers, <em>one table of arrivals</em></h2>
+  <div class="x2">
+    <div>
+      <ol class="steps">
+        <li>Download <a href="assets/tourism-2025.csv" download>tourism-2025.csv</a> (Nepal Tourism Board, 2025)</li>
+        <li>Claude desktop app: <span class="path"><i>Cowork</i></span> · attach the file · paste the prompt · Enter</li>
+        <li>Watch the helpers start. Read the combined answer, then the list of disagreements</li>
+        <li>No Cowork? Run the three jobs as three separate chats in any tool, and compare them yourself</li>
+      </ol>
+      <div class="prompt sm" style="font-size:16px">Work with three sub-agents in parallel on the attached table of tourist arrivals in Nepal, 2025.
+Sub-agent 1: calculate each nationality's share of the total and check that the rows add up. Show the working.
+Sub-agent 2: find the Nepal Tourism Board's published 2025 figures and report any number that differs from the file, with the link and date.
+Sub-agent 3: draft one sorted bar chart and a one-sentence finding.
+Then give me one combined answer and list every point where the helpers disagree. Add nothing that is not in the file or a cited source.</div>
+    </div>
+    <div class="xp">
+      <h3>Common pitfalls</h3>
+      <div class="frag"><b>A tidy combined answer</b>The lead can smooth over a disagreement. Always ask for the list of differences.</div>
+      <div class="frag"><b>Checking nothing</b>Three helpers can make three mistakes. Check one number from each.</div>
+      <div class="frag"><b>Helpers for a small job</b>A one-line question needs one chat. Helpers cost time and usage.</div>
+      <div class="frag"><b>Internal data</b>The traffic-light rule applies to every helper: public data only.</div>
+    </div>
+  </div>
+  <p class="note" style="font-size:19px"><a href="pack.html#d3-subagents">Open in the exercise pack →</a> &nbsp; Cowork is on paid Claude plans. Menus as of Nov 2026, check before class.</p>
+</section>
+
+<section class="slide">
+  <div class="kicker">Part 2 of 3 · Claude skills · what they are</div>
+  <h2 class="s">A skill is <em>a desk manual Claude follows</em></h2>
+  <div class="grid g2" style="gap:64px;align-items:start">
+    <div>
+      <div class="tree">📁 <b>diplomatic-infographic/</b>
+<span>├─</span> 📄 SKILL.md  <span>← the instructions</span>
+<span>└─</span> 📁 scripts/  <span>← optional code</span></div>
+      <div class="prompt" style="font-size:20px;margin-top:24px;padding:22px 26px">---
+name: <b>diplomatic-infographic</b>
+description: <b>Turn verified findings into an accurate one-page infographic PNG… Use when the user asks for an infographic…</b>
+---
+# Diplomatic infographic
+Confirm every fact first. Bars start at zero…</div>
+    </div>
+    <div>
+      <p class="lead frag" style="font-size:32px"><b>Skill:</b> a saved procedure Claude follows, like a desk manual. Like the standing instructions you hand a new officer: <strong>do this kind of task this way, every time.</strong></p>
+      <p class="lead frag" style="font-size:32px;margin-top:30px">Claude reads the <strong>description</strong> to decide when the skill applies, then follows the rest.</p>
+      <p class="lead frag" style="font-size:32px;margin-top:30px">Anyone can write one. It's plain text, not code.</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="kicker">Part 2 of 3 · Claude skills · install</div>
+  <h2 class="s">Switch on, upload, <em>ask in plain words</em></h2>
+  <div class="grid" style="grid-template-columns:1fr 1fr;gap:56px;align-items:start">
+    <div>
+      <p class="lead" style="font-size:26px">A skill is a folder: a <b>SKILL.md</b> file of instructions, plus optional scripts. Claude reads only its short description until a task needs it, then loads the rest.</p>
+      <div class="tc" style="grid-template-columns:1fr 1fr;margin-top:26px">
+        <div class="frag"><small>Built in</small><h3>Office files</h3><p style="font-size:19px">Creates real Word, PowerPoint, Excel and PDF files you download</p></div>
+        <div class="frag" style="--tc:var(--crimson)"><small>Custom</small><h3>Your own</h3><p style="font-size:19px">Upload a ZIP of a skill folder, for a procedure your mission repeats</p></div>
+      </div>
+    </div>
+    <div>
+      <ol class="hs">
+        <li class="frag"><span class="path"><i>Settings</i><i>Capabilities</i></span> switch on <b>code execution and file creation</b></li>
+        <li class="frag">In the same place, under <b>Skills</b>, choose <b>Upload skill</b> and select the ZIP</li>
+        <li class="frag">Ask for the task in plain words; Claude picks the skill</li>
+      </ol>
+      <div class="grid" style="gap:12px;margin-top:22px">
+        <a class="download frag" href="downloads/diplomatic-infographic.zip" download>Download: diplomatic-infographic skill (ZIP) →</a>
+        <a class="download frag" href="downloads/diplomatic-video.zip" download>Download: diplomatic-video skill (ZIP) →</a>
+      </div>
+      <p class="note" style="font-size:18px">The video skill runs ffmpeg in Claude's code environment; this is untested, so render one video before relying on it. Skills need a paid plan. Menus as of Nov 2026, check before class.</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="kicker">Part 2 of 3 · Claude skills · the diplomatic-infographic skill</div>
+  <h2 class="s">Anatomy of <em>an honest infographic</em></h2>
+  <div class="grid" style="grid-template-columns:480px 1fr;gap:80px;align-items:start">
+    <div style="width:480px;height:600px;background:var(--snow-2);border-top:14px solid var(--crimson);padding:32px 36px;box-shadow:0 24px 60px rgba(13,21,48,.15);position:relative">
+      <div style="font:400 36px/1.1 var(--display)">[Finding in eight words or fewer]</div>
+      <div style="font:400 104px/1 var(--display);color:var(--crimson);margin-top:24px">[X]%</div>
+      <div style="font-size:20px;color:var(--slate)">[what it measures, unit, year]</div>
+      <svg viewBox="0 0 460 170" style="width:100%;margin-top:22px"><line x1="0" y1="160" x2="460" y2="160" stroke="var(--muted)" stroke-width="2"/>
+        <rect x="20" y="100" width="80" height="60" rx="4" fill="var(--c2)"/><rect x="130" y="78" width="80" height="82" rx="4" fill="var(--c2)"/><rect x="240" y="54" width="80" height="106" rx="4" fill="var(--c2)"/><rect x="350" y="16" width="80" height="144" rx="4" fill="var(--c1)"/></svg>
+      <div style="font-size:20px;font-weight:600;margin-top:16px">One message, one number, bars from zero.</div>
+      <div style="position:absolute;left:36px;right:36px;bottom:22px;font:500 14px var(--mono);color:var(--muted);border-top:1px solid var(--line);padding-top:10px">Source: [official source, table, year]</div>
+    </div>
+    <ol class="steps">
+      <li class="frag"><strong>Title states the finding</strong>, eight words at most</li>
+      <li class="frag"><strong>One headline number</strong>, with unit and year</li>
+      <li class="frag"><strong>A simple chart</strong> that starts at zero</li>
+      <li class="frag"><strong>A takeaway line</strong> you could say aloud</li>
+      <li class="frag"><strong>A sources footer</strong>, readable on a phone</li>
+      <li class="frag"><strong>No flags, emblems or people</strong>: easy to get wrong, hard to take back</li>
+    </ol>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="kicker">Part 2 of 3 · Claude skills · ask for the infographic · trainer demo</div>
+  <h2 class="s">One finding, <em>verified first</em></h2>
+  <div class="grid" style="grid-template-columns:1fr 640px;gap:56px;align-items:start">
+    <div class="prompt" style="font-size:21px;padding:24px 110px 24px 28px">Use the diplomatic-infographic skill. Make a one-page infographic for social media from these verified figures only: tourist arrivals in Nepal, 2025, Nepal Tourism Board. India 292,438 (25.2% of 1,158,459); United States 112,316; China 95,480; United Kingdom 57,545. Finding: "India sends one in four visitors to Nepal". Bars start at zero. Sources footer: "Nepal Tourism Board, calendar 2025". No flags, emblems or people. Confirm each figure with me before drawing.</div>
+    <table>
+      <tr><th>Before it leaves your desk</th><th>Pass?</th></tr>
+      <tr class="frag"><td>Every number matches the source, digit by digit</td><td style="white-space:nowrap">✅ ❌</td></tr>
+      <tr class="frag"><td>Every word spelt correctly, including place names</td><td style="white-space:nowrap">✅ ❌</td></tr>
+      <tr class="frag"><td>Bars start at zero; unit and year on every number</td><td style="white-space:nowrap">✅ ❌</td></tr>
+      <tr class="frag"><td>Sources footer present and readable on a phone</td><td style="white-space:nowrap">✅ ❌</td></tr>
+      <tr class="frag"><td>No flags, emblems, logos or people</td><td style="white-space:nowrap">✅ ❌</td></tr>
+    </table>
+  </div>
+  <p class="note">The figures are the tourism data from exercise 3G. Skills need a paid plan with code execution switched on. Check before class.</p>
+</section>
+
+<section class="slide">
+  <div class="kicker">Part 3 of 3 · Video · Claude skills · the diplomatic-video skill</div>
+  <h2 class="s">From approved text to video <em>in five steps</em></h2>
+  <div class="flow" style="margin-top:40px">
+    <div class="node frag" style="border-top-color:var(--ink)"><b>Script</b>Text you have already approved. Nothing else.</div><div class="arrow frag">→</div>
+    <div class="node frag" style="border-top-color:var(--c1)"><b>Scene table</b>Claude proposes scenes and timings.<br><span class="pill" style="color:var(--crimson);margin-top:12px">✋ You approve</span></div><div class="arrow frag">→</div>
+    <div class="node frag"><b>Frames</b>One image per scene, captions built in.</div><div class="arrow frag">→</div>
+    <div class="node frag" style="border-top-color:var(--c3)"><b>ffmpeg</b>Free video software. Claude runs it; you never type a command.</div><div class="arrow frag">→</div>
+    <div class="node frag" style="border-top-color:var(--c1)"><b>MP4 + SRT</b>Video plus subtitle file.<br><span class="pill" style="color:var(--crimson);margin-top:12px">✋ You approve</span></div>
+  </div>
+  <p class="callout frag" style="margin-top:60px;font-size:34px">Captions always: most people watch on their phones with the sound off.</p>
+</section>
+
+<section class="slide">
+  <div class="kicker">Part 3 of 3 · Video · Claude skills · a storyboard · press → for each scene</div>
+  <h2 class="s">Thirty seconds, <em>five scenes</em></h2>
+  <div style="display:flex;gap:40px;margin-top:10px">
+    <div class="frag"><div class="phone sm" style="width:250px;height:500px;padding:12px;border-radius:38px"><div class="screen" style="background:var(--snow);border-radius:28px;display:flex;flex-direction:column;justify-content:center;padding:22px"><i style="display:block;width:60px;height:8px;background:var(--crimson);margin-bottom:18px"></i><strong style="font:400 30px/1.15 var(--display)">Consular camp in [city]</strong><span style="margin-top:12px;font-size:18px">[date]</span></div></div><p class="small" style="margin-top:12px"><strong>0–6 s</strong> · What</p></div>
+    <div class="frag"><div class="phone sm" style="width:250px;height:500px;padding:12px;border-radius:38px"><div class="screen" style="background:var(--blue);color:var(--snow);border-radius:28px;display:flex;flex-direction:column;justify-content:center;padding:22px"><strong style="font:400 28px/1.2 var(--display)">Passport renewals and document attestation</strong></div></div><p class="small" style="margin-top:12px"><strong>6–12 s</strong> · Services</p></div>
+    <div class="frag"><div class="phone sm" style="width:250px;height:500px;padding:12px;border-radius:38px"><div class="screen" style="background:var(--snow);border-radius:28px;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:22px;text-align:center"><span style="font-size:64px">📄</span><strong style="font:400 26px/1.2 var(--display);margin-top:10px">Bring: [documents list]</strong></div></div><p class="small" style="margin-top:12px"><strong>12–18 s</strong> · What to bring</p></div>
+    <div class="frag"><div class="phone sm" style="width:250px;height:500px;padding:12px;border-radius:38px"><div class="screen" style="background:var(--snow);border-radius:28px;display:flex;flex-direction:column;justify-content:center;padding:22px"><strong style="font:400 28px/1.2 var(--display)">Book a slot at [link]</strong><span style="margin-top:12px;font-size:18px">Walk-ins if time allows</span></div></div><p class="small" style="margin-top:12px"><strong>18–24 s</strong> · How</p></div>
+    <div class="frag"><div class="phone sm" style="width:250px;height:500px;padding:12px;border-radius:38px"><div class="screen" style="background:var(--ink);color:var(--snow);border-radius:28px;display:flex;flex-direction:column;justify-content:center;padding:22px"><strong style="font:400 28px/1.2 var(--display)">Embassy of Nepal, [city]</strong><span style="margin-top:14px;font:500 16px var(--mono)">[phone] · [website]</span></div></div><p class="small" style="margin-top:12px"><strong>24–30 s</strong> · Contact card</p></div>
+  </div>
+  <p class="note">Every word comes from your approved text. Placeholders stay until a person fills them in.</p>
+</section>
+
+<section class="slide">
+  <div class="kicker">Part 3 of 3 · Video · Claude skills · ask for the video · trainer demo</div>
+  <h2 class="s">Ask for <em>the video</em></h2>
+  <div class="grid" style="grid-template-columns:1fr 560px;gap:56px;align-items:start">
+    <div class="prompt" style="font-size:22px;padding:26px 110px 26px 30px">Use the diplomatic-video skill to make a 30-second vertical (9:16) video for Nepali citizens in <b>[country]</b>.
+Tone: clear, warm, official.
+Use ONLY this approved text, with no added facts:
+<b>[paste approved announcement]</b>
+Contact: <b>[phone, website]</b>.
+Show me the scene table first and wait for my approval.</div>
+    <div>
+      <div class="card red frag"><small>Red lines</small><h3>Never</h3><ul style="padding-left:1.1em"><li>A synthetic voice or face of a real person</li><li>Unlabelled AI images presented as real</li><li>Flags or emblems drawn by AI</li></ul></div>
+      <p class="note frag" style="font-size:22px">Rendering takes a few minutes. The trainer test-renders this the day before: ffmpeg in Claude's environment has not been verified on every plan.</p>
+    </div>
+  </div>
+  
+</section>
+
+<section class="slide nx">
+  <div class="kicker">Part 3 of 3 · Video · follow along · 8 minutes</div>
+  <h2 class="s">Thirty seconds of video, <em>from one checked finding</em></h2>
+  <div class="x2">
+    <div>
+      <ol class="steps">
+        <li>Start from the finding you checked in exercise 3G. Nothing unverified goes into a video</li>
+        <li>Google Vids: <span class="path"><i>New video</i></span> · paste the brief below · read the script it drafts and correct it</li>
+        <li>Choose a voice and music · <span class="path"><i>Generate</i></span>. It takes a few minutes</li>
+        <li>Watch it twice: once for the facts, once for the pictures</li>
+      </ol>
+      <div class="prompt sm">Make a 30-second video for social media about tourist arrivals in Nepal in 2025. Use only this finding: [paste your checked sentence and its source]. Five short scenes, a calm English voiceover, on-screen captions, no real people, no flags or emblems. End with the source line.</div>
+      <button class="timer" data-min="8">Start 8:00 timer</button>
+    </div>
+    <div class="xp">
+      <h3>Common pitfalls</h3>
+      <div class="frag"><b>A number that changed in the script</b>The script is a rewrite. Compare every figure with your finding.</div>
+      <div class="frag"><b>Flags, maps and faces</b>Generated scenes get them wrong. Remove them or use official artwork.</div>
+      <div class="frag"><b>No label</b>Mark it "AI-generated" before it is shared, every time.</div>
+      <div class="frag"><b>A real person's voice or face</b>Never without written consent. Use the stock voices.</div>
+    </div>
+  </div>
+  <p class="note" style="font-size:19px">No Google Workspace account? Use the Claude video skill from the previous slides. Menus as of Nov 2026, check before class.</p>
+</section>
+
+<section class="slide bleed nx">
+  <div class="peaks"></div>
+  <div class="kicker">If time</div>
+  <p class="big" style="margin-top:30px">More to explore, <em>if the clock allows</em></p>
+  <p class="lead" style="margin-top:36px;max-width:1300px">Prompt chains, campaign images, standing assistants, embassy operations and the capstone. Pick what the room asks for.</p>
+  <p style="margin-top:30px"><a class="download" href="#74" onclick="location.hash=this.hash;location.reload();return false">Skip to the review →</a></p>
+</section>
+
+<section class="slide bleed">
+  <div class="peaks"></div>
+  <div class="kicker">If time</div>
   <h2 style="font-size:104px;margin-top:70px;max-width:1500px">Advanced prompting <em>for content</em></h2>
   <p class="lead" style="max-width:1300px">One prompt is a request. A chain is a process. Then the AI argues with itself before you see the draft.</p>
 </section>
 
 <section class="slide">
-  <div class="kicker">Part 1 of 5 · Advanced prompting</div>
+  <div class="kicker">If time · Advanced prompting</div>
   <h2 class="s">One prompt is a request. <em>A chain is a process.</em></h2>
   <div class="chain">
     <div class="node frag"><b>1 · Summarise</b>Pull out what matters for Nepal.<code>"Summarise this document in five bullets that matter for Nepal."</code></div>
@@ -352,7 +738,7 @@
 </section>
 
 <section class="slide">
-  <div class="kicker">Part 1 of 5 · Advanced prompting · click each card</div>
+  <div class="kicker">If time · Advanced prompting · click each card</div>
   <h2 class="s">Six techniques <em>for harder work</em></h2>
   <div class="grid g3f">
     <div class="flip"><span class="q">⛓ Prompt chaining</span><div class="a">Break a big job into steps and check each one.<code>Step 1 summary → step 2 talking points → step 3 critique</code></div></div>
@@ -365,7 +751,7 @@
 </section>
 
 <section class="slide">
-  <div class="kicker">Part 1 of 5 · Advanced prompting</div>
+  <div class="kicker">If time · Advanced prompting</div>
   <h2 class="s">The critique-and-revise <em>loop</em></h2>
   <div class="grid" style="grid-template-columns:660px 1fr;gap:80px;align-items:center">
     <div class="loop">
@@ -385,7 +771,7 @@ DRAFT: <b>[paste]</b></div>
 </section>
 
 <section class="slide">
-  <div class="kicker">Part 1 of 5 · Advanced prompting · Exercise 3A · the scenario · real public facts</div>
+  <div class="kicker">If time · Advanced prompting · Exercise 3A · the scenario · real public facts</div>
   <h2 class="s">Japan's skilled-worker scheme: <em>what matters for Nepal?</em></h2>
   <div class="facts">
     <div class="frag"><b>25 Mar 2019</b>Nepal and Japan sign a memorandum of cooperation on Japan's Specified Skilled Worker (SSW) system</div>
@@ -399,7 +785,7 @@ DRAFT: <b>[paste]</b></div>
 
 <section class="slide bleed">
   <div class="peaks"></div>
-  <div class="kicker">Part 1 of 5 · Advanced prompting · Exercise 3A · 6 minutes · individual</div>
+  <div class="kicker">If time · Advanced prompting · Exercise 3A · 6 minutes · individual</div>
   <h2 class="s">A three-step chain <em>on a real document</em></h2>
   <ol class="hs" style="max-width:1500px">
     <li style="font-size:26px">Open Japan's Foreign Ministry press release on the 2019 memorandum (mofa.go.jp), then paste it or upload it in ChatGPT or Claude</li>
@@ -411,7 +797,7 @@ DRAFT: <b>[paste]</b></div>
 </section>
 
 <section class="slide">
-  <div class="kicker">Part 1 of 5 · Advanced prompting · Exercise 3A · what good looks like</div>
+  <div class="kicker">If time · Advanced prompting · Exercise 3A · what good looks like</div>
   <h2 class="s">Each step stays <em>inside the source</em></h2>
   <div class="grid" style="grid-template-columns:repeat(3,1fr);gap:30px;align-items:start">
     <div class="frag"><div class="model"><b>Step 1 · summary</b><ul style="margin-top:8px"><li>Signed 25 March 2019</li><li>Covers Japan's Specified Skilled Worker system</li><li>14 sectors; stays of up to five years</li><li>Aims to curb abusive intermediaries</li><li>A joint committee reviews implementation</li></ul></div><p class="ann">Every bullet traces to a line in the source. No numbers it doesn't give.</p></div>
@@ -422,7 +808,7 @@ DRAFT: <b>[paste]</b></div>
 </section>
 
 <section class="slide">
-  <div class="kicker">Part 1 of 5 · Exercise 3A · debrief · press →</div>
+  <div class="kicker">If time · Exercise 3A · debrief · press →</div>
   <h2 class="s">What the chain <em>taught us</em></h2>
   <div class="grid g3" style="gap:34px">
     <div class="card frag"><small>Step 2</small><h3>Did it stay inside the summary?</h3>A talking point that cites something not in step 1 has slipped outside the source. Send it back.</div>
@@ -434,13 +820,13 @@ DRAFT: <b>[paste]</b></div>
 
 <section class="slide bleed">
   <div class="peaks"></div>
-  <div class="kicker">Part 2 of 5 · AI as your image creator and designer · minutes 15–40</div>
+  <div class="kicker">If time · AI as your image creator and designer</div>
   <h2 style="font-size:104px;margin-top:70px;max-width:1500px">Content <em>creation</em></h2>
   <p class="lead" style="max-width:1300px">A campaign image, a diagram, a deck, an infographic, a short video. The AI makes the first version in minutes; you make it right.</p>
 </section>
 
 <section class="slide">
-  <div class="kicker">Part 2 of 5 · Content creation · campaign brief</div>
+  <div class="kicker">If time · Content creation · campaign brief</div>
   <h2 class="s">"Seventy years of friendship: <em>visit Nepal</em>"</h2>
   <div class="grid" style="grid-template-columns:1fr 1fr;gap:60px;align-items:start">
     <div>
@@ -461,7 +847,7 @@ DRAFT: <b>[paste]</b></div>
 </section>
 
 <section class="slide">
-  <div class="kicker">Part 2 of 5 · Content creation · iterate, don't restart</div>
+  <div class="kicker">If time · Content creation · iterate, don't restart</div>
   <h2 class="s">Four rounds <em>to a usable image</em></h2>
   <div class="rounds">
     <div class="round frag">
@@ -485,7 +871,7 @@ DRAFT: <b>[paste]</b></div>
 </section>
 
 <section class="slide">
-  <div class="kicker">Part 2 of 5 · Content creation · verify before anyone sees it</div>
+  <div class="kicker">If time · Content creation · verify before anyone sees it</div>
   <h2 class="s">AI images are illustrations, <em>never evidence</em></h2>
   <div class="grid" style="grid-template-columns:700px 1fr;gap:70px;align-items:start">
     <div class="flagpair">
@@ -505,7 +891,7 @@ DRAFT: <b>[paste]</b></div>
 
 <section class="slide bleed">
   <div class="peaks"></div>
-  <div class="kicker">Part 2 of 5 · Content creation · Exercise 3B · 12 minutes · individual</div>
+  <div class="kicker">If time · Content creation · Exercise 3B · 12 minutes · individual</div>
   <h2 class="s">Make the <em>campaign visual</em></h2>
   <ol class="steps" style="font-size:29px;max-width:1450px">
     <li>Generate one campaign image in ChatGPT Images from the brief "Seventy years of friendship: visit Nepal"</li>
@@ -518,7 +904,7 @@ DRAFT: <b>[paste]</b></div>
 </section>
 
 <section class="slide">
-  <div class="kicker">Part 2 of 5 · Content creation · Exercise 3B · what good looks like</div>
+  <div class="kicker">If time · Content creation · Exercise 3B · what good looks like</div>
   <h2 class="s">A visual concept <em>you could defend</em></h2>
   <div class="grid" style="grid-template-columns:340px 1fr 1fr;gap:44px;align-items:start">
     <div class="frag"><div class="poster"><div class="t" style="font-size:26px">Seventy years of friendship: visit Nepal</div><svg viewBox="0 0 300 200"><polygon points="0,200 60,90 110,140 170,40 240,130 300,80 300,200" fill="#5d6f94"/><polygon points="170,40 190,70 150,75" fill="#fff"/><circle cx="40" cy="180" r="10" fill="#DC143C"/><circle cx="62" cy="186" r="8" fill="#DC143C"/><circle cx="250" cy="184" r="9" fill="#DC143C"/></svg><span class="lbl">AI-generated illustration</span></div><p class="note" style="font-size:17px;margin-top:10px">Mock-up drawn for this slide.</p></div>
@@ -528,7 +914,7 @@ DRAFT: <b>[paste]</b></div>
 </section>
 
 <section class="slide">
-  <div class="kicker">Part 2 of 5 · Content creation · Claude Artifacts</div>
+  <div class="kicker">If time · Content creation · Claude Artifacts</div>
   <h2 class="s">Claude Artifacts: <em>build it beside the chat</em></h2>
   <div class="grid" style="grid-template-columns:1100px 1fr;gap:56px;align-items:start">
     <div class="app" style="grid-template-columns:1fr 1fr;height:560px">
@@ -562,7 +948,7 @@ DRAFT: <b>[paste]</b></div>
 </section>
 
 <section class="slide">
-  <div class="kicker">Part 2 of 5 · Content creation · from outline to PowerPoint</div>
+  <div class="kicker">If time · Content creation · from outline to PowerPoint</div>
   <h2 class="s">Outline first, <em>then a real deck</em></h2>
   <div class="tc" style="grid-template-columns:repeat(3,1fr)">
     <div class="frag"><small>Microsoft 365, where licensed</small><h3>Copilot in PowerPoint</h3><ol class="hs"><li>New presentation › <b>Copilot</b></li><li>"Create a presentation about…", or <b>create from file</b>: point it to the approved Word brief</li><li>Review each slide and the speaker notes</li><li>Apply the ministry's template</li></ol></div>
@@ -574,141 +960,7 @@ DRAFT: <b>[paste]</b></div>
 </section>
 
 <section class="slide">
-  <div class="kicker">Part 2 of 5 · Content creation · Claude skills · what they are</div>
-  <h2 class="s">A skill is <em>a desk manual Claude follows</em></h2>
-  <div class="grid g2" style="gap:64px;align-items:start">
-    <div>
-      <div class="tree">📁 <b>diplomatic-infographic/</b>
-<span>├─</span> 📄 SKILL.md  <span>← the instructions</span>
-<span>└─</span> 📁 scripts/  <span>← optional code</span></div>
-      <div class="prompt" style="font-size:20px;margin-top:24px;padding:22px 26px">---
-name: <b>diplomatic-infographic</b>
-description: <b>Turn verified findings into an accurate one-page infographic PNG… Use when the user asks for an infographic…</b>
----
-# Diplomatic infographic
-Confirm every fact first. Bars start at zero…</div>
-    </div>
-    <div>
-      <p class="lead frag" style="font-size:32px"><b>Skill:</b> a saved procedure Claude follows, like a desk manual. Like the standing instructions you hand a new officer: <strong>do this kind of task this way, every time.</strong></p>
-      <p class="lead frag" style="font-size:32px;margin-top:30px">Claude reads the <strong>description</strong> to decide when the skill applies, then follows the rest.</p>
-      <p class="lead frag" style="font-size:32px;margin-top:30px">Anyone can write one. It's plain text, not code.</p>
-    </div>
-  </div>
-</section>
-
-<section class="slide">
-  <div class="kicker">Part 2 of 5 · Content creation · Claude skills · install</div>
-  <h2 class="s">Switch on, upload, <em>ask in plain words</em></h2>
-  <div class="grid" style="grid-template-columns:1fr 1fr;gap:56px;align-items:start">
-    <div>
-      <p class="lead" style="font-size:26px">A skill is a folder: a <b>SKILL.md</b> file of instructions, plus optional scripts. Claude reads only its short description until a task needs it, then loads the rest.</p>
-      <div class="tc" style="grid-template-columns:1fr 1fr;margin-top:26px">
-        <div class="frag"><small>Built in</small><h3>Office files</h3><p style="font-size:19px">Creates real Word, PowerPoint, Excel and PDF files you download</p></div>
-        <div class="frag" style="--tc:var(--crimson)"><small>Custom</small><h3>Your own</h3><p style="font-size:19px">Upload a ZIP of a skill folder, for a procedure your mission repeats</p></div>
-      </div>
-    </div>
-    <div>
-      <ol class="hs">
-        <li class="frag"><span class="path"><i>Settings</i><i>Capabilities</i></span> switch on <b>code execution and file creation</b></li>
-        <li class="frag">In the same place, under <b>Skills</b>, choose <b>Upload skill</b> and select the ZIP</li>
-        <li class="frag">Ask for the task in plain words; Claude picks the skill</li>
-      </ol>
-      <div class="grid" style="gap:12px;margin-top:22px">
-        <a class="download frag" href="downloads/diplomatic-infographic.zip" download>Download: diplomatic-infographic skill (ZIP) →</a>
-        <a class="download frag" href="downloads/diplomatic-video.zip" download>Download: diplomatic-video skill (ZIP) →</a>
-      </div>
-      <p class="note" style="font-size:18px">The video skill runs ffmpeg in Claude's code environment; this is untested, so render one video before relying on it. Skills need a paid plan. Menus as of Nov 2026, check before class.</p>
-    </div>
-  </div>
-</section>
-
-<section class="slide">
-  <div class="kicker">Part 2 of 5 · Content creation · Claude skills · the diplomatic-infographic skill</div>
-  <h2 class="s">Anatomy of <em>an honest infographic</em></h2>
-  <div class="grid" style="grid-template-columns:480px 1fr;gap:80px;align-items:start">
-    <div style="width:480px;height:600px;background:var(--snow-2);border-top:14px solid var(--crimson);padding:32px 36px;box-shadow:0 24px 60px rgba(13,21,48,.15);position:relative">
-      <div style="font:400 36px/1.1 var(--display)">[Finding in eight words or fewer]</div>
-      <div style="font:400 104px/1 var(--display);color:var(--crimson);margin-top:24px">[X]%</div>
-      <div style="font-size:20px;color:var(--slate)">[what it measures, unit, year]</div>
-      <svg viewBox="0 0 460 170" style="width:100%;margin-top:22px"><line x1="0" y1="160" x2="460" y2="160" stroke="var(--muted)" stroke-width="2"/>
-        <rect x="20" y="100" width="80" height="60" rx="4" fill="var(--c2)"/><rect x="130" y="78" width="80" height="82" rx="4" fill="var(--c2)"/><rect x="240" y="54" width="80" height="106" rx="4" fill="var(--c2)"/><rect x="350" y="16" width="80" height="144" rx="4" fill="var(--c1)"/></svg>
-      <div style="font-size:20px;font-weight:600;margin-top:16px">One message, one number, bars from zero.</div>
-      <div style="position:absolute;left:36px;right:36px;bottom:22px;font:500 14px var(--mono);color:var(--muted);border-top:1px solid var(--line);padding-top:10px">Source: [official source, table, year]</div>
-    </div>
-    <ol class="steps">
-      <li class="frag"><strong>Title states the finding</strong>, eight words at most</li>
-      <li class="frag"><strong>One headline number</strong>, with unit and year</li>
-      <li class="frag"><strong>A simple chart</strong> that starts at zero</li>
-      <li class="frag"><strong>A takeaway line</strong> you could say aloud</li>
-      <li class="frag"><strong>A sources footer</strong>, readable on a phone</li>
-      <li class="frag"><strong>No flags, emblems or people</strong>: easy to get wrong, hard to take back</li>
-    </ol>
-  </div>
-</section>
-
-<section class="slide">
-  <div class="kicker">Part 2 of 5 · Content creation · Claude skills · ask for the infographic · trainer demo</div>
-  <h2 class="s">One finding, <em>verified first</em></h2>
-  <div class="grid" style="grid-template-columns:1fr 640px;gap:56px;align-items:start">
-    <div class="prompt" style="font-size:21px;padding:24px 110px 24px 28px">Use the diplomatic-infographic skill. Make a one-page infographic for social media from these verified figures only: tourist arrivals in Nepal, 2025, Nepal Tourism Board. India 292,438 (25.2% of 1,158,459); United States 112,316; China 95,480; United Kingdom 57,545. Finding: "India sends one in four visitors to Nepal". Bars start at zero. Sources footer: "Nepal Tourism Board, calendar 2025". No flags, emblems or people. Confirm each figure with me before drawing.</div>
-    <table>
-      <tr><th>Before it leaves your desk</th><th>Pass?</th></tr>
-      <tr class="frag"><td>Every number matches the source, digit by digit</td><td style="white-space:nowrap">✅ ❌</td></tr>
-      <tr class="frag"><td>Every word spelt correctly, including place names</td><td style="white-space:nowrap">✅ ❌</td></tr>
-      <tr class="frag"><td>Bars start at zero; unit and year on every number</td><td style="white-space:nowrap">✅ ❌</td></tr>
-      <tr class="frag"><td>Sources footer present and readable on a phone</td><td style="white-space:nowrap">✅ ❌</td></tr>
-      <tr class="frag"><td>No flags, emblems, logos or people</td><td style="white-space:nowrap">✅ ❌</td></tr>
-    </table>
-  </div>
-  <p class="note">The figures are Day 2's real data (exercise pack 2G). Skills need a paid plan with code execution switched on. Check before class.</p>
-</section>
-
-<section class="slide">
-  <div class="kicker">Part 2 of 5 · Content creation · Claude skills · the diplomatic-video skill</div>
-  <h2 class="s">From approved text to video <em>in five steps</em></h2>
-  <div class="flow" style="margin-top:40px">
-    <div class="node frag" style="border-top-color:var(--ink)"><b>Script</b>Text you have already approved. Nothing else.</div><div class="arrow frag">→</div>
-    <div class="node frag" style="border-top-color:var(--c1)"><b>Scene table</b>Claude proposes scenes and timings.<br><span class="pill" style="color:var(--crimson);margin-top:12px">✋ You approve</span></div><div class="arrow frag">→</div>
-    <div class="node frag"><b>Frames</b>One image per scene, captions built in.</div><div class="arrow frag">→</div>
-    <div class="node frag" style="border-top-color:var(--c3)"><b>ffmpeg</b>Free video software. Claude runs it; you never type a command.</div><div class="arrow frag">→</div>
-    <div class="node frag" style="border-top-color:var(--c1)"><b>MP4 + SRT</b>Video plus subtitle file.<br><span class="pill" style="color:var(--crimson);margin-top:12px">✋ You approve</span></div>
-  </div>
-  <p class="callout frag" style="margin-top:60px;font-size:34px">Captions always: most people watch on their phones with the sound off.</p>
-</section>
-
-<section class="slide">
-  <div class="kicker">Part 2 of 5 · Content creation · Claude skills · a storyboard · press → for each scene</div>
-  <h2 class="s">Thirty seconds, <em>five scenes</em></h2>
-  <div style="display:flex;gap:40px;margin-top:10px">
-    <div class="frag"><div class="phone sm" style="width:250px;height:500px;padding:12px;border-radius:38px"><div class="screen" style="background:var(--snow);border-radius:28px;display:flex;flex-direction:column;justify-content:center;padding:22px"><i style="display:block;width:60px;height:8px;background:var(--crimson);margin-bottom:18px"></i><strong style="font:400 30px/1.15 var(--display)">Consular camp in [city]</strong><span style="margin-top:12px;font-size:18px">[date]</span></div></div><p class="small" style="margin-top:12px"><strong>0–6 s</strong> · What</p></div>
-    <div class="frag"><div class="phone sm" style="width:250px;height:500px;padding:12px;border-radius:38px"><div class="screen" style="background:var(--blue);color:var(--snow);border-radius:28px;display:flex;flex-direction:column;justify-content:center;padding:22px"><strong style="font:400 28px/1.2 var(--display)">Passport renewals and document attestation</strong></div></div><p class="small" style="margin-top:12px"><strong>6–12 s</strong> · Services</p></div>
-    <div class="frag"><div class="phone sm" style="width:250px;height:500px;padding:12px;border-radius:38px"><div class="screen" style="background:var(--snow);border-radius:28px;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:22px;text-align:center"><span style="font-size:64px">📄</span><strong style="font:400 26px/1.2 var(--display);margin-top:10px">Bring: [documents list]</strong></div></div><p class="small" style="margin-top:12px"><strong>12–18 s</strong> · What to bring</p></div>
-    <div class="frag"><div class="phone sm" style="width:250px;height:500px;padding:12px;border-radius:38px"><div class="screen" style="background:var(--snow);border-radius:28px;display:flex;flex-direction:column;justify-content:center;padding:22px"><strong style="font:400 28px/1.2 var(--display)">Book a slot at [link]</strong><span style="margin-top:12px;font-size:18px">Walk-ins if time allows</span></div></div><p class="small" style="margin-top:12px"><strong>18–24 s</strong> · How</p></div>
-    <div class="frag"><div class="phone sm" style="width:250px;height:500px;padding:12px;border-radius:38px"><div class="screen" style="background:var(--ink);color:var(--snow);border-radius:28px;display:flex;flex-direction:column;justify-content:center;padding:22px"><strong style="font:400 28px/1.2 var(--display)">Embassy of Nepal, [city]</strong><span style="margin-top:14px;font:500 16px var(--mono)">[phone] · [website]</span></div></div><p class="small" style="margin-top:12px"><strong>24–30 s</strong> · Contact card</p></div>
-  </div>
-  <p class="note">Every word comes from your approved text. Placeholders stay until a person fills them in.</p>
-</section>
-
-<section class="slide">
-  <div class="kicker">Part 2 of 5 · Content creation · Claude skills · ask for the video · trainer demo</div>
-  <h2 class="s">Ask for <em>the video</em></h2>
-  <div class="grid" style="grid-template-columns:1fr 560px;gap:56px;align-items:start">
-    <div class="prompt" style="font-size:22px;padding:26px 110px 26px 30px">Use the diplomatic-video skill to make a 30-second vertical (9:16) video for Nepali citizens in <b>[country]</b>.
-Tone: clear, warm, official.
-Use ONLY this approved text, with no added facts:
-<b>[paste approved announcement]</b>
-Contact: <b>[phone, website]</b>.
-Show me the scene table first and wait for my approval.</div>
-    <div>
-      <div class="card red frag"><small>Red lines</small><h3>Never</h3><ul style="padding-left:1.1em"><li>A synthetic voice or face of a real person</li><li>Unlabelled AI images presented as real</li><li>Flags or emblems drawn by AI</li></ul></div>
-      <p class="note frag" style="font-size:22px">Rendering takes a few minutes. The trainer test-renders this the day before: ffmpeg in Claude's environment has not been verified on every plan.</p>
-    </div>
-  </div>
-  
-</section>
-
-<section class="slide">
-  <div class="kicker">Part 2 of 5 · Content creation · ChatGPT Images, step by step · Reference, skip if short of time</div>
+  <div class="kicker">If time · Content creation · ChatGPT Images, step by step · Reference, skip if short of time</div>
   <h2 class="s">Generate, select, edit, <em>resize</em></h2>
   <div class="grid" style="grid-template-columns:900px 1fr;gap:56px;align-items:start">
     <div class="app" style="grid-template-columns:1fr;height:600px">
@@ -737,7 +989,7 @@ Show me the scene table first and wait for my approval.</div>
 </section>
 
 <section class="slide">
-  <div class="kicker">Part 2 of 5 · Content creation · Gemini and Canva · Reference, skip if short of time</div>
+  <div class="kicker">If time · Content creation · Gemini and Canva · Reference, skip if short of time</div>
   <h2 class="s">Two more ways <em>to make the visual</em></h2>
   <div class="tc" style="grid-template-columns:1fr 1fr">
     <div class="frag" style="--tc:var(--c4)"><small>Google</small><h3>Gemini</h3><ol class="hs"><li>At gemini.google.com, describe the image you want; Gemini generates it in the chat</li><li>Edit in plain words: "same scene, remove the text, warmer light"</li><li><b>Canvas</b>: "Write a one-page campaign brief in Canvas", then edit the text directly and adjust length or tone</li><li>Export the Canvas to Google Docs to share for approval</li></ol></div>
@@ -747,7 +999,7 @@ Show me the scene table first and wait for my approval.</div>
 </section>
 
 <section class="slide">
-  <div class="kicker">Part 2 of 5 · Content creation · Claude skills · why they stay light · press → · Reference, skip if short of time</div>
+  <div class="kicker">If time · Content creation · Claude skills · why they stay light · press → · Reference, skip if short of time</div>
   <h2 class="s">Loaded <em>only when needed</em></h2>
   <div class="levels">
     <div class="level frag" style="--lc:var(--c2)"><span class="n">1</span><div><h3>Always: the name and description</h3><p>Claude keeps a one-line card for every skill you've switched on.</p></div><div class="sz">a line<i style="width:20px"></i></div></div>
@@ -759,168 +1011,13 @@ Show me the scene table first and wait for my approval.</div>
 
 <section class="slide bleed">
   <div class="peaks"></div>
-  <div class="kicker">Part 3 of 5 · AI as your sparring partner · minutes 40–55</div>
-  <h2 style="font-size:104px;margin-top:70px;max-width:1500px">Strategic <em>simulation</em></h2>
-  <p class="lead" style="max-width:1300px">Rehearse a real negotiation with an AI counterpart, then map the stakeholders, the risks and the scenarios. Separate facts from assumptions.</p>
-</section>
-
-<section class="slide f3">
-  <div class="kicker">Part 3 of 5 · Strategic analysis · the scenario · real background</div>
-  <h2 class="s">Renewing the <em>Nepal–Malaysia labour MoU</em></h2>
-  <div class="facts">
-    <div class="frag"><b>29 Oct 2018</b>Nepal and Malaysia sign a labour MoU</div>
-    <div class="frag" style="border-color:var(--c4)"><b>Zero cost</b>"Employer pays": service charges, visa fee, medical check, security screening and airfare</div>
-    <div class="frag" style="border-color:var(--c3)"><b>Oct 2023</b>its five-year validity ended; renewal still pending</div>
-    <div class="frag" style="border-color:var(--crimson)"><b>Oct 2026</b>Nepal proposed talks in Kathmandu on renewal; it has long asked for better enforcement</div>
-  </div>
-  <p class="callout frag" style="font-size:30px;margin-top:44px">Today you rehearse the renewal talks. The AI plays Malaysia's delegation.</p>
-  <p class="src">Sources: Nepal Ministry of Foreign Affairs (Nepal–Malaysia relations page), The Kathmandu Post (2018, 2023, Oct 2026), Republica (2018). Checked Nov 2026; check current status before using.</p>
-</section>
-
-<section class="slide f3">
-  <div class="kicker">Part 3 of 5 · Strategic analysis · practice positions</div>
-  <h2 class="s">Two delegations, <em>invented positions</em></h2>
-  <p style="margin:-14px 0 22px"><span class="label-p">Invented for practice · not either government's official position</span></p>
-  <table style="font-size:24px">
-    <tr><th style="width:190px"></th><th>Nepal's delegation</th><th>Malaysia's delegation</th></tr>
-    <tr class="frag"><td><strong>Wants</strong></td><td>Renewal with zero cost kept and enforced · a joint monitoring mechanism with published findings · faster handling of complaints</td><td>A renewal that keeps hiring affordable for employers · flexibility on which costs count · streamlined digital recruitment</td></tr>
-    <tr class="frag"><td><strong>Can offer</strong></td><td>Pre-departure orientation and skills checks · action against Nepali agencies that overcharge</td><td>Faster approvals for compliant employers · joint awareness campaigns for workers</td></tr>
-    <tr class="frag"><td><strong>Red line</strong></td><td style="color:var(--crimson);font-weight:700">Workers must not pay recruitment costs</td><td style="color:var(--crimson);font-weight:700">No open-ended cost obligations without review</td></tr>
-  </table>
-  <p class="callout frag" style="font-size:32px;margin-top:40px">The AI plays Malaysia. You practise. Then it steps out and analyses how it went.</p>
-</section>
-
-<section class="slide f3">
-  <div class="kicker">Part 3 of 5 · Strategic analysis · rehearse with a counterpart</div>
-  <h2 class="s">Let the AI <em>push back</em></h2>
-  <div class="grid" style="grid-template-columns:900px 1fr;gap:56px;align-items:start">
-    <div class="app" style="grid-template-columns:1fr;height:600px">
-      <div class="main">
-        <div class="top"><span>Role-play · Malaysia's delegation (practice)</span><span>Exchange 3 of 8</span></div>
-        <div class="msg you frag" style="font-size:20px">Nepal's firm position: workers must not pay recruitment costs. The zero-cost principle of the 2018 MoU must stay, and be enforced.</div>
-        <div class="msg ai frag" style="font-size:20px">We share the aim. But our employers say the full cost list makes hiring expensive. Which costs, exactly, must they carry?</div>
-        <div class="msg you frag" style="font-size:20px">Every cost the 2018 MoU lists. In return, we will act against Nepali agencies that overcharge, and run pre-departure orientation.</div>
-        <div class="msg ai frag" style="font-size:20px">That helps. Then we propose reviewing the cost list after two years, not an open-ended obligation.</div>
-        <div class="composer" style="font-size:18px">Your reply…<span>↑</span></div>
-      </div>
-    </div>
-    <div class="frag">
-      <div class="prompt" style="font-size:20px">Role-play as the head of Malaysia's delegation in talks with Nepal on renewing the 2018 labour MoU. Background: <b>[paste the background]</b>. Your positions (practice only): <b>[paste Malaysia column]</b>. Push back realistically and politely. After eight exchanges, step out of the role and give me: a stakeholder map, the options on the table, a risk matrix (likelihood × impact), and where I relied on assumptions rather than facts.</div>
-    </div>
-  </div>
-  <p class="note" style="font-size:19px">Practice dialogue written for this slide, not a record of real talks.</p>
-</section>
-
-<section class="slide f3 bleed">
-  <div class="peaks"></div>
-  <div class="kicker">Part 3 of 5 · Exercise 3C · 10 minutes · in pairs · core</div>
-  <h2 class="s">Negotiate, <em>then step out</em></h2>
-  <ol class="steps" style="font-size:29px;max-width:1450px">
-    <li>One of you leads Nepal's side, the other takes notes. Paste the role-play prompt with the background and Malaysia's column</li>
-    <li>Run eight exchanges. Hold the red line: workers must not pay recruitment costs</li>
-    <li>Ask the AI to step out: stakeholder map, options, risk matrix, assumptions</li>
-    <li>Note one thing it got wrong or assumed without evidence</li>
-  </ol>
-  <button class="timer" data-min="10">Start 10:00 timer</button> <a class="download pack" href="pack.html#d3-negotiation">Open in the exercise pack →</a>
-</section>
-
-<section class="slide f3">
-  <div class="kicker">Part 3 of 5 · Strategic analysis · stakeholder map</div>
-  <h2 class="s">Who matters, <em>and how much?</em></h2>
-  <div class="quad">
-    <div class="ax ay">Influence →</div>
-    <div class="q frag" style="--qc:var(--c3)"><h3>Keep satisfied</h3><span class="chipx">Malaysian employers' associations</span><span class="chipx">Malaysia's immigration authorities</span></div>
-    <div class="q frag" style="--qc:var(--crimson)"><h3>Manage closely</h3><span class="chipx">Malaysia's Ministry of Human Resources</span><span class="chipx">Nepal's Ministry of Labour, Employment and Social Security</span><span class="chipx">Nepal's Department of Foreign Employment</span></div>
-    <div class="q frag" style="--qc:var(--muted)"><h3>Monitor</h3><span class="chipx">International media</span><span class="chipx">Other labour-sending countries</span></div>
-    <div class="q frag" style="--qc:var(--c4)"><h3>Keep informed</h3><span class="chipx">Nepali workers and families</span><span class="chipx">Recruitment agencies in both countries</span><span class="chipx">Unions and migrant-rights groups</span></div>
-    <div></div><div class="ax ax2">Interest →</div>
-  </div>
-  <p class="note" style="font-size:20px;margin-top:10px">Illustrative map for practice. Ask the AI to draft it, then correct it with what you know.</p>
-</section>
-
-<section class="slide f3">
-  <div class="kicker">Part 3 of 5 · Strategic analysis · risk matrix · model answer</div>
-  <h2 class="s">Likelihood × impact: <em>where to spend your effort</em></h2>
-  <div class="grid" style="grid-template-columns:1100px 1fr;gap:56px;align-items:start">
-    <div class="risk rtext">
-      <div class="ax">High impact</div><div class="c a"></div><div class="c r"><span class="rk frag">Zero-cost rule not enforced: hidden charges pushed onto workers</span></div><div class="c r"><span class="rk frag">Renewal stalls further; the MoU stays unrenewed</span></div>
-      <div class="ax">Medium</div><div class="c g"><span class="rk frag">Hostile media framing of the talks</span></div><div class="c a"><span class="rk frag">Employers shift hiring to other countries, citing cost</span></div><div class="c r"></div>
-      <div class="ax">Low</div><div class="c g"></div><div class="c g"><span class="rk frag">Monitoring mechanism agreed but never funded</span></div><div class="c a"></div>
-      <div></div><div class="ax">Low</div><div class="ax">Medium</div><div class="ax">High likelihood</div>
-    </div>
-    <div>
-      <p class="small" style="color:var(--muted);margin-bottom:16px">Rows: impact. Columns: likelihood.</p>
-      <p class="callout frag" style="font-size:28px">Red cells get a named owner and a plan before the talks.</p>
-      <p class="callout frag" style="font-size:24px;margin-top:20px;border-color:var(--c4)">Ask the AI for the matrix, then move the risks yourself: placement is your judgement, not its.</p>
-      <p class="note" style="font-size:18px">Model answer. Placements are practice judgements, not assessments.</p>
-    </div>
-  </div>
-</section>
-
-<section class="slide f3">
-  <div class="kicker">Part 3 of 5 · Strategic analysis · scenario planning</div>
-  <h2 class="s">Best, likely, worst: <em>and what to watch</em></h2>
-  <div class="scen">
-    <div class="frag" style="--sc:var(--c4)"><h3>Best</h3>Renewal signed, zero cost kept, a joint monitoring mechanism agreed.<dl><dt>Signpost</dt><dd>Malaysia proposes a date for a joint working group</dd><dt>Our move</dt><dd>Have draft monitoring terms ready</dd></dl></div>
-    <div class="frag" style="--sc:var(--c3)"><h3>Likely</h3>Renewal agreed in principle; the cost list left for a later review.<dl><dt>Signpost</dt><dd>Employers' associations lobby publicly on costs</dd><dt>Our move</dt><dd>Offer action on Nepali agencies in exchange for keeping the cost list</dd></dl></div>
-    <div class="frag" style="--sc:var(--crimson)"><h3>Worst</h3>No renewal, and hiring of Nepali workers slows.<dl><dt>Signpost</dt><dd>No reply to Nepal's proposal for months</dd><dt>Our move</dt><dd>Escalate to ministerial level, brief Kathmandu early</dd></dl></div>
-  </div>
-  <p class="note frag">Model answer, practice only. Prompt: "Give me best, likely and worst scenarios, with one signpost to watch and one move for Nepal in each."</p>
-</section>
-
-<section class="slide f3">
-  <div class="kicker">Part 3 of 5 · Strategic analysis · facts vs assumptions · click what's not in the scenario</div>
-  <h2 class="s">The AI's analysis mixes facts <em>and assumptions</em></h2>
-  <div>
-    <div class="spot" style="font-size:25px;line-height:1.6;padding:26px 36px">Nepal and Malaysia signed the labour MoU on <span class="claim" data-truth="ok">29 October 2018</span>. Under it, <span class="claim" data-truth="ok">employers bear recruitment costs such as visa fees and airfare</span>, and <span class="claim" data-truth="invented">Malaysia has agreed in principle to renew it unchanged</span>. The MoU <span class="claim" data-truth="ok">expired in October 2023 after five years</span>. Because <span class="claim" data-truth="invented">Nepali workers are 40 per cent of Malaysia's foreign workforce</span>, <span class="claim" data-truth="invented">Malaysia cannot afford to let the talks fail</span>.</div>
-    <button class="spot-btn">Reveal</button><span class="spot-score"></span>
-  </div>
-  <div class="grid g2" style="margin-top:24px;gap:40px">
-    <p class="callout frag" style="font-size:25px">Ask: "Label every sentence FACT (with source) or ASSUMPTION."</p>
-    <p class="callout frag" style="font-size:25px">Culture: ask "How would a Malaysian official read this? What would cause offence or loss of face?"</p>
-  </div>
-</section>
-
-<section class="slide f3">
-  <div class="kicker">Part 3 of 5 · Exercise 3C · debrief</div>
-  <h2 class="s">What a good <em>step-out</em> looks like</h2>
-  <div class="grid" style="grid-template-columns:1.2fr 1fr;gap:56px;align-items:start">
-    <div class="frag"><div class="model p">
-      <table class="mtab"><tr><th>Statement in the analysis</th><th>Label</th></tr>
-      <tr><td>The MoU was signed on 29 October 2018</td><td style="color:#1f9d55;font-weight:700">FACT · Kathmandu Post, 2018</td></tr>
-      <tr><td>Employers bear visa, medical and airfare costs</td><td style="color:#1f9d55;font-weight:700">FACT · the MoU, as reported</td></tr>
-      <tr><td>Malaysia will accept a monitoring mechanism if costs are reviewed</td><td style="color:var(--crimson);font-weight:700">ASSUMPTION · from the role-play only</td></tr>
-      <tr><td>Employers may shift hiring elsewhere</td><td style="color:var(--c3);font-weight:700">JUDGEMENT · experts raised this in 2019</td></tr></table>
-    </div><p class="ann">A good analysis labels every line. Anything from the role-play is an assumption, never a fact.</p></div>
-    <div>
-      <h3>Debrief in pairs</h3>
-      <ul style="font-size:24px">
-        <li class="frag">Did you hold the red line?</li>
-        <li class="frag">What did you trade, and was it yours to trade?</li>
-        <li class="frag">Which "fact" did the AI make up?</li>
-        <li class="frag">What would you check with Kathmandu before real talks?</li>
-      </ul>
-    </div>
-  </div>
-</section>
-
-<section class="slide bleed">
-  <div class="peaks"></div>
-  <div class="kicker">Break · 5 minutes</div>
-  <h2 style="font-size:100px;margin-top:80px">Stretch. <em>Next: AI that works on a schedule.</em></h2>
-  <p class="lead">While you're up: think of one task your embassy does every single morning.</p>
-  <button class="timer" data-min="5">Start 5:00 timer</button>
-</section>
-
-<section class="slide bleed">
-  <div class="peaks"></div>
-  <div class="kicker">Part 4 of 5 · AI as your personal assistant and staff · minutes 60–80</div>
+  <div class="kicker">If time · AI as your personal assistant and staff</div>
   <h2 style="font-size:104px;margin-top:70px;max-width:1500px">Assistants <em>and agents</em></h2>
   <p class="lead" style="max-width:1300px">An assistant follows your standing brief. An agent acts: it opens pages, works with files and runs on a schedule. Both stop at a person.</p>
 </section>
 
 <section class="slide">
-  <div class="kicker">Part 4 of 5 · Assistants and agents · Standing assistants</div>
+  <div class="kicker">If time · Assistants and agents · Standing assistants</div>
   <h2 class="s">Write the brief once: <em>a standing assistant</em></h2>
   <div class="grid" style="grid-template-columns:1fr 1fr;gap:60px;align-items:start">
     <div>
@@ -939,7 +1036,7 @@ Show me the scene table first and wait for my approval.</div>
 </section>
 
 <section class="slide">
-  <div class="kicker">Part 4 of 5 · Assistants and agents · Agentic AI · what changes</div>
+  <div class="kicker">If time · Assistants and agents · Agentic AI · what changes</div>
   <h2 class="s">A chat answers. <em>An agent acts, on a trigger.</em></h2>
   <div class="hub">
     <div class="part n frag" style="--pc:var(--c3)"><b>Instructions &amp; memory</b>Your standing brief and approved sources</div>
@@ -952,7 +1049,7 @@ Show me the scene table first and wait for my approval.</div>
 </section>
 
 <section class="slide">
-  <div class="kicker">Part 4 of 5 · Assistants and agents · Agentic AI · ChatGPT agent mode</div>
+  <div class="kicker">If time · Assistants and agents · Agentic AI · ChatGPT agent mode</div>
   <h2 class="s">An agent clicks for you, <em>and must ask before it acts</em></h2>
   <div class="grid" style="grid-template-columns:900px 1fr;gap:56px;align-items:start">
     <div class="app" style="grid-template-columns:1fr;height:600px">
@@ -976,26 +1073,7 @@ Show me the scene table first and wait for my approval.</div>
 </section>
 
 <section class="slide">
-  <div class="kicker">Part 4 of 5 · Assistants and agents · Claude Cowork · what it is</div>
-  <h2 class="s">Claude Cowork: <em>an agent that works through the task</em></h2>
-  <div class="grid" style="grid-template-columns:620px 1fr;gap:60px;align-items:start">
-    <div>
-      <p class="lead" style="font-size:28px">Cowork is Claude's agent for non-developers, in the Claude desktop and web apps. You give it a task; it plans the steps and works through them, showing you each one.</p>
-      <p class="lead" style="font-size:24px;margin-top:22px;color:var(--slate)">Generally available since April 2026, on paid plans.</p>
-      <div class="confirm frag" style="margin-top:30px"><b>It acts, so it asks.</b>Before it signs in, sends, deletes or does anything with consequences, it stops for your approval. You can stop it at any time.</div>
-    </div>
-    <div class="tc" style="grid-template-columns:1fr 1fr">
-      <div class="frag"><small>Files</small><h3>Folders you allow</h3><p style="font-size:20px">It reads and writes only in folders you give it, e.g. "Daily brief – Tokyo".</p></div>
-      <div class="frag" style="--tc:var(--c4)"><small>Connectors</small><h3>Your apps</h3><p style="font-size:20px">Gmail, Calendar, Drive and others, only if you connect them. <b>Connector:</b> a permission to read one app.</p></div>
-      <div class="frag" style="--tc:var(--c3)"><small>Skills</small><h3>Your procedures</h3><p style="font-size:20px">The desk manuals from Part 2: it follows them when the task matches.</p></div>
-      <div class="frag" style="--tc:var(--crimson)"><small>Browser</small><h3>Claude in Chrome</h3><p style="font-size:20px">It can open and act on web pages. Next slide: why that needs care.</p></div>
-    </div>
-  </div>
-  <p class="note" style="font-size:19px">Features vary by plan. Menus as of Nov 2026, check before class.</p>
-</section>
-
-<section class="slide">
-  <div class="kicker">Part 4 of 5 · Assistants and agents · Claude Cowork · in the browser · press →</div>
+  <div class="kicker">If time · Assistants and agents · Claude Cowork · in the browser · press →</div>
   <h2 class="s">Claude in Chrome <em>acts with your logins</em></h2>
   <div class="grid" style="grid-template-columns:1fr 600px;gap:56px;align-items:start">
     <div class="browser">
@@ -1016,7 +1094,7 @@ Show me the scene table first and wait for my approval.</div>
 </section>
 
 <section class="slide">
-  <div class="kicker">Part 4 of 5 · Assistants and agents · Claude Cowork · walkthrough · the Tokyo daily brief · press →</div>
+  <div class="kicker">If time · Assistants and agents · Claude Cowork · walkthrough · the Tokyo daily brief · press →</div>
   <h2 class="s">The daily brief <em>as a Cowork task</em></h2>
   <div class="flow" style="margin-bottom:30px">
     <div class="node frag" style="min-height:120px"><b>sources.txt</b>The approved list</div><div class="arrow frag">→</div>
@@ -1036,7 +1114,7 @@ Show me the scene table first and wait for my approval.</div>
 </section>
 
 <section class="slide">
-  <div class="kicker">Part 4 of 5 · Assistants and agents · Automation · the daily brief, hour by hour</div>
+  <div class="kicker">If time · Assistants and agents · Automation · the daily brief, hour by hour</div>
   <h2 class="s">The AI does the first hour. <em>People do the judgement.</em></h2>
   <div class="timeline" style="margin-top:40px">
     <div class="frag"><time>07:00</time>Trigger fires: the scheduled task starts</div>
@@ -1052,7 +1130,7 @@ Show me the scene table first and wait for my approval.</div>
 </section>
 
 <section class="slide">
-  <div class="kicker">Part 4 of 5 · Assistants and agents · Automation · approval gates</div>
+  <div class="kicker">If time · Assistants and agents · Automation · approval gates</div>
   <h2 class="s">Automate the drafting, <em>never the decision</em></h2>
   <div class="grid" style="grid-template-columns:1fr 1fr;gap:60px;align-items:start">
     <div class="gates">
@@ -1072,7 +1150,7 @@ Show me the scene table first and wait for my approval.</div>
 
 <section class="slide bleed">
   <div class="peaks"></div>
-  <div class="kicker">Part 4 of 5 · Assistants and agents · Exercise 3D · 5 minutes · individual</div>
+  <div class="kicker">If time · Assistants and agents · Exercise 3D · 5 minutes · individual</div>
   <h2 class="s">Design your <em>daily brief</em></h2>
   <ol class="steps" style="font-size:29px;max-width:1450px">
     <li>Copy the daily-brief prompt: the Tokyo version in the pack, or fill in your own host country</li>
@@ -1085,7 +1163,7 @@ Show me the scene table first and wait for my approval.</div>
 </section>
 
 <section class="slide">
-  <div class="kicker">Part 4 of 5 · Assistants and agents · Exercise 3D · what good looks like</div>
+  <div class="kicker">If time · Assistants and agents · Exercise 3D · what good looks like</div>
   <h2 class="s">A daily brief <em>built for checking</em></h2>
   <div class="grid" style="grid-template-columns:1.25fr 1fr;gap:50px;align-items:start">
     <div class="model frag" style="font-size:19px">
@@ -1109,7 +1187,7 @@ Show me the scene table first and wait for my approval.</div>
 </section>
 
 <section class="slide">
-  <div class="kicker">Part 4 of 5 · Assistants and agents · Scheduling meetings · press →</div>
+  <div class="kicker">If time · Assistants and agents · Scheduling meetings · press →</div>
   <h2 class="s">Draft the slots anywhere. <em>Book only where the calendar is connected.</em></h2>
   <div class="grid" style="grid-template-columns:1fr 1fr;gap:56px;align-items:start">
     <div class="frag">
@@ -1136,7 +1214,7 @@ Show me the scene table first and wait for my approval.</div>
 </section>
 
 <section class="slide">
-  <div class="kicker">Part 4 of 5 · Assistants and agents · build a custom GPT in ChatGPT · Reference, skip if short of time</div>
+  <div class="kicker">If time · Assistants and agents · build a custom GPT in ChatGPT · Reference, skip if short of time</div>
   <h2 class="s">A standing assistant <em>in six steps</em></h2>
   <div class="grid" style="grid-template-columns:960px 1fr;gap:56px;align-items:start">
     <div class="app" style="grid-template-columns:230px 1fr;height:600px">
@@ -1163,7 +1241,7 @@ Show me the scene table first and wait for my approval.</div>
 </section>
 
 <section class="slide">
-  <div class="kicker">Part 4 of 5 · Assistants and agents · the same idea in three tools · Reference, skip if short of time</div>
+  <div class="kicker">If time · Assistants and agents · the same idea in three tools · Reference, skip if short of time</div>
   <h2 class="s">Projects and Gems: <em>a folder with a brief</em></h2>
   <div class="tc" style="grid-template-columns:repeat(3,1fr)">
     <div class="frag"><small>ChatGPT</small><h3>Projects</h3><ol class="hs"><li>Sidebar › <b>Projects</b> › <b>New project</b></li><li>Name it, e.g. "Japan: 70th anniversary"</li><li>Add <b>instructions</b>: role, style, rules</li><li>Add <b>files</b>: public documents only</li><li>Every chat inside uses both</li></ol></div>
@@ -1175,7 +1253,7 @@ Show me the scene table first and wait for my approval.</div>
 </section>
 
 <section class="slide">
-  <div class="kicker">Part 4 of 5 · Assistants and agents · Automation · set up the schedule, click by click · Reference, skip if short of time</div>
+  <div class="kicker">If time · Assistants and agents · Automation · set up the schedule, click by click · Reference, skip if short of time</div>
   <h2 class="s">Four ways to <em>run it every morning</em></h2>
   <div class="tc" style="grid-template-columns:repeat(4,1fr);gap:20px">
     <div class="frag"><small>ChatGPT</small><h3>Scheduled tasks</h3><ol class="hs"><li>Open a new chat</li><li>Type the request with the time: "Every weekday at 07:00 Japan time, …"</li><li>Check the schedule ChatGPT confirms; correct the time zone if needed</li><li>Results arrive in the chat, with a notification or email</li><li>Pause, edit or delete it in <span class="path"><i>Settings</i><i>Schedules</i></span></li></ol></div>
@@ -1187,7 +1265,7 @@ Show me the scene table first and wait for my approval.</div>
 </section>
 
 <section class="slide">
-  <div class="kicker">Part 4 of 5 · Assistants and agents · Automation · options compared · Reference, skip if short of time</div>
+  <div class="kicker">If time · Assistants and agents · Automation · options compared · Reference, skip if short of time</div>
   <h2 class="s">Which tool for <em>which kind of automation?</em></h2>
   <table style="font-size:18px">
     <tr><th>Option</th><th>Trigger</th><th>Tools it uses</th><th>Good for</th><th>Approval gate</th></tr>
@@ -1204,13 +1282,13 @@ Show me the scene table first and wait for my approval.</div>
 
 <section class="slide bleed">
   <div class="peaks"></div>
-  <div class="kicker">Part 5 of 5 · minutes 80–90</div>
+  <div class="kicker">If time</div>
   <h2 style="font-size:104px;margin-top:70px;max-width:1500px">Intelligent <em>embassy operations</em></h2>
   <p class="lead" style="max-width:1300px">Five people, many tasks. Which work does AI draft, which does it assist, and which must it never touch?</p>
 </section>
 
 <section class="slide">
-  <div class="kicker">Part 5 of 5 · Embassy operations · a small mission</div>
+  <div class="kicker">If time · Embassy operations · a small mission</div>
   <h2 class="s">Five people, <em>39 hours of recurring work a week</em></h2>
   <div class="team">
     <div class="frag"><span class="ic">🎖</span><b>Ambassador</b>Speeches, approvals</div>
@@ -1230,7 +1308,7 @@ Show me the scene table first and wait for my approval.</div>
 </section>
 
 <section class="slide">
-  <div class="kicker">Part 5 of 5 · Embassy operations · Exercise 3E · 5 minutes · click a task to sort it</div>
+  <div class="kicker">If time · Embassy operations · Exercise 3E · 5 minutes · click a task to sort it</div>
   <h2 class="s">Sort the week: <em>who does what?</em></h2>
   <div class="sorter">
     <button class="chip" data-s="1">Morning media monitoring<em>Unsorted</em></button>
@@ -1252,7 +1330,7 @@ Show me the scene table first and wait for my approval.</div>
 </section>
 
 <section class="slide">
-  <div class="kicker">Part 5 of 5 · Embassy operations · Exercise 3E · what good looks like</div>
+  <div class="kicker">If time · Embassy operations · Exercise 3E · what good looks like</div>
   <h2 class="s">The sort, <em>with the reason for each</em></h2>
   <table class="mtab frag" style="width:100%">
     <tr><th>Task</th><th>Sort</th><th>Why</th></tr>
@@ -1269,7 +1347,7 @@ Show me the scene table first and wait for my approval.</div>
 </section>
 
 <section class="slide">
-  <div class="kicker">Part 5 of 5 · Embassy operations · hours given back</div>
+  <div class="kicker">If time · Embassy operations · hours given back</div>
   <h2 class="s">How many hours could <em>your</em> mission get back?</h2>
   <div class="bars hrs">
     <div class="bar"><span>Morning media monitoring</span><i style="--v:100%"></i><b>−3.5 h</b></div>
@@ -1286,7 +1364,7 @@ Show me the scene table first and wait for my approval.</div>
 </section>
 
 <section class="slide">
-  <div class="kicker">Part 5 of 5 · Embassy operations · the standing-assistant catalogue</div>
+  <div class="kicker">If time · Embassy operations · the standing-assistant catalogue</div>
   <h2 class="s">One assistant per recurring job, <em>one owner each</em></h2>
   <table class="mtab" style="width:100%">
     <tr><th>Assistant</th><th>Example tool</th><th>Standing instructions</th><th>Inputs</th><th>Owner</th><th>Approval gate</th></tr>
@@ -1300,7 +1378,7 @@ Show me the scene table first and wait for my approval.</div>
 </section>
 
 <section class="slide">
-  <div class="kicker">Part 5 of 5 · Embassy operations · rhythm and governance</div>
+  <div class="kicker">If time · Embassy operations · rhythm and governance</div>
   <h2 class="s">A weekly rhythm <em>and the rules around it</em></h2>
   <div class="ops">
     <div>
@@ -1328,7 +1406,7 @@ Show me the scene table first and wait for my approval.</div>
 </section>
 
 <section class="slide">
-  <div class="kicker">Part 5 of 5 · Embassy operations · start small</div>
+  <div class="kicker">If time · Embassy operations · start small</div>
   <h2 class="s">A 30-day pilot: <em>one task, measured</em></h2>
   <div class="timeline" style="margin-top:40px">
     <div class="frag"><time>Week 1</time>Choose one task (the press monitor), confirm approved tools, name the owner and approver</div>
@@ -1344,7 +1422,7 @@ Show me the scene table first and wait for my approval.</div>
 </section>
 
 <section class="slide">
-  <div class="kicker">Part 5 of 5 · Embassy operations · the log</div>
+  <div class="kicker">If time · Embassy operations · the log</div>
   <h2 class="s">If AI helped, <em>it's on the record</em></h2>
   <table class="logt frag">
     <tr><th>Date</th><th>Output</th><th>Tool</th><th>Data class</th><th>Checked by</th><th>Approved by</th><th>Sent?</th></tr>
@@ -1362,13 +1440,13 @@ Show me the scene table first and wait for my approval.</div>
 
 <section class="slide bleed">
   <div class="peaks"></div>
-  <div class="kicker">Capstone · minutes 90–115</div>
+  <div class="kicker">If time · Capstone</div>
   <h2 style="font-size:104px;margin-top:70px;max-width:1500px">Design your <em>supervised workflow</em></h2>
   <p class="lead" style="max-width:1300px">Public sources → a verified summary → diplomatic recommendations → a person signs. Build it in ChatGPT, Gemini or Claude Cowork.</p>
 </section>
 
 <section class="slide">
-  <div class="kicker">Capstone · 25 minutes · the workflow you'll design</div>
+  <div class="kicker">If time · Capstone · 25 minutes · the workflow you'll design</div>
   <h2 class="s">From public sources <em>to a decision a person signs</em></h2>
   <div class="flow pipe">
     <div class="node frag"><b>Public sources</b><ul><li>Approved list only</li><li>Official and reputable</li><li>Dated</li></ul></div>
@@ -1384,7 +1462,7 @@ Show me the scene table first and wait for my approval.</div>
 
 <section class="slide bleed">
   <div class="peaks"></div>
-  <div class="kicker">Capstone 3F · 25 minutes · individual or pairs</div>
+  <div class="kicker">If time · Capstone 3F · 25 minutes · individual or pairs</div>
   <h2 class="s">Design a supervised <em>mission briefing workflow</em></h2>
   <div class="prompt" style="font-size:21px;max-width:1550px">Design a weekly public-source briefing workflow for a diplomatic mission. Identify approved sources, information to extract, citation checks, escalation criteria, review owner and approval requirements. Draft an example briefing template. Do not connect accounts, use restricted data or send messages. All external communications require explicit human authorisation.</div>
   <ol class="steps" style="font-size:26px;max-width:1500px">
@@ -1397,7 +1475,7 @@ Show me the scene table first and wait for my approval.</div>
 </section>
 
 <section class="slide">
-  <div class="kicker">Capstone · what good looks like</div>
+  <div class="kicker">If time · Capstone · what good looks like</div>
   <h2 class="s">A workflow with <em>names, sources and gates</em></h2>
   <div class="model frag" style="font-size:19px;padding:22px 26px">
     <div class="grid" style="grid-template-columns:repeat(3,1fr);gap:22px 34px">
@@ -1418,7 +1496,7 @@ Show me the scene table first and wait for my approval.</div>
 </section>
 
 <section class="slide">
-  <div class="kicker">Capstone · review and present</div>
+  <div class="kicker">If time · Capstone · review and present</div>
   <h2 class="s">Check it, <em>then show it in two minutes</em></h2>
   <div class="grid g2" style="gap:70px">
     <div>
@@ -1445,7 +1523,7 @@ Show me the scene table first and wait for my approval.</div>
 
 <section class="slide">
   <div class="kicker">Knowledge check · questions 1–3 of 5</div>
-  <h2 class="s">Five questions, <em>three days</em></h2>
+  <h2 class="s">Five questions, <em>two days</em></h2>
   <div class="kq">
     <div>
       <h3>1. An AI gives a confident quote from a minister with no source. It is most likely…</h3>
@@ -1467,7 +1545,7 @@ Show me the scene table first and wait for my approval.</div>
 
 <section class="slide">
   <div class="kicker">Knowledge check · questions 4–5 of 5</div>
-  <h2 class="s">Five questions, <em>three days</em></h2>
+  <h2 class="s">Five questions, <em>two days</em></h2>
   <div class="grid g2q">
     <div>
       <h3>4. A striking photo of a protest outside an embassy goes viral. Before reacting, you…</h3>
@@ -1483,18 +1561,18 @@ Show me the scene table first and wait for my approval.</div>
 </section>
 
 <section class="slide">
-  <div class="kicker">Three days, three outputs</div>
+  <div class="kicker">Two days, three outputs</div>
   <h2 class="s">What you <em>can do now</em></h2>
   <div class="grid g3">
     <div class="card frag"><small>Day 1 · Foundation</small><h3>Prompt with structure</h3>A diplomatic letter and speaking points, with unknowns marked</div>
-    <div class="card frag"><small>Day 2 · Research and data</small><h3>Work from evidence</h3>A sourced bilateral brief and a validated chart</div>
-    <div class="card frag"><small>Day 3 · Advanced</small><h3>Supervise the workflow</h3>A visual concept and a workflow with human approval</div>
+    <div class="card frag"><small>Day 2 · Session 1</small><h3>Work from evidence</h3>A cited comparison from NotebookLM and a research answer you can defend</div>
+    <div class="card frag"><small>Day 2 · Session 2</small><h3>Direct the helpers</h3>A checked finding, an infographic and a short video, each approved by a person</div>
   </div>
   <h3 class="frag" style="margin-top:56px">Next week</h3>
   <ul style="font-size:27px" class="frag">
-    <li>Set up one standing assistant for your most repeated task</li>
-    <li>Test a daily-brief prompt on public sources, with a named approver</li>
-    <li>Start an AI-assisted output log, and check your ministry's approved-tools policy</li>
+    <li>Build one notebook from the public documents on your host country</li>
+    <li>Add the "data only" line to your summary prompts, and review what your AI tools are connected to</li>
+    <li>Rehearse your next difficult meeting with an AI counterpart, on public facts only</li>
   </ul>
 </section>
 
