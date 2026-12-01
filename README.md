@@ -3,7 +3,7 @@
 Plain HTML, CSS and JavaScript, with no build step on your machine.
 
 - `src/index.html`: the hub page (workshop overview, learning outcomes, programme, trainer, toolkit, safeguards, optional skills, prompt library)
-- `src/day1.html`, `day2.html`, `day3.html`: one 2-hour deck per day, following the workshop brief (Day 1 foundation and prompting, Day 2 research and data, Day 2 in two sessions: `day2.html` is Session 1, `day3.html` is Session 2; lower-priority parts sit at the end of each deck marked "If time")
+- `src/day1.html`, `day2.html`, `day3.html`: one 2-hour deck per day, following the workshop brief (Day 1 foundation and prompting, Day 2 research and data, Day 2 is `day2.html`: NotebookLM, slides with Claude, projects and a calendar demo; `day3.html` holds extra material)
 - `src/pack.html` and `src/assets/tourism-2025.csv`: the exercise pack. Every scenario, document and dataset the hands-on exercises use, built on real public facts (checked November 2026); added events and negotiating positions are marked as practice scenarios
 - `src/assets/trainer.webp`: trainer photo, from nevasce.com
 - `skills/`: two Claude skills (infographic, video), offered as optional extras. The workflow zips them into `downloads/` on the site
