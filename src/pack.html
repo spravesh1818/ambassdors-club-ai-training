@@ -44,7 +44,7 @@
   <p>Every scenario used in class, ready to copy into the AI tool. The situations are real: Nepal–Japan relations in their 70th year, Nepal's 2025 tourism figures, published World Bank and ADB forecasts, the Nepal–Malaysia labour MoU, Japan's skilled-worker scheme. Where a scenario adds an event, a draft or a negotiating position for practice, it is marked <strong>practice scenario</strong> and is not an official position. Facts were checked in November 2026: check them again before you rely on them.</p>
   <nav>
     <a href="#d1-prompt">1A Vague prompt</a><a href="#d1-event">1B Event brief</a><a href="#d2-injection">1C Prompt injection</a>
-    <a href="#d2-paraphrase">2A Paraphrase</a><a href="#d2-translate">2B Translate</a><a href="#d2-brainstorm">2C Brainstorm</a><a href="#d2-meeting">2D Meeting cycle</a><a href="#d2-search">2E Research plan</a><a href="#d2-docs">2F Two forecasts</a><a href="#d2-data">2G Tourism data</a><a href="#d2-brief">2H Bilateral brief</a><a href="#d2-factcheck">2J Fact-check</a><a href="#d2-humanise">2K Humanise text</a><a href="#d2-slides">2L Slides with Claude</a><a href="#d2-photo">2M Humanise a photo</a><a href="#d2-project">2N Project and calendar</a><a href="#d2-sparring">2S Sparring partner</a><a href="#d3-subagents">2P Subagents</a>
+    <a href="#d2-paraphrase">2A Paraphrase</a><a href="#d2-translate">2B Translate</a><a href="#d2-brainstorm">2C Brainstorm</a><a href="#d2-meeting">2D Meeting cycle</a><a href="#d2-search">2E Research plan</a><a href="#d2-docs">2F Two forecasts</a><a href="#d2-data">2G Tourism data</a><a href="#d2-brief">2H Bilateral brief</a><a href="#d2-factcheck">2J Fact-check</a><a href="#d2-humanise">2K Humanise text</a><a href="#d2-slides">2L Slides with Claude</a><a href="#d2-photo">2M Humanise a photo</a><a href="#d2-project">2N Project and calendar</a><a href="#d2-sparring">2S Sparring partner</a><a href="#d2-research">2R Subagent research</a><a href="#d3-subagents">2P Subagents and data</a><a href="#d2-canva">2T Canva AI</a>
     <a href="#d3-chain">3A Prompt chain</a><a href="#d3-visual">3B Campaign visual</a><a href="#d3-negotiation">3C Negotiation</a><a href="#d3-daily">3D Daily brief</a><a href="#d3-embassy">3E Small embassy</a><a href="#d3-capstone">3F Capstone</a>
   </nav>
 </div></header>
@@ -209,9 +209,9 @@ NOTES: <b>[paste the notes]</b></div>
 <section id="d2-slides">
   <span class="tag d2">Day 2 · Exercise 2L</span>
   <h2>Slides with Claude: your first deck <em>from one message</em></h2>
-  <p>Real data: tourist arrivals in Nepal in 2025, Nepal Tourism Board. Paste the prompt into a new chat at claude.ai. The deck opens beside the chat.</p>
-  <div class="prompt">Build a five-slide presentation as a single HTML page and show it as an artifact. Topic: tourist arrivals in Nepal in 2025, for a briefing to business leaders in my host country. Use only these facts: India 292,438; United States 112,316; China 95,480; United Kingdom 57,545; total 1,158,459 (Nepal Tourism Board). One idea per slide, large text, arrow keys to move between slides, deep blue and crimson. No pictures of real people, no flags. Last slide: the source.</div>
-  <div class="task"><b>Task.</b> (1) Move through the deck with the arrow keys. (2) Change one thing at a time: "Make slide 3 a bar chart." "Shorter titles." (3) Then ask: "Now give me the same deck as a PowerPoint file, with speaker notes." (4) Check every number on every slide against the figures in the prompt.<br><br><b>The Frontend Slides skill.</b> Download the ZIP from <a class="go" href="https://github.com/zarazhangrui/frontend-slides" target="_blank" rel="noopener">github.com/zarazhangrui/frontend-slides</a>, then in Claude open Settings › Capabilities, switch on code execution and file creation, and under Skills choose Upload skill. It is made by an independent developer, not Anthropic; ask IT before installing add-ons on a work device.</div>
+  <p>Real data: tourist arrivals in Nepal in 2025, Nepal Tourism Board. At claude.ai choose Make something, then Slides, and paste the prompt. Nothing to install.</p>
+  <div class="prompt">Make a five-slide presentation. Topic: tourist arrivals in Nepal in 2025, for a briefing to business leaders in my host country. Use only these facts: India 292,438; United States 112,316; China 95,480; United Kingdom 57,545; total 1,158,459 (Nepal Tourism Board). One idea per slide, large text, deep blue and crimson. No pictures of real people, no flags. Last slide: the source.</div>
+  <div class="task"><b>Task.</b> (1) Click a slide to edit its words directly. (2) Ask for one change at a time: "Make slide 3 a bar chart." "Shorter titles." (3) Present it, or download it as PowerPoint. (4) Check every number on every slide against the figures in the prompt.<br><br><b>Cannot see Slides?</b> Paste the prompt in a normal chat and add: "as a single HTML page, shown as an artifact".<br><br><b>Add a design skill.</b> In Settings › Capabilities switch on "Create and edit files". Then under Customize › Skills switch on an example design skill such as Theme Factory, and ask: "Restyle this deck with the theme skill. Show me three themes first." No download is needed.</div>
   <div class="task"><b>Common pitfalls.</b> Asking for "a presentation" without the number of slides. Supplying no facts, so it invents statistics. Ten changes in one message. Presenting the deck unchecked.</div>
 </section>
 <section id="d2-photo">
@@ -254,6 +254,26 @@ When I type "Step out of the role", stop and give me: (1) what I conceded and wh
   </table>
   <div class="task"><b>Task.</b> Open a chat inside the project and begin: "Good morning. Nepal's first priority is that workers pay no recruitment costs." Go six rounds in pairs: one types, the other notes every point given away. Then type "Step out of the role." and compare its review with your partner's notes.</div>
   <div class="task"><b>Common pitfalls.</b> A counterpart that gives in: tell it "Be firmer. Concede nothing for free." Taking its positions as the real delegation's. Putting your actual instructions or red lines into the chat. Skipping the review.</div>
+</section>
+<section id="d2-canva">
+  <span class="tag d2">Day 2 · Exercise 2T</span>
+  <h2>Canva AI: an invitation card <em>in ten minutes</em></h2>
+  <p>At canva.com, sign in, open Canva AI on the home page, paste the request and choose Design. <strong>Practice scenario.</strong></p>
+  <div class="prompt">A formal invitation card for a National Day reception hosted by the Embassy of Nepal. Elegant and simple, deep blue and crimson, with space for the date, time, venue and RSVP. No photos of people, no flags or emblems.</div>
+  <div class="task"><b>Task.</b> Pick one of the drafts. Correct the date, time, venue and your mission's name. Remove any picture of a person, a flag or an emblem, or replace it with approved artwork. Share a view-only link, or download a PDF.</div>
+  <div class="task"><b>Common pitfalls.</b> Leaving the date and venue Canva invented. Using a flag, emblem or map from a template. Keeping a stock photo of a stranger. Sending an edit link when you meant view-only.</div>
+</section>
+<section id="d2-research">
+  <span class="tag d2">Day 2 · Exercise 2R</span>
+  <h2>Subagent research: three helpers, <em>one country brief</em></h2>
+  <p>In claude.ai, open Cowork and paste the prompt with your host country in the brackets. Without Cowork, run the three jobs as three separate chats with web search on, and combine them yourself.</p>
+  <div class="prompt">I am Nepal's ambassador to [country]. Prepare a one-page brief using three sub-agents working in parallel, with web search.
+Sub-agent 1, relations: when diplomatic relations were established, the two embassies, and high-level visits in the last three years.
+Sub-agent 2, trade and investment: the latest annual trade figures in both directions and the main products, with the year.
+Sub-agent 3, people: the size of the Nepali community in [country], and any labour or migration agreement.
+Use official sources first. Give every fact a link and a date. Then combine the three into one page, and end with two lists: where sources disagree, and what you could not confirm. Do not guess.</div>
+  <div class="task"><b>Task.</b> Read the brief, then the two lists at the end: where sources disagree, and what it could not confirm. Open one link from each helper and check that the page says what the brief says.</div>
+  <div class="task"><b>Common pitfalls.</b> Accepting a tidy brief with no lists of gaps. Reading old trade figures as current. Trusting every helper without opening a link. Putting anything internal into the prompt.</div>
 </section>
 <section id="d3-chain">
   <span class="tag d3">Extra material · Exercise 3A</span>
@@ -324,7 +344,7 @@ When I type "Step out of the role", stop and give me: (1) what I conceded and wh
   </table>
 </section>
 <section id="d3-subagents">
-  <span class="tag d2">Day 2 · Exercise 2P</span>
+  <span class="tag d3">Extra material · Exercise 2P</span>
   <h2>Three helpers, <em>one table of arrivals</em></h2>
   <p>Real data: tourist arrivals in Nepal in 2025, Nepal Tourism Board. Download <a class="go" href="assets/tourism-2025.csv" download>tourism-2025.csv</a>, attach it in Claude Cowork and paste the prompt. Without Cowork, run the three jobs as three separate chats in any tool and compare them yourself.</p>
   <div class="prompt">Work with three sub-agents in parallel on the attached table of tourist arrivals in Nepal, 2025.
